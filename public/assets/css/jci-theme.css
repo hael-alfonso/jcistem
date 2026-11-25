@@ -2857,3 +2857,53 @@ body.workspace-theme-navy .app-sidebar .sidebar-account { background: #f4f7fb; b
   .due-payment-table .due-no-payments::before { display: none; }
   .claim-amount-status { justify-items: start; text-align: left; }
 }
+
+/* Projects are a compact register with the record and its actions in one row. */
+.project-table-hint { display: none; margin: 0 0 8px; color: var(--muted); font-size: 11px; }
+.project-table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; background: var(--white); box-shadow: 0 5px 18px #15294608; }
+.project-table-wrap:focus-visible { outline: 3px solid #67bfda; outline-offset: 3px; }
+.project-table { width: 100%; min-width: 1160px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.project-table-col-name { width: 29%; }
+.project-table-col-status { width: 12%; }
+.project-table-col-people { width: 18%; }
+.project-table-col-progress { width: 18%; }
+.project-table-col-budget { width: 12%; }
+.project-table-col-actions { width: 11%; }
+.project-table th, .project-table td { padding: 16px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; white-space: normal; overflow-wrap: anywhere; }
+.project-table thead th { padding-block: 13px; background: #f1f6f9; color: #516c7e; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.project-table tbody tr:last-child > * { border-bottom: 0; }
+.project-table tbody tr:hover > *, .project-table tbody tr:focus-within > * { background: #f6fafc; }
+.project-table-name { border-left: 3px solid var(--status-color); font-weight: 400; }
+.project-table-name .record-unread-form { display: flex; margin-bottom: 6px; }
+.project-table-name .project-reference { display: block; margin-bottom: 3px; font-size: 10px; font-weight: 700; letter-spacing: .02em; }
+.project-table-name > strong { display: block; min-width: 0; color: var(--ink); font-size: 13px; font-weight: 800; line-height: 1.4; }
+.project-table-name > strong a { color: #145d85; text-decoration: none; }
+.project-table-name > strong a:hover { text-decoration: underline; }
+.project-table-subline { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 1.4; }
+.project-table .project-status { max-width: 100%; padding: 6px 8px; white-space: normal; }
+.project-table-people { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.project-table-people > span:last-child { min-width: 0; }
+.project-table-people strong, .project-table-budget strong { display: block; color: var(--ink); font-size: 11px; line-height: 1.4; }
+.project-table-people small, .project-table-budget small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 1.4; }
+.project-table-progress > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11px; }
+.project-table-progress > div strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.project-table-progress .project-pace { font-size: 10px; white-space: normal; text-align: right; }
+.project-table-progress progress { display: block; width: 100%; height: 7px; margin: 7px 0 5px; background: #e8f0f4; accent-color: var(--status-color); }
+.project-table-progress progress::-webkit-progress-value { background: var(--status-color); }
+.project-table-progress progress::-moz-progress-bar { background: var(--status-color); }
+.project-table-progress small { color: var(--muted); font-size: 10px; }
+.project-table-budget strong, .project-table-budget time { color: var(--ink); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.project-table-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.project-table-actions form { margin: 0; }
+.project-table-action { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid #c9dee8; border-radius: 8px; background: #f3f9fb; color: #155d80; cursor: pointer; }
+.project-table-action:hover { border-color: #8dbfd3; background: #e3f3f9; color: #084b6e; }
+.project-table-action.is-danger { border-color: #edcfce; background: #fff5f4; color: #a14444; }
+.project-table-action.is-danger:hover { border-color: #dba9a6; background: #ffebe9; color: #8e3030; }
+.project-table-action .ico, .project-table-action svg { width: 17px; height: 17px; margin: 0; }
+@media (max-width: 1100px) {
+  .project-table-hint { display: block; }
+  .project-table thead th:first-child, .project-table tbody .project-table-name { position: sticky; left: 0; z-index: 1; background: var(--white); }
+  .project-table thead th:first-child { z-index: 2; background: #f1f6f9; }
+  .project-table tbody tr:hover .project-table-name, .project-table tbody tr:focus-within .project-table-name { background: #f6fafc; }
+}
+@media (max-width: 560px) { .project-table-action { width: 40px; height: 40px; } }

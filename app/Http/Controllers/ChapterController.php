@@ -141,7 +141,7 @@ class ChapterController extends Controller
             $projectFolderCounts['removed'] = (clone $folderQuery)->onlyTrashed()->count();
         }
         $query = ChapterService::visibleProjects($request->user())
-            ->with(['chair', 'owner', 'reports'])
+            ->with(['chair', 'owner', 'reports', 'reviews' => fn ($reviews) => $reviews->where('action', 'cancel')])
             ->withCount(['tasks', 'tasks as completed_tasks_count' => fn ($q) => $q->where('status', 'Completed')])
             ->withSum('allocations as allocated_amount', 'amount');
         $statusFilter = $request->query('filter');

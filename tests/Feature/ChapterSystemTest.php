@@ -37,7 +37,7 @@ class ChapterSystemTest extends TestCase
         $markup = $dashboard->getContent();
         $this->assertGreaterThan(strpos($markup, '</nav>'), strpos($markup, 'class="sidebar-account"'));
         $this->assertLessThan(strpos($markup, '</aside>'), strpos($markup, 'class="sidebar-account"'));
-        $this->get('/projects')->assertOk()->assertSee('Quick view')->assertSee('project-preview-dialog');
+        $this->get('/projects')->assertOk()->assertSee('View project details')->assertSee('project-detail-dialog');
         $this->get('/finance')->assertOk()->assertSee('Project Finances');
 
         $treasurer = $this->user('treasurer');

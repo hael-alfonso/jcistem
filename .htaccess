@@ -1,0 +1,15 @@
+# XAMPP's default DocumentRoot is htdocs. Keep Laravel's application files
+# private even when this repository is placed directly beneath it.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Give local visitors a usable entry point without listing the repository.
+    RewriteRule ^$ %{REQUEST_URI}public/ [R=302,L,NE]
+
+    # Only Laravel's public directory may be requested through this path.
+    RewriteRule !^public(?:/|$) - [F,L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

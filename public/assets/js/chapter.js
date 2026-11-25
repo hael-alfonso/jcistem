@@ -1,5 +1,3 @@
-import { boundedProgress } from './pms-helpers.js';
-
 (() => {
   const toggle = document.querySelector('.menu-button');
   const overlay = document.querySelector('.nav-overlay');
@@ -129,36 +127,18 @@ import { boundedProgress } from './pms-helpers.js';
   document.querySelectorAll('[data-calendar-dialog-close]').forEach((button) => button.addEventListener('click', () => calendarDialog?.close()));
   calendarDialog?.addEventListener('click', (event) => { if (event.target === calendarDialog) calendarDialog.close(); });
   let previewTrigger = null;
-  document.querySelectorAll('[data-project-preview]').forEach((button) => button.addEventListener('click', () => {
-    const data = button.dataset;
-    if (!projectPreview?.showModal) { window.location.assign(data.href); return; }
-    previewTrigger = button;
-    const write = (key, value) => { const target = projectPreview.querySelector(`[data-preview-${key}]`); if (target) target.textContent = value || 'Not set'; };
-    write('reference', data.reference);
-    write('title', data.title);
-    write('status', data.status);
-    write('area', data.area);
-    write('chair', data.chair);
-    write('dates', data.dates);
-    write('budget-label', data.budgetLabel);
-    write('budget', data.budget);
-    write('tasks', `${data.completed} of ${data.total} complete`);
-    const objective = projectPreview.querySelector('[data-preview-objective]');
-    if (objective) { objective.textContent = data.objective || ''; objective.hidden = !data.objective; }
-    write('pace', data.elapsed === '' ? data.pace : `${data.pace} · ${data.elapsed}% of schedule elapsed`);
-    const timeMarker = projectPreview.querySelector('[data-preview-time-marker]');
-    if (timeMarker) {
-      const elapsed = Number(data.elapsed);
-      timeMarker.hidden = data.elapsed === '' || !Number.isFinite(elapsed) || elapsed <= 0;
-      timeMarker.style.left = `${Math.min(100, Math.max(0, elapsed))}%`;
-    }
-    projectPreview.querySelector('[data-preview-progress]').value = boundedProgress(data.progress);
-    projectPreview.querySelector('[data-preview-link]').href = data.href;
-    projectPreview.showModal();
+  document.querySelectorAll('[data-project-preview]').forEach((trigger) => trigger.addEventListener('click', (event) => {
+    const preview = document.getElementById(trigger.dataset.projectPreview);
+    if (!preview?.showModal) return;
+    event.preventDefault();
+    previewTrigger = trigger;
+    preview.showModal();
   }));
-  projectPreview?.querySelectorAll('[data-preview-close]').forEach((button) => button.addEventListener('click', () => projectPreview.close()));
-  projectPreview?.addEventListener('click', (event) => { if (event.target === projectPreview) projectPreview.close(); });
-  projectPreview?.addEventListener('close', () => { previewTrigger?.focus(); previewTrigger = null; });
+  document.querySelectorAll('.project-preview-dialog').forEach((preview) => {
+    preview.querySelectorAll('[data-preview-close]').forEach((button) => button.addEventListener('click', () => preview.close()));
+    preview.addEventListener('click', (event) => { if (event.target === preview) preview.close(); });
+    preview.addEventListener('close', () => { previewTrigger?.focus(); previewTrigger = null; });
+  });
   let projectRemoveTrigger = null;
   document.querySelectorAll('[data-project-remove]').forEach((link) => link.addEventListener('click', (event) => {
     if (!projectRemove?.showModal) return;

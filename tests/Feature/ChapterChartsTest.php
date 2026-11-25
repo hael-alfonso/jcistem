@@ -107,7 +107,7 @@ class ChapterChartsTest extends TestCase
                 }
             }
             $projectsMarkup = $this->get('/projects')->assertOk()->getContent();
-            foreach (['modern-project-card', 'Budget project '.$role] as $present) $this->assertTrue(str_contains($projectsMarkup, $present), "$role projects page is missing $present");
+            foreach (['<table class="project-table">', '<th scope="col">Project</th>', 'Budget project '.$role] as $present) $this->assertTrue(str_contains($projectsMarkup, $present), "$role projects page is missing $present");
             $this->assertFalse(str_contains($projectsMarkup, 'Status colors'), "$role projects page unexpectedly shows Status colors");
             $tasksMarkup = $this->get('/tasks')->assertOk()->getContent();
             foreach (['aria-label="Task progress"', 'aria-label="Preview task: My chart task"'] as $present) $this->assertTrue(str_contains($tasksMarkup, $present), "$role tasks page is missing $present");

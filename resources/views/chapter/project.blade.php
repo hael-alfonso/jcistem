@@ -104,18 +104,7 @@
     <div class="project-flow-next"><span class="project-flow-next-icon"><x-icon name="arrow" /></span><div><small>{{ $closedRecord ? 'PROJECT RECORD' : 'WHAT HAPPENS NEXT · '.$flowNext['actor'] }}</small><strong>{{ $flowNext['title'] }}</strong><p>{{ $flowNext['detail'] }}</p></div><a class="text-link" href="#{{ $flowNext['anchor'] }}">{{ $closedRecord ? 'Open record' : 'Open step' }} <x-icon name="arrow" /></a></div>
     <div class="project-journey" aria-labelledby="project-process-title">
         <div class="project-journey-heading"><div><strong id="project-process-title">Project Process</strong><small>Follow the project from idea to completion.</small></div><small>{{ $tracker['position'] }}</small></div>
-        <ol class="project-stage-list" aria-label="Project process">
-            @foreach($tracker['steps'] as $stage)
-                @php $stageLabel = match($stage['state']) { 'done' => 'Done', 'current' => 'Current', 'finished' => 'Finished', 'stopped' => 'Stopped', 'next' => 'Next', default => 'Later' }; @endphp
-                <li class="is-{{ $stage['state'] }}">
-                    <div class="project-stage-content" @if($stage['state'] === 'current') aria-current="step" @endif>
-                        <span class="project-stage-number" aria-hidden="true">{{ $loop->iteration }}</span>
-                        <span class="project-stage-copy"><strong>{{ $stage['title'] }}</strong><small>{{ $stage['detail'] }}</small></span>
-                        <span class="project-stage-state">{{ $stageLabel }}</span>
-                    </div>
-                </li>
-            @endforeach
-        </ol>
+        @include('chapter.partials.project-stage-list', ['tracker' => $tracker])
     </div>
 </section>
 <div class="project-snapshot-grid is-compact" aria-label="Project at a glance"><div id="chair"><span>Project Chair</span>@include('chapter.partials.person-chip', ['person' => $project->chair, 'project' => $project])@if(!$project->chair)<small>Assigned after concept approval</small>@endif</div><div><span>Available project funds</span><strong>PHP {{ number_format($project->remaining,2) }}</strong><small>PHP {{ number_format($project->spent,2) }} posted from PHP {{ number_format($project->allocated,2) }} allocated</small></div></div>

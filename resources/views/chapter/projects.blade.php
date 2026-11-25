@@ -74,23 +74,32 @@
     @if(request()->filled('q') || request()->filled('filter') || request()->filled('from') || request()->filled('to') || request('sort', 'newest') !== 'newest')<a class="text-link" href="{{ route($projectFolder['route'], $projectFolder['routeParams']) }}"><x-icon name="close" /> Clear filters</a>@endif</div>
 </form>
 <div class="collection-results"><span>{{ number_format($projects->total()) }} {{ \Illuminate\Support\Str::plural('project', $projects->total()) }}</span><span>{{ match(request('sort', 'newest')) { 'oldest' => 'Oldest first', 'title' => 'Title A–Z', default => 'Newest first' } }}</span></div>
-<div class="project-grid modern-project-grid">
-    @forelse($projects as $project)
+@if($projects->count())
+<p class="project-table-hint">Scroll sideways to see all project details.</p>
+<div class="project-table-wrap" role="region" aria-label="{{ $projectFolder['title'] }} table" tabindex="0">
+<table class="project-table">
+    <caption class="sr-only">{{ $projectFolder['title'] }} with project status, people, progress, budget, and actions</caption>
+    <colgroup><col class="project-table-col-name"><col class="project-table-col-status"><col class="project-table-col-people"><col class="project-table-col-progress"><col class="project-table-col-budget"><col class="project-table-col-actions"></colgroup>
+    <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col">People</th><th scope="col">Progress</th><th scope="col">{{ $projectFolder['key'] === 'removed' ? 'Removed on' : 'Budget' }}</th><th scope="col">Actions</th></tr></thead>
+    <tbody>
+    @foreach($projects as $project)
         @php
             $tone = $project->status_tone;
-            $statusIcon = match ($tone) { 'draft' => 'filePlus', 'review' => 'fileSignature', 'revision' => 'info', 'approved' => 'shieldCheck', 'ongoing' => 'briefcase', 'completed' => 'check', 'declined' => 'close', 'archived' => 'folder' };
             $isFundedStage = in_array($project->status, \App\Models\Project::APPROVED, true);
             $workProgress = \App\Support\ProjectProgress::summarize($project, (int) $project->completed_tasks_count, (int) $project->tasks_count);
             $chair = $project->chair;
             $chairHasPhoto = $chair && ! $chair->trashed() && $chair->status === 'active' && ! empty($chair->profile['photo_path']);
         @endphp
-        <article class="project-card modern-project-card status-{{ $tone }}">
-            @if(isset($notificationTargets['project_notices'][$project->id]))@include('chapter.partials.unread-indicator', ['notificationId' => $notificationTargets['project_notices'][$project->id], 'label' => 'Unread project update'])@endif
-            <div class="project-card-heading"><span class="project-card-icon"><x-icon :name="$statusIcon"/></span><span class="badge project-status status-{{ $tone }}">{{ \App\Support\ProjectFlow::statusLabel($project) }}</span></div>
-            <div class="project-card-copy"><span class="project-reference">{{ $project->reference ?? 'Project #'.$project->id }}</span><h2>@if($project->trashed()){{ $project->title }}@else<a href="{{ route('projects.show', $project) }}">{{ $project->title }}</a>@endif</h2><p class="project-focus">{{ $project->area }}</p></div>
-            <div class="project-card-facts">
-                <div><small>Created by</small><strong>{{ $project->owner?->name ?? 'Unknown' }}</strong></div>
-                <div class="project-card-chair">
+        <tr class="status-{{ $tone }}">
+            <th scope="row" class="project-table-name">
+                @if(isset($notificationTargets['project_notices'][$project->id]))@include('chapter.partials.unread-indicator', ['notificationId' => $notificationTargets['project_notices'][$project->id], 'label' => 'Unread project update'])@endif
+                <span class="project-reference">{{ $project->reference ?? 'Project #'.$project->id }}</span>
+                <strong>@if($project->trashed()){{ $project->title }}@else<a href="{{ route('projects.show', $project) }}" data-project-preview="project-preview-{{ $project->id }}" aria-haspopup="dialog" aria-controls="project-preview-{{ $project->id }}">{{ $project->title }}</a>@endif</strong>
+                <span class="project-table-subline">{{ $project->area }}</span>
+                <span class="project-table-subline">@if($project->starts_on || $project->ends_on){{ $project->starts_on?->format('M d, Y') ?? 'Start not set' }} – {{ $project->ends_on?->format('M d, Y') ?? 'End not set' }}@else Schedule not set @endif</span>
+            </th>
+            <td><span class="badge project-status status-{{ $tone }}">{{ \App\Support\ProjectFlow::statusLabel($project) }}</span></td>
+            <td><div class="project-table-people">
                     <span class="project-chair-avatar" aria-hidden="true">
                         @if($chair)
                             <span class="project-chair-initial">{{ strtoupper(mb_substr($chair->name, 0, 1)) }}</span>
@@ -99,25 +108,30 @@
                             <x-icon name="user" />
                         @endif
                     </span>
-                    <span class="project-chair-name"><small>Project chair</small><strong>{{ $chair?->name ?? 'Not assigned' }}</strong></span>
-                </div>
-            </div>
-            @include('chapter.partials.project-progress', ['completedTasks' => $project->completed_tasks_count, 'totalTasks' => $project->tasks_count])
+                    <span><strong>{{ $chair?->name ?? 'Not assigned' }}</strong><small>Chair · Created by {{ $project->owner?->name ?? 'Unknown' }}</small></span>
+                </div></td>
+            <td><div class="project-table-progress"><div><strong>{{ $workProgress['percent'] }}%</strong><span class="project-pace {{ in_array($workProgress['pace'], ['Behind pace', 'Past target date'], true) ? 'is-behind' : '' }}">{{ $workProgress['pace'] }}</span></div><progress value="{{ $workProgress['percent'] }}" max="100" aria-label="{{ $project->title }}: {{ $workProgress['percent'] }} percent overall project progress"></progress><small>{{ $project->completed_tasks_count }} of {{ $project->tasks_count }} tasks complete</small></div></td>
             @if($project->trashed())
-                <div class="project-card-footer"><span><small>Removed on</small><strong>{{ $project->deleted_at?->format('M d, Y') }}</strong></span><form class="project-card-actions" method="POST" action="{{ route('projects.restore', $project->id) }}">@csrf<button class="project-card-action" type="submit" data-confirm="Restore this project to its original chapter collection?" aria-label="Restore project: {{ $project->title }}" title="Restore project"><x-icon name="refresh" /></button></form></div>
+                <td class="project-table-budget"><time datetime="{{ $project->deleted_at?->format('Y-m-d') }}">{{ $project->deleted_at?->format('M d, Y') }}</time></td>
+                <td><div class="project-table-actions"><form method="POST" action="{{ route('projects.restore', $project->id) }}">@csrf<button class="project-table-action" type="submit" data-confirm="Restore this project to its original chapter collection?" aria-label="Restore project: {{ $project->title }}" title="Restore project"><x-icon name="refresh" /></button></form></div></td>
             @else
-                <div class="project-card-footer"><span><small>{{ $isFundedStage ? 'Allocated budget' : 'Proposed budget' }}</small><strong>PHP {{ number_format($isFundedStage ? ($project->allocated_amount ?? 0) : $project->proposed_budget, 2) }}</strong></span><div class="project-card-actions"><button class="project-card-action" type="button" data-project-preview data-title="{{ $project->title }}" data-reference="{{ $project->reference ?? 'Project #'.$project->id }}" data-status="{{ \App\Support\ProjectFlow::statusLabel($project) }}" data-area="{{ $project->area }}" data-chair="{{ $project->chair?->name ?? 'Not assigned' }}" data-dates="{{ $project->starts_on?->format('M d, Y') ?? 'Not set' }} – {{ $project->ends_on?->format('M d, Y') ?? 'Not set' }}" data-completed="{{ $project->completed_tasks_count }}" data-total="{{ $project->tasks_count }}" data-progress="{{ $workProgress['percent'] }}" data-pace="{{ $workProgress['pace'] }}" data-elapsed="{{ $workProgress['elapsed'] }}" data-objective="{{ $project->concept_submission_method === 'upload' ? '' : ($project->concept['objective'] ?? '') }}" data-budget-label="{{ $isFundedStage ? 'Allocated budget' : 'Proposed budget' }}" data-budget="PHP {{ number_format($isFundedStage ? ($project->allocated_amount ?? 0) : $project->proposed_budget, 2) }}" data-href="{{ route('projects.show', $project) }}" aria-label="Quick view: {{ $project->title }}" title="Quick view"><x-icon name="eye" /></button><a class="project-card-action" href="{{ route('projects.show', $project) }}" aria-label="{{ request('filter') === 'review' ? 'Open project for review' : 'Open full project' }}: {{ $project->title }}" title="{{ request('filter') === 'review' ? 'Open for review' : 'Open full project' }}"><x-icon name="arrow" /></a>
+                <td class="project-table-budget"><strong>PHP {{ number_format($isFundedStage ? ($project->allocated_amount ?? 0) : $project->proposed_budget, 2) }}</strong><small>{{ $isFundedStage ? 'Allocated' : 'Proposed' }}</small></td>
+                <td><div class="project-table-actions"><a class="project-table-action" href="{{ route('projects.show', $project) }}" data-project-preview="project-preview-{{ $project->id }}" aria-haspopup="dialog" aria-controls="project-preview-{{ $project->id }}" aria-label="View project details: {{ $project->title }}" title="View details"><x-icon name="eye" /></a><a class="project-table-action" href="{{ route('projects.show', $project) }}" aria-label="{{ request('filter') === 'review' ? 'Open project for review' : 'Manage project' }}: {{ $project->title }}" title="{{ request('filter') === 'review' ? 'Open for review' : 'Manage project' }}"><x-icon name="arrow" /></a>
                     @if(auth()->user()->role === 'admin' && $projectFolder['key'] === 'completed')
-                        <form method="POST" action="{{ route('projects.archive', $project) }}">@csrf<button class="project-card-action" type="submit" data-confirm="Archive this completed project now? Its status will remain Completed." aria-label="Archive project: {{ $project->title }}" title="Archive now"><x-icon name="archive" /></button></form>
+                        <form method="POST" action="{{ route('projects.archive', $project) }}">@csrf<button class="project-table-action" type="submit" data-confirm="Archive this completed project now? Its status will remain Completed." aria-label="Archive project: {{ $project->title }}" title="Archive now"><x-icon name="archive" /></button></form>
                     @endif
                     @if(auth()->user()->role === 'admin' && in_array($projectFolder['key'], ['archived', 'cancelled'], true))
-                        <a class="project-card-action is-danger" href="{{ route('projects.show', $project) }}#project-remove-title" data-project-remove data-remove-url="{{ route('projects.delete', $project) }}" data-remove-title="{{ $project->title }}" aria-label="Remove project: {{ $project->title }}" aria-haspopup="dialog" aria-controls="project-remove-dialog" title="Remove project"><x-icon name="trash" /></a>
+                        <a class="project-table-action is-danger" href="{{ route('projects.show', $project) }}#project-remove-title" data-project-remove data-remove-url="{{ route('projects.delete', $project) }}" data-remove-title="{{ $project->title }}" aria-label="Remove project: {{ $project->title }}" aria-haspopup="dialog" aria-controls="project-remove-dialog" title="Remove project"><x-icon name="trash" /></a>
                     @endif
-                </div></div>
+                </div></td>
             @endif
-        </article>
-    @empty
-        <div class="panel empty-state full">
+        </tr>
+    @endforeach
+    </tbody>
+</table>
+</div>
+@else
+        <div class="panel empty-state">
             <x-icon name="briefcase"/>
             @if(request('filter') === 'chairing' && !request()->filled('q'))
                 <h2>No chair assignments yet</h2><p>The proposer becomes chair after Admin records the official BOD approval.</p>
@@ -133,18 +147,12 @@
                 <a class="btn primary" href="{{ route('projects.create') }}"><x-icon name="plus" /> Create Project</a>
             @endif
         </div>
-    @endforelse
-</div>
-<dialog class="project-preview-dialog" id="project-preview-dialog" aria-labelledby="project-preview-title">
-    <div class="project-preview-content">
-        <header><p class="eyebrow" data-preview-reference></p><button type="button" class="project-preview-close" data-preview-close aria-label="Close project preview"><x-icon name="close"/></button></header>
-        <h2 id="project-preview-title" data-preview-title></h2>
-        <p class="project-preview-status" data-preview-status></p><p class="project-preview-objective" data-preview-objective hidden></p>
-        <dl class="project-preview-facts"><div><dt>Area of opportunity</dt><dd data-preview-area></dd></div><div><dt>Project chair</dt><dd data-preview-chair></dd></div><div><dt>Schedule</dt><dd data-preview-dates></dd></div><div><dt data-preview-budget-label></dt><dd data-preview-budget></dd></div></dl>
-        <div class="project-preview-progress"><div><strong>Project progress</strong><span data-preview-tasks></span></div><div class="project-work-progress-track"><progress max="100" value="0" data-preview-progress aria-label="Project completion"></progress><span class="project-work-progress-marker" data-preview-time-marker hidden aria-hidden="true"></span></div><small data-preview-pace></small></div>
-        <div class="project-preview-actions"><button class="btn secondary" type="button" data-preview-close>Close</button><a class="btn primary" href="{{ route('projects') }}" data-preview-link>Open full project <x-icon name="arrow"/></a></div>
-    </div>
-</dialog>
+@endif
+@foreach($projects as $project)
+    @unless($project->trashed())
+        @include('chapter.partials.project-list-detail', ['project' => $project])
+    @endunless
+@endforeach
 @if(auth()->user()->role === 'admin' && in_array($projectFolder['key'], ['archived', 'cancelled'], true))
 <dialog class="project-remove-dialog" id="project-remove-dialog" aria-labelledby="project-remove-dialog-title" aria-describedby="project-remove-dialog-description">
     <div class="project-remove-dialog-content">

@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\{Project, ProjectReview, User};
+use App\Models\{Project, ProjectReview, Task, User};
 use App\Support\ProjectFlow;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -71,5 +71,49 @@ class ProjectTrackerTest extends TestCase
         preg_match('/<ol class="project-stage-list".*?<\/ol>/s', $response->getContent(), $trackerMarkup);
         $this->assertNotEmpty($trackerMarkup);
         $this->assertStringNotContainsString('<a ', $trackerMarkup[0]);
+    }
+
+    public function test_project_list_opens_a_same_page_detail_with_the_static_tracker(): void
+    {
+        $owner = User::factory()->create(['role' => 'member', 'status' => 'active']);
+        $project = Project::create([
+            'created_by' => $owner->id,
+            'title' => 'Neighborhood learning day',
+            'area' => 'Community Impact',
+            'status' => 'Ongoing',
+            'concept' => ['objective' => 'Help neighbors learn together', 'beneficiaries' => 'Local families'],
+            'proposed_budget' => 2000,
+        ]);
+        Task::create(['project_id' => $project->id, 'title' => 'Prepare materials', 'status' => 'Completed']);
+
+        $response = $this->actingAs($owner)->get(route('projects'))->assertOk()
+            ->assertSee('data-project-preview="project-preview-'.$project->id.'"', false)
+            ->assertSee('id="project-preview-'.$project->id.'"', false)
+            ->assertSee('Help neighbors learn together')
+            ->assertSee('Local families')
+            ->assertSee('Project tracker')
+            ->assertSee('Implementation')
+            ->assertSee('1 of 1 tasks complete');
+
+        preg_match('/<ol class="project-stage-list".*?<\/ol>/s', $response->getContent(), $trackerMarkup);
+        $this->assertNotEmpty($trackerMarkup);
+        $this->assertStringNotContainsString('<a ', $trackerMarkup[0]);
+    }
+
+    public function test_project_list_does_not_expose_a_submitted_plan_to_an_unrelated_member(): void
+    {
+        $owner = User::factory()->create(['role' => 'member', 'status' => 'active']);
+        $viewer = User::factory()->create(['role' => 'member', 'status' => 'active']);
+        Project::create([
+            'created_by' => $owner->id,
+            'title' => 'Shared chapter project',
+            'area' => 'Community Impact',
+            'status' => 'Admin Review',
+            'concept' => ['objective' => 'Private concept objective'],
+        ]);
+
+        $this->actingAs($viewer)->get(route('projects'))->assertOk()
+            ->assertSee('Shared chapter project')
+            ->assertDontSee('Private concept objective');
     }
 }
