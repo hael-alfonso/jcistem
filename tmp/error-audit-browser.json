@@ -1,0 +1,37 @@
+[
+  {
+    "page": "landing",
+    "errors": [],
+    "title": "JCI Carmona | Lead with purpose",
+    "fonts": true,
+    "heading": true
+  },
+  {
+    "page": "login",
+    "errors": [],
+    "title": "Member sign in | JCISTEM \u00b7 JCI Carmona",
+    "fonts": true,
+    "heading": true
+  },
+  {
+    "page": "register",
+    "errors": [],
+    "title": "Membership application | JCISTEM \u00b7 JCI Carmona",
+    "fonts": true,
+    "heading": true
+  },
+  {
+    "page": "contact",
+    "errors": [],
+    "title": "Contact us | JCI Carmona",
+    "fonts": true,
+    "heading": true
+  },
+  {
+    "page": "pms-fixture",
+    "errors": [],
+    "title": "All Projects \u00b7 JCISTEM",
+    "fonts": true,
+    "heading": true
+  }
+]

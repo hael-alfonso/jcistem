@@ -43,9 +43,12 @@ class RemovalLifecycleTest extends TestCase
             ->assertOk()->assertSee($archived->title)->assertDontSee('data-project-remove');
         $this->delete(route('projects.delete', $cancelled), ['reason' => 'No authority'])->assertForbidden();
         $this->actingAs($admin)->get(route('projects.archived', ['archive' => 'completed']))
-            ->assertOk()->assertSee($archived->title)->assertSee('data-project-remove')->assertSee('id="project-remove-dialog"', false);
+            ->assertOk()->assertSee($archived->title)->assertSee('data-confirm-label="Move to Deleted Projects"', false)
+            ->assertSee('data-confirm="Move this project to Deleted Projects?', false)
+            ->assertDontSee('project-remove-dialog');
         $this->get(route('projects.archived', ['archive' => 'cancelled']))
-            ->assertOk()->assertSee($cancelled->title)->assertSee('data-project-remove');
+            ->assertOk()->assertSee($cancelled->title)->assertSee('data-confirm-label="Move to Deleted Projects"', false)
+            ->assertSee('data-confirm="Move this project to Deleted Projects?', false);
 
         foreach ([[$archived, 'completed'], [$cancelled, 'cancelled'], [$declined, 'cancelled'], [$notApproved, 'cancelled']] as [$project, $archiveSection]) {
             $archiveRoute = route('projects.archived', ['archive' => $archiveSection]);

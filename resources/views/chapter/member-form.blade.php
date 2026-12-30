@@ -40,11 +40,11 @@
         <div class="membership-id-note"><strong>JCI Carmona ID</strong><span>{{ $member->member_no ?: 'JCI-CAR-'.now()->format('Y').'-••••• (assigned on save)' }}</span></div>
         <div class="form-grid"><x-field name="profile[joined_on]" label="Membership date" type="date" :value="$profile['joined_on'] ?? ''"/><x-field name="profile[emergency_contact]" label="Emergency contact (optional)" :value="$profile['emergency_contact'] ?? ''"/>
         @if($isAdmin)
-            <x-field name="username" label="Username for sign-in" :value="$member->username" required autocomplete="username"/><x-field name="email" label="Email address" type="email" :value="$member->email" required autocomplete="email"/>
+            <x-field name="username" label="Username for sign-in" :value="$member->username" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="50" pattern="[A-Za-z0-9._\-]+" hint="Use letters, numbers, dots, hyphens, or underscores; up to 50 characters."/><x-field name="email" label="Email address" type="email" :value="$member->email" required autocomplete="email"/>
             <x-field name="role" label="Permanent account role" type="select" :options="['admin'=>'Admin','bod'=>'Board of Directors','treasurer'=>'Treasurer','member'=>'General Member']" :value="$member->role ?? 'member'" required/>
             <x-field name="status" label="Account status" type="select" :options="['active'=>'Active','inactive'=>'Inactive']" :value="$member->status ?? 'active'" required/>
             <p class="hint full">General-member accounts inactive for one full year move automatically to Removed Accounts. Admin, Treasurer, and BOD accounts are not removed by this rule. Restoring an account starts a new inactive period.</p>
-            <x-field name="password" :label="$member->exists ? 'New password (leave blank to keep current)' : 'Initial password'" type="password" :required="!$member->exists" minlength="10" autocomplete="new-password"/>
+            <x-field name="password" :label="$member->exists ? 'New password (leave blank to keep current)' : 'Initial password'" type="password" :required="!$member->exists" minlength="10" autocomplete="new-password" hint="Use at least 10 characters. Enter the same password in the confirmation field."/>
             <x-field name="password_confirmation" label="Confirm password" type="password" :required="!$member->exists" autocomplete="new-password"/>
         @else
             <div class="full membership-account-note">Account role, sign-in details, and activation remain with the chapter administrator.</div>

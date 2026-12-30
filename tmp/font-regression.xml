@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\xampp\htdocs\jci_system\phpunit.xml" tests="12" assertions="234" errors="0" failures="0" skipped="0" time="63.773563">
+    <testsuite name="Feature" tests="12" assertions="234" errors="0" failures="0" skipped="0" time="63.773563">
+      <testsuite name="Tests\Feature\HealthCheckTest" file="C:\xampp\htdocs\jci_system\tests\Feature\HealthCheckTest.php" tests="4" assertions="14" errors="0" failures="0" skipped="0" time="11.071859">
+        <testcase name="test_health_endpoint_checks_database_and_private_storage" file="C:\xampp\htdocs\jci_system\tests\Feature\HealthCheckTest.php" line="12" class="Tests\Feature\HealthCheckTest" classname="Tests.Feature.HealthCheckTest" assertions="1" time="2.067303"/>
+        <testcase name="test_health_endpoint_fails_when_database_is_unavailable" file="C:\xampp\htdocs\jci_system\tests\Feature\HealthCheckTest.php" line="17" class="Tests\Feature\HealthCheckTest" classname="Tests.Feature.HealthCheckTest" assertions="1" time="0.314901"/>
+        <testcase name="test_database_connection_failure_shows_a_safe_retry_page" file="C:\xampp\htdocs\jci_system\tests\Feature\HealthCheckTest.php" line="27" class="Tests\Feature\HealthCheckTest" classname="Tests.Feature.HealthCheckTest" assertions="9" time="0.382329"/>
+        <testcase name="test_session_database_outage_is_handled_without_a_debug_trace" file="C:\xampp\htdocs\jci_system\tests\Feature\HealthCheckTest.php" line="43" class="Tests\Feature\HealthCheckTest" classname="Tests.Feature.HealthCheckTest" assertions="3" time="8.307327"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\PublicEntryTest" file="C:\xampp\htdocs\jci_system\tests\Feature\PublicEntryTest.php" tests="5" assertions="166" errors="0" failures="0" skipped="0" time="15.874789">
+        <testcase name="test_public_and_workspace_pages_keep_navigation_and_assets_working" file="C:\xampp\htdocs\jci_system\tests\Feature\PublicEntryTest.php" line="17" class="Tests\Feature\PublicEntryTest" classname="Tests.Feature.PublicEntryTest" assertions="120" time="2.523144"/>
+        <testcase name="test_member_can_sign_in_with_username_and_email" file="C:\xampp\htdocs\jci_system\tests\Feature\PublicEntryTest.php" line="46" class="Tests\Feature\PublicEntryTest" classname="Tests.Feature.PublicEntryTest" assertions="12" time="12.612745"/>
+        <testcase name="test_invalid_sign_in_shows_an_accessible_field_error_without_refilling_password" file="C:\xampp\htdocs\jci_system\tests\Feature\PublicEntryTest.php" line="60" class="Tests\Feature\PublicEntryTest" classname="Tests.Feature.PublicEntryTest" assertions="7" time="0.119779"/>
+        <testcase name="test_valid_login_replaces_stale_claim_without_exposing_session_controls" file="C:\xampp\htdocs\jci_system\tests\Feature\PublicEntryTest.php" line="74" class="Tests\Feature\PublicEntryTest" classname="Tests.Feature.PublicEntryTest" assertions="9" time="0.157931"/>
+        <testcase name="test_all_three_recovery_steps_work_and_the_new_password_can_sign_in" file="C:\xampp\htdocs\jci_system\tests\Feature\PublicEntryTest.php" line="91" class="Tests\Feature\PublicEntryTest" classname="Tests.Feature.PublicEntryTest" assertions="18" time="0.461190"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\WorkspaceFeedbackAndFiltersTest" file="C:\xampp\htdocs\jci_system\tests\Feature\WorkspaceFeedbackAndFiltersTest.php" tests="3" assertions="54" errors="0" failures="0" skipped="0" time="36.826915">
+        <testcase name="test_success_uses_a_toast_and_warnings_use_a_dialog" file="C:\xampp\htdocs\jci_system\tests\Feature\WorkspaceFeedbackAndFiltersTest.php" line="14" class="Tests\Feature\WorkspaceFeedbackAndFiltersTest" classname="Tests.Feature.WorkspaceFeedbackAndFiltersTest" assertions="8" time="0.289684"/>
+        <testcase name="test_list_filters_accept_an_end_month_alone_and_reject_reversed_or_day_ranges" file="C:\xampp\htdocs\jci_system\tests\Feature\WorkspaceFeedbackAndFiltersTest.php" line="26" class="Tests\Feature\WorkspaceFeedbackAndFiltersTest" classname="Tests.Feature.WorkspaceFeedbackAndFiltersTest" assertions="30" time="32.345135"/>
+        <testcase name="test_profile_errors_identify_the_matching_nested_input_and_keep_format_guidance" file="C:\xampp\htdocs\jci_system\tests\Feature\WorkspaceFeedbackAndFiltersTest.php" line="42" class="Tests\Feature\WorkspaceFeedbackAndFiltersTest" classname="Tests.Feature.WorkspaceFeedbackAndFiltersTest" assertions="16" time="4.192095"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,38 @@
+[
+  {
+    "path": "/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/login",
+    "status": 200,
+    "ttfb_ms": 715,
+    "fcp_ms": 1616,
+    "load_ms": 2273,
+    "transfer_bytes": 190343,
+    "requests": 11,
+    "external_resources": [],
+    "overflow": false,
+    "failed_requests": []
+  },
+  {
+    "path": "/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce",
+    "status": 200,
+    "ttfb_ms": 435,
+    "fcp_ms": 1528,
+    "load_ms": 8425,
+    "transfer_bytes": 762735,
+    "requests": 17,
+    "external_resources": [],
+    "overflow": false,
+    "failed_requests": []
+  },
+  {
+    "path": "/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/login",
+    "status": 200,
+    "ttfb_ms": 399,
+    "fcp_ms": 792,
+    "load_ms": 556,
+    "transfer_bytes": 8186,
+    "requests": 10,
+    "external_resources": [],
+    "overflow": false,
+    "failed_requests": []
+  }
+]

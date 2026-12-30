@@ -55,6 +55,7 @@ Route::middleware(['auth', 'active', \App\Http\Middleware\TrackUserActivity::cla
     Route::get('/projects/{project}/word/{stage}', [ChapterController::class, 'projectWordDocument'])->whereNumber('project')->whereIn('stage', ['concept', 'proposal'])->name('projects.word');
     Route::post('/projects/{project}/partnerships', [ChapterController::class, 'uploadPartnership'])->whereNumber('project')->name('projects.partnerships.store');
     Route::get('/projects/{project}', [ChapterController::class, 'show'])->name('projects.show')->whereNumber('project');
+    Route::get('/projects/{project}/completion-report', [ChapterController::class, 'completionReport'])->name('projects.completion-report')->whereNumber('project');
     Route::delete('/projects/{project}', [ChapterController::class, 'projectDelete'])->name('projects.delete')->whereNumber('project');
     Route::post('/projects/{projectId}/restore', [ChapterController::class, 'projectRestore'])->name('projects.restore')->whereNumber('projectId');
     Route::get('/projects/{project}/proposal', [ChapterController::class, 'proposalPacket'])->name('projects.proposal')->whereNumber('project');

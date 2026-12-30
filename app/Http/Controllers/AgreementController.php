@@ -21,7 +21,7 @@ class AgreementController extends Controller
         $projectIds = ChapterService::visibleProjects($request->user())->pluck('id');
         $agreements = PartnershipAgreement::with(['partner', 'project', 'author'])->whereIn('project_id', $projectIds)
             ->when($request->user()->role !== 'admin', fn ($q) => $q->where(fn ($v) => $v->whereIn('status', ['Approved', 'Executed'])->orWhere('created_by', $request->user()->id)->orWhereHas('project', fn ($p) => $p->where('chair_id', $request->user()->id))))
-            ->latest()->paginate(20);
+            ->latest()->paginate(20)->withQueryString();
         return view('chapter.agreements', compact('agreements'));
     }
 

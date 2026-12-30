@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#132b46">
+    <meta name="description" content="Get to know JCI Carmona: young leaders taking action in Carmona City, Cavite. Explore community stories, learn how to get involved, or sign in to JCISTEM.">
+    <meta property="og:title" content="JCI Carmona | Lead with purpose">
+    <meta property="og:description" content="Leadership, connection, and community action in Carmona City, Cavite. Discover JCI Carmona and the JCISTEM member portal.">
+    <meta property="og:type" content="website">
+    <title>JCI Carmona | Lead with purpose</title>
+    <link rel="icon" type="image/png" href="http://127.0.0.1:8000/assets/images/brand/favicon.png">
+    <script data-font-url="http://127.0.0.1:8000/assets/css/jci-fonts.css?v=1795576854">
+(() => {
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const slowConnection = connection && (
+        connection.saveData ||
+        /^(slow-2g|2g)$/.test(connection.effectiveType || '') ||
+        (typeof connection.downlink === 'number' && connection.downlink > 0 && connection.downlink < 1)
+    );
+
+    if (slowConnection) {
+        document.documentElement.classList.add('data-saver');
+        return;
+    }
+
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = document.currentScript.dataset.fontUrl;
+    stylesheet.media = 'print';
+    stylesheet.onload = () => { stylesheet.media = 'all'; };
+    document.head.appendChild(stylesheet);
+})();
+</script>
+<noscript><link rel="stylesheet" href="http://127.0.0.1:8000/assets/css/jci-fonts.css?v=1795576854"></noscript>
+    <link rel="stylesheet" href="http://127.0.0.1:8000/assets/css/public.css?v=1795575647">
+    <link rel="stylesheet" href="http://127.0.0.1:8000/assets/css/landing.css?v=1795576961">
+    <script defer src="http://127.0.0.1:8000/assets/js/landing.js?v=1792535518"></script>
+    <link rel="stylesheet" href="http://127.0.0.1:8000/assets/css/chapter-public.css?v=1795576961">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="utility-bar"><div class="shell"><span>Local action. A worldwide connection.</span><a href="https://jci.cc/" target="_blank" rel="noopener noreferrer">Discover JCI worldwide <span aria-hidden="true">↗</span></a></div></div>
+<header class="site-header">
+    <div class="shell header-inner">
+        <a class="chapter-brand" href="#top" aria-label="JCI Carmona home">
+    <img src="http://127.0.0.1:8000/assets/images/brand/jci-primary.webp" width="108" height="48" alt="JCI">
+    <span class="chapter-brand-name">Carmona<small>JCI Philippines</small></span>
+</a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+            <a href="#top">Home</a>
+            <details class="nav-dropdown"><summary><span>About</span><span class="ico nav-chevron" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+</span>
+</summary><div class="nav-panel nav-mega nav-mega-three">
+                <section><img src="http://127.0.0.1:8000/assets/images/community/chapter-meeting.jpg" width="586" height="414" alt="" loading="lazy"><h2>Who we are</h2><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/our-chapter">Our chapter <span aria-hidden="true">→</span></a><a href="https://jci.cc/about/" target="_blank" rel="noopener noreferrer">Mission and vision <span aria-hidden="true">↗</span></a></section>
+                <section><img src="http://127.0.0.1:8000/assets/images/community/ngiting-maningning.jpg" width="586" height="414" alt="" loading="lazy"><h2>Leadership in action</h2><a href="#opportunities">Areas of opportunity <span aria-hidden="true">→</span></a><a href="#impact">Community projects <span aria-hidden="true">→</span></a></section>
+                <section><img src="http://127.0.0.1:8000/assets/images/community/bags2school-group.jpg" width="586" height="414" alt="" loading="lazy"><h2>Our network</h2><a href="https://jciphilippines.com/" target="_blank" rel="noopener noreferrer">JCI Philippines <span aria-hidden="true">↗</span></a><a href="https://jci.cc/" target="_blank" rel="noopener noreferrer">JCI Worldwide <span aria-hidden="true">↗</span></a></section>
+            </div></details>
+            <details class="nav-dropdown"><summary><span>What we do</span><span class="ico nav-chevron" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+</span>
+</summary><div class="nav-panel nav-mega nav-mega-four">
+                <section><span class="mega-number">01</span><h2>Individual development</h2><p>Practice leadership through learning and responsibility.</p><a href="#opportunities">Explore opportunities <span aria-hidden="true">→</span></a></section>
+                <section><span class="mega-number">02</span><h2>Community impact</h2><p>Work with partners on practical local needs.</p><a href="#impact">See our projects <span aria-hidden="true">→</span></a></section>
+                <section><span class="mega-number">03</span><h2>Business &amp; enterprise</h2><p>Build professional skills, ideas, and connections.</p><a href="#opportunities">Learn about JCI <span aria-hidden="true">→</span></a></section>
+                <section><span class="mega-number">04</span><h2>International cooperation</h2><p>Connect local action with a worldwide network.</p><a href="https://jci.cc/" target="_blank" rel="noopener noreferrer">Visit JCI Worldwide <span aria-hidden="true">↗</span></a></section>
+            </div></details>
+            <details class="nav-dropdown"><summary><span>Where we are</span><span class="ico nav-chevron" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+</span>
+</summary><div class="nav-panel nav-mega nav-location-menu">
+                <div><span class="mega-kicker">LOCAL CHAPTER</span><h2>Carmona City, Cavite</h2><p>Young leaders creating positive change with communities and partners in Carmona.</p><a class="button button-primary" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/contact">Contact the chapter <span aria-hidden="true">→</span></a></div>
+                <nav aria-label="JCI network locations"><a href="https://jciphilippines.com/" target="_blank" rel="noopener noreferrer"><strong>JCI Philippines</strong><small>Connect with the national organization ↗</small></a><a href="https://jci.cc/" target="_blank" rel="noopener noreferrer"><strong>JCI Worldwide</strong><small>Explore the global network ↗</small></a><a href="#join"><strong>Get involved locally</strong><small>Membership and collaboration →</small></a></nav>
+            </div></details>
+            <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/partners">Partners</a>
+            <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities" >News &amp; Projects</a>
+            <a href="#media">Media</a>
+            <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/contact" >Contact Us</a>
+        </nav>
+        <a class="button button-primary header-login" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/login">Member sign in <span aria-hidden="true">↗</span></a>
+        <details class="mobile-menu"><summary aria-label="Open navigation menu" title="Open menu"><span class="menu-lines" aria-hidden="true"></span></summary><nav aria-label="Mobile navigation"><a href="#top">Home</a><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/our-chapter">About JCI Carmona</a><a href="#opportunities">What we do</a><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities">News &amp; projects</a><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/get-involved">Get involved</a><a href="#media">Media</a><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/partners">Partners</a><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/contact">Contact us</a><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/login">Member sign in <span aria-hidden="true">↗</span></a></nav></details>
+    </div>
+</header>
+<main id="main">
+    <section class="hero" aria-labelledby="hero-title"><div class="shell hero-layout">
+        <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Young leaders. Local action.</p><h1 id="hero-title"><span>JCI Carmona.</span><br>Lead with purpose.<br>Make a difference.</h1><p>Grow as a leader. Connect with people who care. Join JCI Carmona in turning ideas into action for our community.</p><div class="hero-actions"><a class="button button-primary" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/get-involved">Get involved <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#about">Discover our chapter <span aria-hidden="true">↓</span></a></div><div class="hero-location"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9Z"/></svg>
+</span>
+<span>Carmona City, Cavite<small>Connected through JCI Philippines</small></span></div></div>
+        <figure class="hero-visual"><div class="hero-photo"><a class="media-open" data-media href="http://127.0.0.1:8000/assets/images/community/project-lapis.webp" aria-label="View photo: Volunteers and learners at a Project LAPIS literacy session in Barangay Milagrosa, Carmona"><img src="http://127.0.0.1:8000/assets/images/community/project-lapis.webp" alt="Volunteers and learners at a Project LAPIS literacy session in Barangay Milagrosa, Carmona" width="1200" height="756" fetchpriority="high"></a><span class="photo-tag">Community in action</span></div><figcaption><div><span class="eyebrow">Learning together</span><strong>Small steps. Meaningful change.</strong><p>Project LAPIS · Carmona City · January 2026</p></div><a href="#impact" aria-label="Explore the Project LAPIS story"><span aria-hidden="true">↗</span></a></figcaption><a class="photo-credit" href="https://mb.com.ph/2026/02/02/carmona-lgu-rolls-out-literacy-project-for-out-of-school-children-youth" target="_blank" rel="noopener noreferrer">Photo: Leonard Danniel M. Diaz / Manila Bulletin ↗</a></figure>
+    </div></section>
+
+    <div class="chapter-paths"><div class="shell paths-grid">
+        <a href="#opportunities"><span class="path-icon"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3"/><path d="M4 20a5.5 5.5 0 0 1 11 0M16 7.5a3 3 0 0 1 0 5.8"/></svg>
+</span>
+</span><span><strong>Find your opportunity</strong><small>Learn, connect, and contribute</small></span><b aria-hidden="true">↗</b></a>
+        <a href="#impact"><span class="path-icon"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9Z"/></svg>
+</span>
+</span><span><strong>See community action</strong><small>Explore stories from Carmona</small></span><b aria-hidden="true">↗</b></a>
+        <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/login"><span class="path-icon"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+</span>
+</span><span><strong>Already a member?</strong><small>Sign in to your JCISTEM workspace</small></span><b aria-hidden="true">↗</b></a>
+    </div></div>
+
+    <section class="section shell about-layout" id="about" aria-labelledby="about-title">
+        <div class="section-heading"><p class="eyebrow">Meet JCI Carmona</p><h2 id="about-title">A place to grow.<br>A community to<br><span>grow with.</span></h2><a class="text-link" href="https://jciphilippines.com/" target="_blank" rel="noopener noreferrer">Meet the JCI Philippines network <span aria-hidden="true">↗</span></a></div>
+        <div class="about-copy"><p class="lead">Learn new skills. Meet people. Help Carmona.</p><p>JCI Carmona brings young people together to learn, lead, and help the community in Carmona City, Cavite. We are part of the JCI Philippines network.</p><p>Members build skills by planning projects, working in teams, and helping with local activities.</p><div class="mission-card"><span class="eyebrow">The mission we share with JCI</span><p>To provide leadership development opportunities that empower young people to create positive change.</p><a class="text-link" href="https://jci.cc/about/" target="_blank" rel="noopener noreferrer">JCI mission and vision <span aria-hidden="true">↗</span></a></div></div>
+    </section>
+
+    <section class="section opportunities" id="opportunities" aria-labelledby="opportunity-title"><div class="shell">
+        <div class="section-heading split-heading opportunity-heading"><div><p class="eyebrow">Four areas of opportunity</p><h2 id="opportunity-title">More ways to grow.<br><span>More ways to contribute.</span></h2></div><p>JCI's four areas connect personal development with opportunities to work with others, locally and around the world.</p></div>
+        <div class="opportunity-grid">
+            <article class="opportunity-card"><a class="media-open opportunity-image" data-media href="http://127.0.0.1:8000/assets/images/community/chapter-meeting.jpg" aria-label="View JCI Carmona chapter meeting photo"><img src="http://127.0.0.1:8000/assets/images/community/chapter-meeting.jpg" alt="JCI Carmona members at a chapter meeting" width="586" height="414" loading="lazy" decoding="async"></a><h3>Individual Development</h3><p>Practice communication, teamwork, and leadership by learning and taking responsibility.</p></article>
+            <article class="opportunity-card"><a class="media-open opportunity-image" data-media href="http://127.0.0.1:8000/assets/images/community/bags2school-group.jpg" aria-label="View JCI Carmona Bags2School photo"><img src="http://127.0.0.1:8000/assets/images/community/bags2school-group.jpg" alt="JCI Carmona volunteers and children at Bags2School 2026" width="586" height="414" loading="lazy" decoding="async"></a><h3>Community Impact</h3><p>Work with others to understand local needs and take thoughtful, practical action.</p></article>
+            <article class="opportunity-card"><a class="media-open opportunity-image" data-media href="http://127.0.0.1:8000/assets/images/opportunities/business.webp" aria-label="View JCI business and entrepreneurship photo"><img src="http://127.0.0.1:8000/assets/images/opportunities/business.webp" alt="JCI entrepreneurship event with people browsing stalls" width="700" height="700" loading="lazy" decoding="async"></a><h3>Business &amp; Entrepreneurship</h3><p>Exchange ideas, develop an enterprising mindset, and build professional connections.</p></article>
+            <article class="opportunity-card"><a class="media-open opportunity-image" data-media href="http://127.0.0.1:8000/assets/images/opportunities/international.webp" aria-label="View JCI international cooperation photo"><img src="http://127.0.0.1:8000/assets/images/opportunities/international.webp" alt="JCI members gathered with national flags at an international event" width="700" height="467" loading="lazy" decoding="async"></a><h3>International Cooperation</h3><p>Learn from different cultures and connect with young leaders across the JCI network.</p></article>
+        </div><a class="text-link opportunity-source" href="https://jci.cc/" target="_blank" rel="noopener noreferrer">Explore the four areas at JCI Worldwide <span aria-hidden="true">↗</span></a>
+    </div></section>
+
+    <section class="section shell" id="impact" aria-labelledby="impact-title">
+        <div class="section-heading split-heading"><div><p class="eyebrow">Community stories · 2026</p><h2 id="impact-title">Projects that help.<br><span>People who care.</span></h2></div><p>Start with these selected 2026 projects. Each story includes the activity date and a link to its source.</p></div>
+        <div class="chapter-story-grid">
+    <article class="chapter-story-card">
+            <a class="chapter-story-image media-open" data-media href="http://127.0.0.1:8000/assets/images/community/project-lapis.webp" aria-label="View image for Project LAPIS"><img src="http://127.0.0.1:8000/assets/images/community/project-lapis.webp" alt="Project LAPIS" width="600" height="400" loading="lazy" decoding="async"></a>
+        <div class="chapter-story-copy">
+        <p class="eyebrow">Community project &middot; Education</p>
+        <p class="chapter-story-date">24 and 31 January 2026</p>
+        <h3><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/project-lapis">Project LAPIS</a></h3>
+        <p>Literacy support for out-of-school children and youth in Carmona.</p>
+        <a class="text-link" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/project-lapis">Read the story <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+</span>
+</a>
+    </div>
+</article>
+    <article class="chapter-story-card">
+            <a class="chapter-story-image media-open" data-media href="http://127.0.0.1:8000/assets/images/community/habi-at-kulay.webp" aria-label="View image for Habi at Kulay"><img src="http://127.0.0.1:8000/assets/images/community/habi-at-kulay.webp" alt="Habi at Kulay" width="600" height="400" loading="lazy" decoding="async"></a>
+        <div class="chapter-story-copy">
+        <p class="eyebrow">Arts activity &middot; Arts &amp; youth</p>
+        <p class="chapter-story-date">4–6 February 2026</p>
+        <h3><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/habi-at-kulay">Habi at Kulay</a></h3>
+        <p>A space for young people to share their creativity and celebrate local culture.</p>
+        <a class="text-link" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/habi-at-kulay">Read the story <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+</span>
+</a>
+    </div>
+</article>
+    <article class="chapter-story-card">
+            <a class="chapter-story-image media-open" data-media href="http://127.0.0.1:8000/assets/images/community/project-musa.webp" aria-label="View image for Project M.U.S.A. · Year 3"><img src="http://127.0.0.1:8000/assets/images/community/project-musa.webp" alt="Project M.U.S.A. · Year 3" width="600" height="400" loading="lazy" decoding="async"></a>
+        <div class="chapter-story-copy">
+        <p class="eyebrow">Community project &middot; Livelihood</p>
+        <p class="chapter-story-date">20 March 2026</p>
+        <h3><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/project-musa">Project M.U.S.A. · Year 3</a></h3>
+        <p>Practical creativity and skills development with mothers in Barangay Lantic.</p>
+        <a class="text-link" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/project-musa">Read the story <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+</span>
+</a>
+    </div>
+</article>
+    <article class="chapter-story-card">
+            <a class="chapter-story-image media-open" data-media href="http://127.0.0.1:8000/assets/images/community/project-bloom.webp" aria-label="View image for Project BLOOM"><img src="http://127.0.0.1:8000/assets/images/community/project-bloom.webp" alt="Project BLOOM" width="600" height="400" loading="lazy" decoding="async"></a>
+        <div class="chapter-story-copy">
+        <p class="eyebrow">Community project &middot; Health &amp; wellbeing</p>
+        <p class="chapter-story-date">22 March 2026</p>
+        <h3><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/project-bloom">Project BLOOM</a></h3>
+        <p>Body literacy, reproductive health, and mental wellness for mothers and teenage daughters.</p>
+        <a class="text-link" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/project-bloom">Read the story <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+</span>
+</a>
+    </div>
+</article>
+    <article class="chapter-story-card">
+            <a class="chapter-story-image media-open" data-media href="http://127.0.0.1:8000/assets/images/community/ngiting-maningning.jpg" aria-label="View image for Ngiting Maningning, Batang Masayahin"><img src="http://127.0.0.1:8000/assets/images/community/ngiting-maningning.jpg" alt="Ngiting Maningning, Batang Masayahin" width="600" height="400" loading="lazy" decoding="async"></a>
+        <div class="chapter-story-copy">
+        <p class="eyebrow">Community project &middot; Health &amp; wellbeing</p>
+        <p class="chapter-story-date">13 June 2026</p>
+        <h3><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/ngiting-maningning">Ngiting Maningning, Batang Masayahin</a></h3>
+        <p>Helping children build everyday habits for healthier smiles.</p>
+        <a class="text-link" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/ngiting-maningning">Read the story <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+</span>
+</a>
+    </div>
+</article>
+    <article class="chapter-story-card">
+            <a class="chapter-story-image media-open" data-media href="http://127.0.0.1:8000/assets/images/community/bags2school-group.jpg" aria-label="View image for Bags2School 2026"><img src="http://127.0.0.1:8000/assets/images/community/bags2school-group.jpg" alt="Bags2School 2026" width="600" height="400" loading="lazy" decoding="async"></a>
+        <div class="chapter-story-copy">
+        <p class="eyebrow">Community project &middot; Education</p>
+        <p class="chapter-story-date">27 June 2026</p>
+        <h3><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/bags2school">Bags2School 2026</a></h3>
+        <p>Community connections beyond Carmona, with learning at the center.</p>
+        <a class="text-link" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/bags2school">Read the story <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+</span>
+</a>
+    </div>
+</article>
+</div>
+<div class="chapter-discover"><div><p class="eyebrow">14 July 2026 · Regional volunteer forum</p><h3>Every contribution matters.</h3><p>JCI Carmona shared how young volunteers can help vulnerable groups at the CALABARZON International Volunteer Year forum.</p></div><a class="button button-primary" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/volunteer-year-forum">Read the forum story</a></div>
+<div class="chapter-discover"><div><h3>See more chapter activities.</h3><p>Browse chapter projects, meetings, and volunteer updates.</p></div><a class="button button-primary" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities">All projects &amp; activities <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+</span>
+</a></div>
+        <section class="chapter-gallery" id="media" aria-labelledby="gallery-title">
+    <div class="gallery-heading">
+        <div>
+            <p class="eyebrow">From our chapter</p>
+            <h3 id="gallery-title">Bags2School 2026</h3>
+            <p class="gallery-date"><time datetime="2026-06-27">27 June 2026</time><span aria-hidden="true">·</span>La Trinidad, Benguet</p>
+        </div>
+        <p><a class="text-link" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities/bags2school">Read about this activity <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+</span>
+</a></p>
+    </div>
+    <p class="gallery-date">Select any photo to view it full size.</p>
+    <div class="gallery-grid">
+        <figure>
+            <a class="media-open" data-media href="http://127.0.0.1:8000/assets/images/community/bags2school-group.jpg" aria-label="View photo: Bags2School participants and learners gathered at Talinguroy Elementary School with JCI Carmona and JCI B.L.I.S.T.T. banners"><img src="http://127.0.0.1:8000/assets/images/community/bags2school-group.jpg" alt="Bags2School participants and learners gathered at Talinguroy Elementary School with JCI Carmona and JCI B.L.I.S.T.T. banners" width="586" height="414" loading="lazy" decoding="async"></a>
+            <figcaption>Together for young learners.</figcaption>
+        </figure>
+        <figure>
+            <a class="media-open" data-media href="http://127.0.0.1:8000/assets/images/community/bags2school-preparation.jpg" aria-label="View photo: JCI volunteers preparing bags and learning materials for the Bags2School activity"><img src="http://127.0.0.1:8000/assets/images/community/bags2school-preparation.jpg" alt="JCI volunteers preparing bags and learning materials for the Bags2School activity" width="586" height="414" loading="lazy" decoding="async"></a>
+            <figcaption>Preparing materials with care.</figcaption>
+        </figure>
+        <figure>
+            <a class="media-open" data-media href="http://127.0.0.1:8000/assets/images/community/bags2school-activity.jpg" aria-label="View photo: Participants taking part in the Bags2School program at Talinguroy Elementary School"><img src="http://127.0.0.1:8000/assets/images/community/bags2school-activity.jpg" alt="Participants taking part in the Bags2School program at Talinguroy Elementary School" width="586" height="414" loading="lazy" decoding="async"></a>
+            <figcaption>Working with the school community.</figcaption>
+        </figure>
+    </div>
+    <div class="stories-follow">
+        <span>Photos: JCI Carmona · Shared by the chapter on 20 August 2026.</span>
+        <a class="text-link" href="https://www.facebook.com/jcicarmonaofficial/posts/pfbid0zduN6nJyszDVyptR5eqBb62BCj2UkkQHCHwsJCKL3aDMA3h9cSE8FwrbseaTQJZml" target="_blank" rel="noopener noreferrer">View the original chapter post <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
+    </section>
+
+    <section class="section partners-section" id="partners" aria-labelledby="partners-title"><div class="shell partners-layout">
+        <div class="section-heading partners-heading"><p class="eyebrow">Community collaboration</p><h2 id="partners-title">Local partners.<br><span>Shared purpose.</span></h2><p>JCI Carmona works alongside civic, education, youth, and community groups to turn local needs into practical action.</p><a class="button button-primary" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/contact?category=partnership">Propose a partnership <span aria-hidden="true">→</span></a></div>
+        <div class="partners-content">
+            <p class="partners-note">Organizations featured in recent JCI Carmona initiatives</p>
+            <div class="partner-grid" role="list">
+                <article role="listitem"><div class="partner-card-top"><span class="partner-logo"><img src="http://127.0.0.1:8000/assets/images/partners/city-of-carmona-optimized.png" width="360" height="360" alt="" loading="lazy"></span><span class="partner-type">Local government</span></div><h3>City Government of Carmona</h3><p>Community programs and citywide youth initiatives.</p></article>
+                <article role="listitem"><div class="partner-card-top"><span class="partner-logo"><img src="http://127.0.0.1:8000/assets/images/partners/caydo.webp" width="512" height="512" alt="" loading="lazy"></span><span class="partner-type">Youth development</span></div><h3>Community Affairs and Youth Development Office</h3><p>Youth participation, citizenship, and local leadership.</p></article>
+                <article role="listitem"><div class="partner-card-top"><span class="partner-logo partner-logo-cvsu"><img src="http://127.0.0.1:8000/assets/images/partners/cavite-state-university-optimized.png" width="360" height="325" alt="" loading="lazy"></span><span class="partner-type">Education</span></div><h3>Cavite State University – Carmona Campus</h3><p>Learning, volunteerism, and student engagement.</p></article>
+                <article role="listitem"><div class="partner-card-top"><span class="partner-logo"><img src="http://127.0.0.1:8000/assets/images/partners/iskolar-ng-bayan.webp" width="512" height="511" alt="" loading="lazy"></span><span class="partner-type">Youth network</span></div><h3>Iskolar ng Bayan ng Carmona Cavite</h3><p>Connecting scholars with service opportunities.</p></article>
+                <article role="listitem"><div class="partner-card-top"><span class="partner-logo partner-logo-rotaract"><img src="http://127.0.0.1:8000/assets/images/partners/rotaract-optimized.png" width="352" height="360" alt="" loading="lazy"></span><span class="partner-type">Civic network</span></div><h3>Rotaract Club of Carmona</h3><p>Coordinating volunteer-led community action.</p></article>
+                <article role="listitem"><div class="partner-card-top"><span class="partner-logo"><img src="http://127.0.0.1:8000/assets/images/partners/carmona-childrens-federation.webp" width="512" height="512" alt="" loading="lazy"></span><span class="partner-type">Child participation</span></div><h3>Carmona Children’s Federation</h3><p>Supporting inclusive learning and youth-focused programs.</p></article>
+            </div>
+            <p class="partners-disclaimer">These groups are named in the activities featured on this website.</p><a class="text-link" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/partners">See all featured groups and their activities &rarr;</a>
+        </div>
+    </div></section>
+
+    <section class="portal-section" id="portal" aria-labelledby="portal-title"><div class="shell portal-layout">
+        <div class="portal-copy"><div class="portal-system"><img src="http://127.0.0.1:8000/assets/images/brand/logo.png" width="49" height="60" alt=""><span>JCISTEM<small>JCI Carmona member portal</small></span></div><p class="eyebrow">For our chapter members</p><h2 id="portal-title">Your chapter work.<br>One connected space.</h2><p>JCISTEM helps members and officers stay organized, follow up on responsibilities, and keep chapter work moving.</p><a class="button button-white" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/login">Sign in to JCISTEM <span aria-hidden="true">→</span></a><small>Account access requires chapter administrator approval.</small></div>
+        <div class="portal-features"><article><span><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 12l2 2 4.5-4.5"/></svg>
+</span>
+</span><div><h3>Projects &amp; tasks</h3><p>Follow project progress, check assignments, and coordinate your next steps.</p></div></article><article><span><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4M17 2.5v4M3 9h18"/></svg>
+</span>
+</span><div><h3>Calendar &amp; updates</h3><p>Keep track of chapter schedules and notifications in your workspace.</p></div></article><article><span><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>
+</span>
+</span><div><h3>Documents &amp; records</h3><p>Find the project files and chapter records available to your role.</p></div></article><article><span><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h6"/></svg>
+</span>
+</span><div><h3>Membership dues</h3><p>Check your dues and payment records. Finance tools are available to authorized officers.</p></div></article></div>
+    </div></section>
+
+    <section class="section shell" id="join" aria-labelledby="join-title"><div class="section-heading join-heading"><p class="eyebrow">Start a conversation</p><h2 id="join-title">There's a place for<br><span>your next step.</span></h2><p>Interested in membership, a community initiative, or working together? Connect with the chapter to learn how you can take part.</p></div><div class="join-grid">
+        <article><span class="join-number">01 / Become a member</span><h3>Grow with the chapter.</h3><p>Ask about membership, orientation, and the next opportunity to meet JCI Carmona.</p><a class="text-link" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/contact?category=membership">Send a membership inquiry <span aria-hidden="true">→</span></a></article>
+        <article><span class="join-number">02 / Work together</span><h3>Bring an idea to life.</h3><p>Discuss a community need, a collaboration, or ways your organization could contribute.</p><a class="text-link" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/contact?category=partnership">Contact the chapter <span aria-hidden="true">→</span></a></article>
+        <article><span class="join-number">03 / Explore the network</span><h3>Find your connection.</h3><p>Use JCI Philippines' membership inquiry form to be referred to a local chapter.</p><a class="text-link" href="https://jciphilippines.com/get-involved/join-us/" target="_blank" rel="noopener noreferrer">Visit JCI Philippines <span aria-hidden="true">↗</span></a></article>
+    </div></section>
+
+    <section class="faq-section" id="questions" aria-labelledby="faq-title"><div class="shell faq-layout"><div class="section-heading"><p class="eyebrow">A little guidance</p><h2 id="faq-title">Good to know.</h2><p>A few answers to help you find your way.</p></div><div class="faq-list">
+        <details><summary>What is JCI Carmona?<span aria-hidden="true">+</span></summary><p>JCI Carmona is a local chapter connected to JCI Philippines and Junior Chamber International. JCI provides opportunities for young people to develop leadership skills and create positive change.</p></details>
+        <details><summary>How do I get involved?<span aria-hidden="true">+</span></summary><p>Contact <a href="https://www.facebook.com/jcicarmonaofficial" target="_blank" rel="noopener noreferrer">JCI Carmona on Facebook ↗</a> to ask about membership, orientation, or collaboration. The chapter can explain current opportunities and requirements.</p></details>
+        <details><summary>Who can sign in to JCISTEM?<span aria-hidden="true">+</span></summary><p>Members and officers with an active, chapter-approved account can sign in. The tools and records you can access depend on your assigned role. Membership inquiries are handled separately from portal access.</p></details>
+        <details><summary>I am a member. How do I access my account?<span aria-hidden="true">+</span></summary><p>Choose <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/login">Member sign in</a> and enter your username or registered email and password. If you have forgotten your password, choose <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/forgot-password">Forgot password?</a>. If you need an account, <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/register">register here</a>. A chapter administrator approves new accounts before sign in.</p></details>
+    </div></div></section>
+    <section class="section shell" aria-label="Contact JCI Carmona"><aside class="chapter-connect" aria-label="Connect with JCI Carmona"><div><p class="eyebrow">Contact JCI Carmona</p><h2>Let’s talk.</h2><p>Want to join, help with a project, or work with us? Send a message to the chapter.</p><p><strong>Location:</strong> Carmona, Philippines, 4116</p></div><div class="chapter-connect-links"><a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/contact"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8-8-2Z"/><path d="m11 13 5-5"/></svg>
+</span>
+<span>Send a message<small>Use our website contact form</small></span><span aria-hidden="true">→</span></a><a href="https://www.facebook.com/jcicarmonaofficial" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21v-8h3l.5-4H14V7c0-1 .5-1.5 1.5-1.5H18V2.2c-.7-.1-1.8-.2-3-.2-3 0-5 1.8-5 5v2H7v4h3v8"/></svg>
+</span>
+<span>JCI Carmona on Facebook<small>Read the latest chapter updates</small></span><span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/jcicarmona/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+</span>
+<span>@jcicarmona<small>See project photos and stories</small></span><span aria-hidden="true">↗</span></a></div></aside>
+</section>
+</main>
+<footer class="site-footer" id="footer" aria-label="JCI Carmona footer">
+    <div class="shell footer-main">
+        <div class="footer-brand">
+            <a class="chapter-brand" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce#top" aria-label="JCI Carmona home">
+    <img src="http://127.0.0.1:8000/assets/images/brand/jci-primary.webp" width="108" height="48" alt="JCI">
+    <span class="chapter-brand-name">Carmona<small>JCI Philippines</small></span>
+</a>
+            <h2>Stay connected.</h2>
+            <p>Follow JCI Carmona for chapter updates, community stories, and ways to get involved.</p>
+            <a class="button button-primary" href="https://www.facebook.com/jcicarmonaofficial" target="_blank" rel="noopener noreferrer">Follow JCI Carmona <span aria-hidden="true">↗</span></a>
+            <div class="footer-contact-list" aria-label="Chapter contact details">
+                <a href="https://www.bing.com/maps?where1=Carmona%2C%20Philippines%2C%204116" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+</span>
+<span>Carmona, Philippines, 4116</span></a>
+                <a href="tel:+639678994639"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"/></svg>
+</span>
+<span>0967 899 4639</span></a>
+                <a href="mailto:jcicarmona2024@gmail.com"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+</span>
+<span>jcicarmona2024@gmail.com</span></a>
+            </div>
+        </div>
+        <div class="footer-content">
+            <div class="footer-links">
+                <nav aria-label="Footer menu">
+                    <h2>Menu</h2>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce#top">Home</a>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/our-chapter">About us</a>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce#opportunities">What we do</a>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/partners">Partners</a>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/activities">Projects &amp; activities</a>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/get-involved">Get involved</a>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce#media">Media</a>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/contact">Contact us</a>
+                </nav>
+                <nav aria-label="Connect with JCI">
+                    <h2>Connect</h2>
+                    <a href="https://www.facebook.com/jcicarmonaofficial" target="_blank" rel="noopener noreferrer">JCI Carmona <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.instagram.com/jcicarmona/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+                    <a href="https://jciphilippines.com/" target="_blank" rel="noopener noreferrer">JCI Philippines <span aria-hidden="true">↗</span></a>
+                    <a href="https://jci.cc/" target="_blank" rel="noopener noreferrer">JCI Worldwide <span aria-hidden="true">↗</span></a>
+                    <a href="https://jciphilippines.com/get-involved/join-us/" target="_blank" rel="noopener noreferrer">Membership inquiries <span aria-hidden="true">↗</span></a>
+                </nav>
+                <nav aria-label="Member resources">
+                    <h2>Resources</h2>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/login">Member sign in</a>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/register">Register an account</a>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/forgot-password">Account recovery</a>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce#portal">About JCISTEM</a>
+                    <a href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce#questions">Common questions</a>
+                </nav>
+            </div>
+            <div class="footer-connect">
+                <div>
+                    <h2>Follow us</h2>
+                    <a class="footer-social" href="https://www.facebook.com/jcicarmonaofficial" target="_blank" rel="noopener noreferrer">
+                        <span class="facebook-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M24 12a12 12 0 1 0-13.875 11.854v-8.385H7.078V12h3.047V9.356c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.513c-1.49 0-1.956.925-1.956 1.875V12h3.328l-.532 3.469h-2.796v8.385A12.003 12.003 0 0 0 24 12Z"/></svg></span>
+                        <span>JCI Carmona on Facebook <span aria-hidden="true">↗</span></span>
+                    </a>
+                    <a class="footer-social" href="https://www.instagram.com/jcicarmona/" target="_blank" rel="noopener noreferrer"><span class="facebook-icon"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+</span>
+</span><span>@jcicarmona <span aria-hidden="true">↗</span></span></a>
+                </div>
+                <div class="footer-portal">
+                    <h2>Your member portal</h2>
+                    <p>Projects, schedules, and chapter records in one place.</p>
+                    <a class="text-link" href="http://127.0.0.1:8000/workspaces/604b78a5-0666-4a3a-96f1-8982c3a320ce/login">Open JCISTEM <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 JCI Carmona. JCISTEM member portal.</span>
+                <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            </div>
+        </div>
+    </div>
+</footer>
+<dialog class="media-viewer" aria-labelledby="media-viewer-title">
+    <div class="media-viewer-shell">
+        <header class="media-viewer-toolbar">
+            <span id="media-viewer-title">JCI photos and videos</span>
+            <button type="button" class="media-viewer-control" data-media-close aria-label="Close viewer" title="Close viewer" autofocus><span aria-hidden="true">×</span></button>
+        </header>
+        <div class="media-viewer-stage">
+            <img data-media-image alt="" hidden>
+            <video data-media-video controls playsinline preload="metadata" hidden></video>
+        </div>
+        <div class="media-viewer-bottom">
+            <button type="button" class="media-viewer-control" data-media-prev aria-label="Previous photo" title="Previous photo"><span aria-hidden="true">←</span></button>
+            <div aria-live="polite" aria-atomic="true"><p data-media-caption></p><small data-media-count></small></div>
+            <button type="button" class="media-viewer-control" data-media-next aria-label="Next photo" title="Next photo"><span aria-hidden="true">→</span></button>
+        </div>
+    </div>
+</dialog>
+</body>
+</html>

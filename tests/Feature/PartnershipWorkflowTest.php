@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\{BodDecision, Loi, Partner, PartnershipAgreement, Project, User};
+use App\Models\{BodDecision, Loi, Partner, PartnerActivity, PartnershipAgreement, Project, User};
 use App\Support\ChapterForms;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -12,6 +12,33 @@ use Tests\TestCase;
 class PartnershipWorkflowTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_partner_history_pages_are_independent_and_keep_document_visibility(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'status' => 'active']);
+        $member = User::factory()->create(['role' => 'member', 'status' => 'active']);
+        $project = Project::create(['created_by' => $admin->id, 'title' => 'Partner history project', 'status' => 'Ongoing']);
+        $partner = Partner::create(['name' => 'History partner']);
+
+        foreach (range(1, 11) as $number) {
+            Loi::create(['partner_id' => $partner->id, 'project_id' => $project->id, 'created_by' => $admin->id, 'title' => "Public letter $number", 'status' => 'Sent']);
+            PartnershipAgreement::create(['partner_id' => $partner->id, 'project_id' => $project->id, 'created_by' => $admin->id, 'title' => "Public agreement $number", 'status' => 'Approved', 'terms' => []]);
+            PartnerActivity::create(['partner_id' => $partner->id, 'created_by' => $admin->id, 'occurred_on' => '2026-11-25', 'type' => 'Call', 'title' => "Contact $number"]);
+        }
+
+        $privateLetter = Loi::create(['partner_id' => $partner->id, 'project_id' => $project->id, 'created_by' => $admin->id, 'title' => 'Private draft letter', 'status' => 'Draft']);
+        $privateAgreement = PartnershipAgreement::create(['partner_id' => $partner->id, 'project_id' => $project->id, 'created_by' => $admin->id, 'title' => 'Private draft agreement', 'status' => 'Draft', 'terms' => []]);
+
+        $page = $this->actingAs($admin)->get(route('partners.show', [$partner, 'letters_page' => 2, 'activities_page' => 2]))->assertOk()->getContent();
+        $this->assertStringContainsString('External LOI history pages', $page);
+        $this->assertStringContainsString('Contact history pages', $page);
+        $this->assertStringContainsString('letters_page=2&amp;activities_page=2&amp;agreements_page=2#partner-agreements', $page);
+        $this->assertStringContainsString('Showing <strong>11&ndash;12</strong> of <strong>12</strong>', $page);
+
+        $memberPage = $this->actingAs($member)->get(route('partners.show', $partner))->assertOk();
+        $memberPage->assertDontSee($privateLetter->title)->assertDontSee($privateAgreement->title);
+        $memberPage->assertSee('Public letter 11')->assertSee('Public agreement 11');
+    }
 
     public function test_external_loi_requires_admin_approval_before_print_and_records_delivery_in_partner_history(): void
     {

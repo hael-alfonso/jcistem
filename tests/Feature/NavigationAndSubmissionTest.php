@@ -117,7 +117,7 @@ class NavigationAndSubmissionTest extends TestCase
             ->assertSessionHasNoErrors();
         $this->assertDatabaseHas('notifications', ['user_id' => $admin->id, 'title' => $project->title, 'requires_open' => true]);
         $this->get('/dashboard')->assertOk()->assertSee('Admin community project');
-        $this->get('/projects?filter=review')->assertOk()->assertSee('Admin community project')->assertSee('aria-label="Open project for review: '.$project->title.'"', false);
+        $this->get('/projects?filter=review')->assertOk()->assertSee('Admin community project')->assertSee('aria-label="View full project details: '.$project->title.'"', false);
         $this->get('/projects/'.$project->id)->assertOk()->assertSee('Send for Budget Review')->assertSee('both project owner and Admin reviewer');
         $this->post('/projects/'.$project->id.'/transition', ['action' => 'endorse', 'comments' => 'Admin compliance complete'])
             ->assertSessionHasNoErrors();

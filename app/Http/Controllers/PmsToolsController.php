@@ -80,7 +80,7 @@ class PmsToolsController extends Controller
     public function templates()
     {
         return view('chapter.templates', [
-            'templates' => DocumentTemplate::latest()->paginate(20),
+            'templates' => DocumentTemplate::latest()->paginate(20)->withQueryString(),
             'referenceForms' => config('reference_forms'),
         ]);
     }

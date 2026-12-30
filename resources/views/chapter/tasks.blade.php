@@ -8,6 +8,7 @@
     $createProjects = request()->filled('project') ? $managedProjects->where('id', request()->integer('project')) : $managedProjects;
     $setupProjects = request()->filled('project') ? $taskSetupProjects->where('id', request()->integer('project')) : $taskSetupProjects;
     $hasFilters = request()->filled('q') || request()->filled('project') || request()->filled('status') || request()->filled('assignee') || request()->filled('from') || request()->filled('to');
+    $viewQuery = request()->only(['q', 'project', 'status', 'from', 'to']);
 @endphp
 
 <div class="page-heading collection-heading">
@@ -18,6 +19,10 @@
     </div>
     @if($createProjects->isNotEmpty())<button class="btn primary" type="button" data-task-dialog-open="{{ $createProjects->count() === 1 ? 'task-create-'.$createProjects->first()->id : 'task-project-picker' }}"><x-icon name="plus" /> New Task</button>@endif
 </div>
+<nav class="project-folder-nav task-view-nav" aria-label="Task views">
+    <a href="{{ route('tasks', ['mine' => 0] + $viewQuery) }}" @if(!$mine) aria-current="page" @endif><x-icon name="checklist" /><span><strong>Task Monitoring</strong><small>Work across chapter projects</small></span></a>
+    <a href="{{ route('tasks', ['mine' => 1] + $viewQuery) }}" @if($mine) aria-current="page" @endif><x-icon name="user" /><span><strong>My Tasks</strong><small>Your assignments and next steps</small></span></a>
+</nav>
 
 @if($selectedProject)
 <div class="task-chair-guide task-selected-project" role="note">
@@ -36,7 +41,7 @@
 @if($taskTotal > 0)
 <section class="task-health-strip" aria-label="Task progress">
     <div class="task-health-progress">
-        <span>Overall completion</span>
+        <span>Task completion <small>{{ $doneTasks }} of {{ $taskTotal }} tasks across all statuses</small></span>
         <progress max="100" value="{{ $progress }}" aria-label="{{ $progress }} percent of tasks completed"></progress>
         <strong>{{ $progress }}%</strong>
     </div>
@@ -44,14 +49,14 @@
 </section>
 @endif
 
-<form class="list-filters collection-toolbar task-toolbar" method="GET" action="{{ route('tasks') }}">
+<form class="list-filters collection-toolbar task-toolbar {{ $mine ? 'is-mine' : '' }}" method="GET" action="{{ route('tasks') }}">
     <input type="hidden" name="mine" value="{{ $mine ? 1 : 0 }}">
     <label class="task-search-field">Find task<input name="q" value="{{ request('q') }}" placeholder="Task or project title"></label>
-    <label>Project<select name="project"><option value="">All projects</option>@foreach($visibleProjects as $project)<option value="{{ $project->id }}" @selected((string) request('project') === (string) $project->id)>{{ $project->title }}</option>@endforeach</select></label>
-    <label>Task status<select name="status">@foreach($statusOptions as $value => $label)<option value="{{ $value }}" @selected((string) request('status', '') === (string) $value)>{{ $label }}</option>@endforeach</select></label>
+    <label class="task-project-field">Project<select name="project"><option value="">All projects</option>@foreach($visibleProjects as $project)<option value="{{ $project->id }}" @selected((string) request('project') === (string) $project->id)>{{ $project->title }}</option>@endforeach</select></label>
+    <input type="hidden" name="status" value="{{ request('status') }}">
     @unless($mine)<label>Assigned to<select name="assignee"><option value="">Anyone</option>@foreach($assignableMembers as $person)<option value="{{ $person->id }}" @selected((string) request('assignee') === (string) $person->id)>{{ $person->name }}</option>@endforeach</select></label>@endunless
-    <label>Due from month<input type="month" name="from" value="{{ request('from') }}"></label>
-    <label>Due to month<input type="month" name="to" value="{{ request('to') }}"></label>
+    <label class="task-date-field">Due from month<input type="month" name="from" value="{{ request('from') }}"></label>
+    <label class="task-date-field">Due to month<input type="month" name="to" value="{{ request('to') }}"></label>
     <div class="task-filter-actions"><button class="btn secondary" type="submit"><x-icon name="filter" /> Apply</button>
     @if(request()->filled('q') || request()->filled('project') || request()->filled('status') || request()->filled('assignee') || request()->filled('from') || request()->filled('to'))
         <a class="text-link" href="{{ route('tasks', ['mine' => $mine ? 1 : 0]) }}"><x-icon name="close" /> Clear filters</a>
@@ -64,8 +69,13 @@
             <h2>Task list</h2>
             <p>{{ number_format($tasks->total()) }} {{ \Illuminate\Support\Str::plural('task', $tasks->total()) }} {{ $mine ? 'assigned to you' : 'in this view' }}</p>
         </div>
-        <a class="btn secondary" href="{{ route('tasks', ['mine' => $mine ? 0 : 1] + array_filter(['q' => request('q'), 'project' => request('project'), 'status' => request('status'), 'from' => request('from'), 'to' => request('to')])) }}"><x-icon name="{{ $mine ? 'users' : 'user' }}" /> {{ $mine ? 'View All Tasks' : 'View My Tasks' }}</a>
+        <span class="task-list-order"><x-icon name="calendar" /> Open tasks &amp; earliest due first</span>
     </div>
+    <nav class="task-status-tabs" aria-label="Filter tasks by status">
+        @foreach($statusOptions as $value => $label)
+            <a href="{{ route('tasks', ['mine' => $mine ? 1 : 0, 'status' => $value] + request()->except(['page', 'status', 'mine'])) }}" @class(['selected' => (string) request('status', '') === $value]) @if((string) request('status', '') === $value) aria-current="page" @endif>{{ $label }} <span>{{ number_format($value === '' ? $taskTotal : ($statusCounts[$value] ?? 0)) }}</span></a>
+        @endforeach
+    </nav>
     @if($tasks->isNotEmpty())
         <div class="task-list-table-wrap">
             <table class="task-list-table" aria-label="Tasks">
@@ -86,7 +96,7 @@
                             && in_array($task->project->status, ['Approved', 'Plan Locked', 'Ongoing'], true)
                             && !$task->project->tasks->contains(fn ($other) => $other->id !== $task->id && in_array($task->id, array_map('intval', $other->dependencies ?? []), true));
                     @endphp
-                    <tr id="task-{{ $task->id }}">
+                    <tr id="task-{{ $task->id }}" class="task-state-{{ $tone }}">
                         <td data-label="Task"><div class="task-row-main"><a class="task-row-title" href="{{ route('projects.show', $task->project_id) }}#task-{{ $task->id }}">{{ $task->title }}</a>@if(isset($notificationTargets['task_notices'][$task->id]))@include('chapter.partials.unread-indicator', ['notificationId' => $notificationTargets['task_notices'][$task->id], 'label' => 'Unread task update'])@endif<a class="task-row-project" href="{{ route('projects.show', $task->project_id) }}"><x-icon name="briefcase" />{{ $task->project?->title ?? 'Project details' }}</a><span class="task-row-next">{{ $task->nextStep(auth()->user()) }}</span></div></td>
                         <td data-label="Assigned to"><div class="task-assignee-identity"><div class="task-assignee-avatars" role="img" aria-label="Assigned members: {{ $assigneeNames ?: 'Unassigned' }}">
                             @forelse(array_slice($task->assignees ?? [], 0, 3) as $assigneeId)

@@ -104,7 +104,8 @@ class ProjectFundReleaseTest extends TestCase
             ->assertSee('Project Process')
             ->assertDontSee('project-journey-details', false)
             ->assertDontSee('<details class="project-record-details"', false);
-        $this->get('/tasks')->assertOk()->assertSee('Task status')->assertDontSee('More filters')->assertSee('task-list-table', false)
+        $this->get('/tasks')->assertOk()->assertSee('aria-label="Filter tasks by status"', false)
+            ->assertSee('aria-label="Task views"', false)->assertDontSee('More filters')->assertSee('task-list-table', false)
             ->assertSee('task-assignee-avatar', false)->assertSee('id="task-preview-dialog"', false);
     }
 }

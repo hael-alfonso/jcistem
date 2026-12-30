@@ -73,7 +73,7 @@ class ProjectTrackerTest extends TestCase
         $this->assertStringNotContainsString('<a ', $trackerMarkup[0]);
     }
 
-    public function test_project_list_opens_a_same_page_detail_with_the_static_tracker(): void
+    public function test_project_list_links_to_the_full_detail_page_with_the_static_tracker(): void
     {
         $owner = User::factory()->create(['role' => 'member', 'status' => 'active']);
         $project = Project::create([
@@ -86,9 +86,10 @@ class ProjectTrackerTest extends TestCase
         ]);
         Task::create(['project_id' => $project->id, 'title' => 'Prepare materials', 'status' => 'Completed']);
 
-        $response = $this->actingAs($owner)->get(route('projects'))->assertOk()
-            ->assertSee('data-project-preview="project-preview-'.$project->id.'"', false)
-            ->assertSee('id="project-preview-'.$project->id.'"', false)
+        $this->actingAs($owner)->get(route('projects'))->assertOk()
+            ->assertSee(route('projects.show', $project), false)
+            ->assertDontSee('project-detail-dialog')->assertDontSee('project-preview-dialog');
+        $response = $this->get(route('projects.show', $project))->assertOk()
             ->assertSee('Help neighbors learn together')
             ->assertSee('Local families')
             ->assertSee('Project tracker')

@@ -10,6 +10,39 @@ class ProjectTaskVisibilityTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_status_navigation_keeps_task_filters_and_scopes_counts_to_my_assignments(): void
+    {
+        $member = User::factory()->create(['role' => 'member', 'status' => 'active']);
+        $other = User::factory()->create(['role' => 'member', 'status' => 'active']);
+        $project = Project::create(['created_by' => $member->id, 'title' => 'Roster project', 'status' => 'Ongoing']);
+        foreach (['Blocked', 'Completed'] as $status) {
+            Task::create(['project_id' => $project->id, 'title' => 'Roster '.$status, 'status' => $status,
+                'assignees' => [$member->id], 'deadline' => today()]);
+        }
+        Task::create(['project_id' => $project->id, 'title' => 'Roster assigned elsewhere', 'status' => 'To Do',
+            'assignees' => [$other->id], 'deadline' => today()]);
+
+        $response = $this->actingAs($member)->get(route('tasks', [
+            'mine' => 1, 'project' => $project->id, 'q' => 'Roster', 'status' => 'Blocked',
+        ]))->assertOk()->assertViewHas('taskTotal', 2)
+            ->assertViewHas('doneTasks', 1)
+            ->assertViewHas('tasks', fn ($tasks) => $tasks->total() === 1 && $tasks->first()->status === 'Blocked')
+            ->assertSee('Roster Blocked')->assertDontSee('Roster assigned elsewhere')
+            ->assertSee('name="status" value="Blocked"', false);
+
+        $dom = new \DOMDocument;
+        @$dom->loadHTML($response->getContent());
+        $links = (new \DOMXPath($dom))->query('//nav[@aria-label="Filter tasks by status"]/a');
+        $this->assertCount(5, $links);
+        foreach ($links as $link) {
+            parse_str(parse_url($link->getAttribute('href'), PHP_URL_QUERY), $query);
+            $this->assertSame('1', $query['mine']);
+            $this->assertSame((string) $project->id, $query['project']);
+            $this->assertSame('Roster', $query['q']);
+            $this->assertArrayNotHasKey('page', $query);
+        }
+    }
+
     public function test_project_and_task_pages_show_complete_information_and_link_to_the_exact_task(): void
     {
         $this->travelTo(\Carbon\Carbon::parse('2026-10-03 12:00:00', config('app.timezone')));
@@ -41,8 +74,8 @@ class ProjectTaskVisibilityTest extends TestCase
         ]);
 
         $this->actingAs($member)->get('/projects')->assertOk()
-            ->assertSee($objective)->assertSee('Created by')->assertSee('Project chair')
-            ->assertSee('Oct 20, 2026')->assertSee('Project progress')->assertSee('50%')
+            ->assertSee($project->title)->assertSee('Created by')->assertSee('Chair')
+            ->assertSee('Oct 20, 2026')->assertSee('Progress')->assertSee('50%')
             ->assertSee('Awaiting next stage')
             ->assertSee('value="ongoing"', false);
 
@@ -59,6 +92,7 @@ class ProjectTaskVisibilityTest extends TestCase
             ->assertSee('data-task-preview-title', false);
 
         $this->get('/projects/'.$project->id)->assertOk()
+            ->assertSee($objective)
             ->assertSee('id="task-'.$task->id.'"', false)
             ->assertSee($description)->assertSee('Jordan Cruz')
             ->assertSee('Local coordinators have reviewed the first draft.')
@@ -95,12 +129,13 @@ class ProjectTaskVisibilityTest extends TestCase
         }
 
         $firstPage = $this->actingAs($member)->get('/tasks?mine=1&q=Paged');
-        $firstPage->assertOk()->assertSee('Showing 1')->assertSee('of 20')
+        $firstPage->assertOk()->assertSee('Showing <strong>1&ndash;18</strong> of <strong>20</strong>', false)
             ->assertSee('aria-label="Page 2"', false)
             ->assertSee('q=Paged', false)
             ->assertSee('Paged task 18')->assertDontSee('Paged task 19');
 
         $this->get('/tasks?mine=1&q=Paged&page=2')->assertOk()
-            ->assertSee('Showing 19')->assertSee('Paged task 19')->assertSee('Paged task 20');
+            ->assertSee('Showing <strong>19&ndash;20</strong> of <strong>20</strong>', false)
+            ->assertSee('Paged task 19')->assertSee('Paged task 20');
     }
 }

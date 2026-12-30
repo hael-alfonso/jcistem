@@ -9,7 +9,7 @@
         ? route('projects', ['filter' => 'mine'])
         : ($project->status === 'Completed'
         ? route($project->archived_at ? 'projects.archived' : 'projects.completed')
-        : (in_array($project->status, ['Declined', 'Not Approved', 'Cancelled'], true)
+        : ($project->archived_at && in_array($project->status, ['Declined', 'Not Approved', 'Cancelled'], true)
             ? route('projects.archived', ['archive' => 'cancelled'])
             : route('projects')));
 @endphp
@@ -25,7 +25,7 @@
             <span><small>Venue</small><strong>{{ $project->venue ?? 'To be set' }}</strong></span>
         </div>
     </div>
-    <div class="project-workspace-hero-actions"><span class="badge large project-status status-{{ $project->status_tone }}">{{ \App\Support\ProjectFlow::statusLabel($project) }}</span>@if($project->archived_at)<span class="badge">Archived record</span>@endif @if(in_array($project->status, ['Completed', 'Archived'], true))<form method="POST" action="{{ route('projects.reuse', $project) }}">@csrf<button class="btn primary" type="submit" data-confirm="Create a new editable concept from this stored project? Review its plan and budget before resubmitting."><x-icon name="filePlus" /> Reuse as new concept</button></form>@endif<button class="btn secondary" type="button" data-print><x-icon name="print" /> Print / save PDF</button></div>
+    <div class="project-workspace-hero-actions"><span class="badge large project-status status-{{ $project->status_tone }}">{{ \App\Support\ProjectFlow::statusLabel($project) }}</span>@if($project->archived_at)<span class="badge">Archived record</span>@endif @if(in_array($project->status, ['Completed', 'Archived'], true))<form method="POST" action="{{ route('projects.reuse', $project) }}">@csrf<button class="btn primary" type="submit" data-confirm="Create a new editable concept from this stored project? Review its plan and budget before resubmitting."><x-icon name="filePlus" /> Reuse as new concept</button></form>@endif @if($project->status === 'Completed')<a class="btn secondary" href="{{ route('projects.completion-report', $project) }}"><x-icon name="print" /> Print completion summary</a>@endif</div>
 </header>
 @if(($project->created_by === $u->id || $project->chair_id === $u->id) && in_array($project->status, ['Needs Revision', 'Returned for Revision', 'Cancelled', 'Declined', 'Not Approved'], true))
 <div class="alert {{ in_array($project->status, ['Needs Revision', 'Returned for Revision'], true) ? 'warning' : 'error' }} project-owner-status-alert" role="status"><strong>{{ \App\Support\ProjectFlow::statusLabel($project) }}.</strong> {{ in_array($project->status, ['Needs Revision', 'Returned for Revision'], true) ? 'Review the latest comments below, update your project, and resubmit when ready.' : 'This project is closed. Review the decision and retained project records below.' }}</div>
@@ -58,12 +58,19 @@
         <h2 id="cancellation-decision-title">Project cancelled</h2>
         <p>{{ $cancellation?->comments ? \Illuminate\Support\Str::limit($cancellation->comments, 170) : 'This project was closed. The cancellation record is available in the project history.' }}</p>
         <small>{{ $cancellation?->created_at?->format('M d, Y') ?? 'Date not recorded' }}@if($cancellation?->user) · {{ $cancellation->user->name }}@endif</small>
+        @if(!$project->archived_at && $cancellation?->created_at)
+            <small>Automatic archive due {{ $cancellation->created_at->copy()->addDays(3)->format('M d, Y g:i A') }} PHT, provided no appeal is pending.</small>
+        @endif
     </div>
     <div class="project-cancellation-card-actions no-print">
         @if($canSeeAppeal && $appeal && !$appealDecision)<span class="badge status-review">Appeal awaiting Admin review</span>@elseif($canSeeAppeal && $appealDecision?->action === 'appeal_declined')<span class="badge status-declined">Appeal declined</span>@endif
         <button class="btn secondary" type="button" data-project-dialog-open="project-cancellation-dialog" aria-haspopup="dialog" aria-controls="project-cancellation-dialog">View reason{{ $cancellation && $canSeeAppeal && $u->role !== 'admin' && !$appeal ? ' & appeal' : '' }}</button>
-        @if($u->role === 'admin' && !$project->archived_at && !($appeal && !$appealDecision))
-            <form method="POST" action="{{ route('projects.archive', $project) }}">@csrf<button class="btn secondary" type="submit" data-confirm="Archive this cancelled project now? Its cancellation reason and appeal history will remain available."><x-icon name="archive" /> Archive now</button></form>
+        @if($u->role === 'admin' && !$project->archived_at)
+            @if($appeal && !$appealDecision)
+                <button class="btn secondary" type="button" disabled title="Resolve the pending cancellation appeal before archiving" aria-label="Archive unavailable while a cancellation appeal is pending"><x-icon name="archive" /> Archive unavailable</button>
+            @else
+                <form method="POST" action="{{ route('projects.archive', $project) }}">@csrf<button class="btn secondary" type="submit" data-confirm="Archive this cancelled project now? Its cancellation reason and appeal history will remain available."><x-icon name="archive" /> Archive now</button></form>
+            @endif
         @endif
     </div>
 </section>
@@ -75,7 +82,7 @@
         @if($canSeeAppeal && $appeal)
             <div class="project-appeal-record"><strong>Appeal from {{ $appeal->user?->name ?? 'project owner' }}</strong><p>{{ $appeal->comments }}</p><small>Submitted {{ $appeal->created_at?->format('M d, Y') }}</small></div>
             @if($appealDecision)<div class="project-appeal-record"><strong>{{ $appealDecision->action === 'appeal_approved' ? 'Appeal approved' : 'Appeal declined' }}</strong><p>{{ $appealDecision->comments }}</p></div>@endif
-        @elseif($cancellation && ($project->created_by === $u->id || $project->chair_id === $u->id))
+        @elseif($cancellation && $u->status === 'active' && ($project->created_by === $u->id || $project->chair_id === $u->id))
             <form method="POST" action="{{ route('projects.appeal', $project) }}" class="project-appeal-form">@csrf<input type="hidden" name="_project_dialog" value="project-cancellation-dialog"><h3>Request a review</h3><p>Explain what changed or why the cancellation should be reconsidered. Admin will review this request; the project stays closed until an appeal is approved.</p><label class="field"><span>Appeal message <em aria-hidden="true">*</em></span><textarea name="message" rows="4" minlength="20" maxlength="2000" required placeholder="Describe why this project should be reopened and what has changed">{{ old('message') }}</textarea></label><button class="btn primary" type="submit">Send appeal to Admin</button></form>
         @elseif(!$cancellation && ($project->created_by === $u->id || $project->chair_id === $u->id))
             <p class="hint">This older cancelled record has no saved decision or previous stage. Ask Admin to review the original record before it can be reopened safely.</p>
@@ -203,7 +210,7 @@
     <div><strong id="project-cancel-title">Need to close this project?</strong><p>Cancellation stops new project work. The reason and all earlier records remain visible to the owner and reviewers.</p></div>
     <button class="btn danger" type="button" data-project-dialog-open="project-cancel-dialog" aria-haspopup="dialog" aria-controls="project-cancel-dialog">Cancel project</button>
 </section></div>
-<dialog class="task-modal project-decision-dialog no-print" id="project-cancel-dialog" aria-labelledby="project-cancel-dialog-title"><div class="task-modal-header"><div><span class="eyebrow">PROJECT DECISION</span><h2 id="project-cancel-dialog-title">Cancel this project?</h2><p>{{ $project->title }}</p></div><button class="task-modal-close" type="button" data-project-dialog-close aria-label="Close cancellation form"><x-icon name="close" /></button></div><form method="POST" action="{{ route('projects.transition', $project) }}">@csrf<input type="hidden" name="_project_dialog" value="project-cancel-dialog"><div class="task-modal-body">@if(old('_project_dialog') === 'project-cancel-dialog' && $errors->any())<div class="alert error" role="alert">{{ $errors->first() }}</div>@endif<p>New tasks, allocations, and expenses will close. Earlier decisions, tasks, claims, and posted ledger records stay available. Pending claims still need a Treasurer decision.</p><label class="field"><span>Reason for cancellation <em aria-hidden="true">*</em></span><textarea name="comments" rows="4" minlength="15" maxlength="5000" required placeholder="Explain why this project cannot continue">{{ old('comments') }}</textarea></label><small class="hint">Give a specific reason (at least 15 characters); the owner will see it and may request a review.</small></div><div class="task-modal-actions"><button class="btn secondary" type="button" data-project-dialog-close>Keep project</button><button class="btn danger" type="submit" name="action" value="cancel" data-confirm="Cancel this project? Existing records remain available, but new work and spending will close.">Confirm cancellation</button></div></form></dialog>
+@include('chapter.partials.project-cancel-dialog', ['dialogId' => 'project-cancel-dialog'])
 @endif
 @if(old('_project_dialog'))<span hidden data-project-dialog-reopen="{{ old('_project_dialog') }}"></span>@endif
 <p class="hint">Monitoring access does not grant editing, approval, or financial recording authority.</p></section>

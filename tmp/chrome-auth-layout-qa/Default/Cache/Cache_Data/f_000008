@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" class="auth-flow-forward">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#132b46">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Sign in to JCISTEM, the JCI Carmona member portal for chapter projects, tasks, schedules, and records.">
+    <title>Membership application | JCISTEM · JCI Carmona</title>
+    <link rel="icon" type="image/png" href="http://127.0.0.1:8000/assets/images/brand/favicon.png">
+        <link rel="preload" href="http://127.0.0.1:8000/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="http://127.0.0.1:8000/assets/css/jci-fonts.css?v=1796022825">
+<script>
+(() => {
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const slowConnection = connection && (
+        connection.saveData ||
+        /^(slow-2g|2g)$/.test(connection.effectiveType || '') ||
+        (typeof connection.downlink === 'number' && connection.downlink > 0 && connection.downlink < 1)
+    );
+
+    if (slowConnection) {
+        document.documentElement.classList.add('data-saver');
+    }
+})();
+</script>
+    <link rel="stylesheet" href="http://127.0.0.1:8000/assets/css/public.css?v=1796022825">
+    <link rel="stylesheet" href="http://127.0.0.1:8000/assets/css/auth.css?v=1796057399">
+    <script defer src="http://127.0.0.1:8000/assets/js/auth-transition.js?v=1792720222"></script>
+    <script defer src="http://127.0.0.1:8000/assets/js/auth.js?v=1794119111"></script>
+</head>
+<body class="auth-page  auth-page-registration  ">
+        <a class="skip-link" href="#signin-main">Skip to form</a>
+    <div class="auth-frame"><header class="auth-header shell">
+        <a class="chapter-brand" href="http://127.0.0.1:8000" aria-label="JCI Carmona home">
+    <img src="http://127.0.0.1:8000/assets/images/brand/jci-primary.webp" width="108" height="48" alt="JCI">
+    <span class="chapter-brand-name">Carmona<small>JCI Philippines</small></span>
+</a>
+        <a class="auth-home auth-icon-button" href="http://127.0.0.1:8000" aria-label="Back to website" title="Back to website"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11 7l-5 5 5 5"/></svg>
+</span>
+</a>
+    </header>
+    <div class="auth-shell shell">
+        <aside class="auth-intro" aria-label="About the member portal">
+            <div class="auth-system"><img src="http://127.0.0.1:8000/assets/images/brand/logo.png" width="49" height="60" alt=""><span>JCISTEM<small>JCI Carmona member portal</small></span></div>
+            <div class="auth-intro-copy"><p class="eyebrow">Connected by purpose</p><h2>Good things happen when we work <span>together.</span></h2><p>Your space to organize chapter work and take the next step with JCI Carmona.</p></div>
+            <div class="auth-features"><div><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 12l2 2 4.5-4.5"/></svg>
+</span>
+<span><strong>Keep projects moving</strong>Follow progress and your assigned tasks.</span></div><div><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4M17 2.5v4M3 9h18"/></svg>
+</span>
+<span><strong>Stay in the loop</strong>Check schedules and chapter updates.</span></div><div><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>
+</span>
+<span><strong>Find what you need</strong>Access records available to your role.</span></div></div>
+            <div class="auth-intro-footer"><span>Lead. Connect. Contribute.</span><span>Carmona City, Cavite</span></div>
+        </aside>
+        <main class="auth-main" id="signin-main">
+            <div class="auth-form-wrap auth-register-wrap">
+                        <div class="auth-form-panel" data-auth-panel>
+                    <p class="eyebrow">JCI Carmona · JCISTEM</p>
+    <h1>Apply for membership.</h1>
+    <p class="auth-description">Tell us a little about yourself and set up your member portal sign-in. A chapter administrator reviews your application before your account is activated.</p>
+    <p class="auth-required-note"><span aria-hidden="true">*</span> Required fields</p>
+
+    <form class="auth-registration-form" method="POST" action="http://127.0.0.1:8000/register" enctype="multipart/form-data" data-auth-form>
+        <input type="hidden" name="_token" value="l6ykPH4YftjN2fCGDewHpcnRNWL2tjlkhCB6RJO8" autocomplete="off">        <section class="auth-registration-section" aria-labelledby="application-contact">
+            <div class="auth-registration-section-heading"><span>01</span><div><h2 id="application-contact">Your details</h2><p>How the chapter can identify and contact you.</p></div></div>
+            <div class="auth-registration-grid">
+                <div class="auth-field"><label for="auth-title">Title (optional)</label><div class="auth-input-wrap"><select id="auth-title" name="title" ><option value="">Select if applicable</option><option value="Mr." >Mr.</option><option value="Ms." >Ms.</option><option value="Mrs." >Mrs.</option><option value="Dr." >Dr.</option><option value="Other" >Other</option></select></div></div>
+                <div class="auth-field">
+    <label for="auth-date_of_birth">Date of birth (optional)</label>
+    <div class="auth-input-wrap">
+        <input id="auth-date_of_birth" name="date_of_birth" type="date"  value=""   autocomplete="bday" max="2026-11-30">
+            </div>
+        </div>
+                <div class="auth-field">
+    <label for="auth-given_name">First / given name<span class="auth-required" aria-hidden="true"> *</span></label>
+    <div class="auth-input-wrap">
+        <input id="auth-given_name" name="given_name" type="text"  value=""  required autocomplete="given-name" maxlength="100">
+            </div>
+        </div>
+                <div class="auth-field">
+    <label for="auth-family_name">Surname / family name<span class="auth-required" aria-hidden="true"> *</span></label>
+    <div class="auth-input-wrap">
+        <input id="auth-family_name" name="family_name" type="text"  value=""  required autocomplete="family-name" maxlength="100">
+            </div>
+        </div>
+                <div class="auth-field">
+    <label for="auth-email">Email address<span class="auth-required" aria-hidden="true"> *</span></label>
+    <div class="auth-input-wrap">
+        <input id="auth-email" name="email" type="email"  value=""  required inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="email" maxlength="200">
+            </div>
+        </div>
+                <div class="auth-field">
+    <label for="auth-phone">Mobile number<span class="auth-required" aria-hidden="true"> *</span></label>
+    <div class="auth-input-wrap">
+        <input id="auth-phone" name="phone" type="tel"  value=""  required aria-describedby="auth-phone-hint" autocomplete="tel" maxlength="40">
+            </div>
+    <p class="field-hint" id="auth-phone-hint">Example: 0917 123 4567 or +63 917 123 4567.</p>    </div>
+                <div class="auth-field auth-field-wide">
+    <label for="auth-address">Home address (optional)</label>
+    <div class="auth-input-wrap">
+        <input id="auth-address" name="address" type="text"  value=""   autocomplete="street-address" maxlength="500">
+            </div>
+        </div>
+                <div class="auth-field">
+    <label for="auth-city">City / town (optional)</label>
+    <div class="auth-input-wrap">
+        <input id="auth-city" name="city" type="text"  value=""   autocomplete="address-level2" maxlength="100">
+            </div>
+        </div>
+                <div class="auth-field">
+    <label for="auth-home_phone">Home phone (optional)</label>
+    <div class="auth-input-wrap">
+        <input id="auth-home_phone" name="home_phone" type="tel"  value=""   maxlength="40">
+            </div>
+        </div>
+            </div>
+        </section>
+
+        <section class="auth-registration-section" aria-labelledby="application-background">
+            <div class="auth-registration-section-heading"><span>02</span><div><h2 id="application-background">Your background and interests</h2><p>These details help us understand where you would like to contribute. They are optional.</p></div></div>
+            <div class="auth-registration-grid">
+                <div class="auth-field"><label for="auth-occupation">Current status (optional)</label><div class="auth-input-wrap"><select id="auth-occupation" name="occupation" ><option value="">Select if applicable</option><option value="Student" >Student</option><option value="Employed" >Employed</option><option value="Self-employed" >Self-employed</option><option value="Other" >Other</option></select></div></div>
+                <div class="auth-field">
+    <label for="auth-organization">School, employer, or business (optional)</label>
+    <div class="auth-input-wrap">
+        <input id="auth-organization" name="organization" type="text"  value=""   maxlength="200">
+            </div>
+        </div>
+                <div class="auth-field">
+    <label for="auth-position">Current position or role (optional)</label>
+    <div class="auth-input-wrap">
+        <input id="auth-position" name="position" type="text"  value=""   maxlength="160">
+            </div>
+        </div>
+                <div class="auth-field">
+    <label for="auth-business_sector">Business sector (optional)</label>
+    <div class="auth-input-wrap">
+        <input id="auth-business_sector" name="business_sector" type="text"  value=""   maxlength="160">
+            </div>
+        </div>
+                <div class="auth-field auth-field-wide">
+    <label for="auth-university_major">University / course or major (optional)</label>
+    <div class="auth-input-wrap">
+        <input id="auth-university_major" name="university_major" type="text"  value=""   maxlength="160">
+            </div>
+        </div>
+                <fieldset class="auth-interests"><legend>Areas of interest</legend><div><label><input type="checkbox" name="interests[]" value="Community Impact" ><span>Community Impact</span></label><label><input type="checkbox" name="interests[]" value="Individual Development" ><span>Individual Development</span></label><label><input type="checkbox" name="interests[]" value="Business &amp; Entrepreneurship" ><span>Business &amp; Entrepreneurship</span></label><label><input type="checkbox" name="interests[]" value="International Cooperation" ><span>International Cooperation</span></label></div></fieldset>
+                <fieldset class="auth-interests"><legend>Activities you would enjoy (optional)</legend><div><label><input type="checkbox" name="interest_topics[]" value="Debate" ><span>Debate</span></label><label><input type="checkbox" name="interest_topics[]" value="Public speaking" ><span>Public speaking</span></label><label><input type="checkbox" name="interest_topics[]" value="Training as participant" ><span>Training as participant</span></label><label><input type="checkbox" name="interest_topics[]" value="Training as facilitator" ><span>Training as facilitator</span></label><label><input type="checkbox" name="interest_topics[]" value="Charity" ><span>Charity</span></label><label><input type="checkbox" name="interest_topics[]" value="Starting a business" ><span>Starting a business</span></label><label><input type="checkbox" name="interest_topics[]" value="Growing a business" ><span>Growing a business</span></label><label><input type="checkbox" name="interest_topics[]" value="Business networking" ><span>Business networking</span></label><label><input type="checkbox" name="interest_topics[]" value="Project management" ><span>Project management</span></label><label><input type="checkbox" name="interest_topics[]" value="International events" ><span>International events</span></label></div></fieldset>
+                <div class="auth-field auth-field-wide"><label for="auth-motivation">Why would you like to join JCI Carmona? (optional)</label><textarea id="auth-motivation" name="motivation" maxlength="1000" rows="3" ></textarea></div>
+                <div class="auth-field auth-field-wide">
+    <label for="auth-photo">Applicant photo (optional)</label>
+    <div class="auth-input-wrap">
+        <input id="auth-photo" name="photo" type="file"   aria-describedby="auth-photo-hint" accept="image/jpeg,image/png,image/webp">
+            </div>
+    <p class="field-hint" id="auth-photo-hint">JPG, PNG, or WebP. Maximum file size: 2 MB.</p>    </div>
+            </div>
+        </section>
+
+        <section class="auth-registration-section" aria-labelledby="application-account">
+            <div class="auth-registration-section-heading"><span>03</span><div><h2 id="application-account">Create your sign-in</h2><p>You can use your username or email address after Admin approval. Your JCI Carmona member ID is assigned automatically when approved.</p></div></div>
+            <div class="auth-registration-grid">
+                <div class="auth-field auth-field-wide">
+    <label for="auth-username">Preferred username<span class="auth-required" aria-hidden="true"> *</span></label>
+    <div class="auth-input-wrap">
+        <input id="auth-username" name="username" type="text"  value=""  required aria-describedby="auth-username-hint" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="50" pattern="[A-Za-z0-9._\-]+">
+            </div>
+    <p class="field-hint" id="auth-username-hint">Use letters, numbers, dots, hyphens, or underscores; up to 50 characters.</p>    </div>
+                <div class="auth-field">
+    <label for="auth-password">Password<span class="auth-required" aria-hidden="true"> *</span></label>
+    <div class="auth-input-wrap">
+        <input id="auth-password" name="password" type="password"  required aria-describedby="auth-password-hint" minlength="10" autocomplete="new-password">
+                    <button type="button" class="password-toggle" data-password-toggle aria-controls="auth-password" aria-label="Show password" title="Show password" aria-pressed="false" data-field-label="password" hidden><span class="ico toggle-show" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/><circle cx="12" cy="12" r="2.5"/></svg>
+</span>
+<span class="ico toggle-hide" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 18 18M10.6 7.1A12 12 0 0 1 12 7c6 0 9.5 5 9.5 5a17 17 0 0 1-3.1 3.3M6.1 8.4A18 18 0 0 0 2.5 12s3.5 5 9.5 5a13 13 0 0 0 3.2-.4M10 10a2.8 2.8 0 0 0 4 4"/></svg>
+</span>
+</button>
+            </div>
+    <p class="field-hint" id="auth-password-hint">Use at least 10 characters.</p>    </div>
+                <div class="auth-field">
+    <label for="auth-password_confirmation">Confirm password<span class="auth-required" aria-hidden="true"> *</span></label>
+    <div class="auth-input-wrap">
+        <input id="auth-password_confirmation" name="password_confirmation" type="password"  required minlength="10" autocomplete="new-password">
+                    <button type="button" class="password-toggle" data-password-toggle aria-controls="auth-password_confirmation" aria-label="Show confirm password" title="Show confirm password" aria-pressed="false" data-field-label="confirm password" hidden><span class="ico toggle-show" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/><circle cx="12" cy="12" r="2.5"/></svg>
+</span>
+<span class="ico toggle-hide" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 18 18M10.6 7.1A12 12 0 0 1 12 7c6 0 9.5 5 9.5 5a17 17 0 0 1-3.1 3.3M6.1 8.4A18 18 0 0 0 2.5 12s3.5 5 9.5 5a13 13 0 0 0 3.2-.4M10 10a2.8 2.8 0 0 0 4 4"/></svg>
+</span>
+</button>
+            </div>
+        </div>
+            </div>
+        </section>
+
+        <label class="auth-consent"><input type="checkbox" name="consent" value="1" required  ><span>I confirm that the information I provided is accurate and agree that JCI Carmona may use it to review my membership application and create my account if approved.</span></label>
+                <div class="auth-trap" aria-hidden="true"><label for="auth-website">Website</label><input id="auth-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="button button-primary auth-submit">
+    <span data-submit-label>Submit application</span>
+</button>
+    </form>
+    <p class="signin-help auth-registration-help">Already have an account? <a href="http://127.0.0.1:8000/login" data-auth-nav="back">Sign in</a></p>
+            </div></div>
+        </main>
+    </div></div>
+    <footer class="auth-footer shell"><span>&copy; 2026 JCI Carmona · JCISTEM</span><div><a href="http://127.0.0.1:8000#questions">Help &amp; account access</a><a href="http://127.0.0.1:8000#about">About JCI Carmona</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\xampp\htdocs\jci_system\phpunit.xml" tests="9" assertions="240" errors="0" failures="0" skipped="0" time="312.739951">
+    <testsuite name="Feature" tests="9" assertions="240" errors="0" failures="0" skipped="0" time="312.739951">
+      <testsuite name="Tests\Feature\PublicEntryTest" file="C:\xampp\htdocs\jci_system\tests\Feature\PublicEntryTest.php" tests="5" assertions="166" errors="0" failures="0" skipped="0" time="245.676746">
+        <testcase name="test_public_and_workspace_pages_keep_navigation_and_assets_working" file="C:\xampp\htdocs\jci_system\tests\Feature\PublicEntryTest.php" line="17" class="Tests\Feature\PublicEntryTest" classname="Tests.Feature.PublicEntryTest" assertions="120" time="107.694792"/>
+        <testcase name="test_member_can_sign_in_with_username_and_email" file="C:\xampp\htdocs\jci_system\tests\Feature\PublicEntryTest.php" line="46" class="Tests\Feature\PublicEntryTest" classname="Tests.Feature.PublicEntryTest" assertions="12" time="91.882113"/>
+        <testcase name="test_invalid_sign_in_shows_an_accessible_field_error_without_refilling_password" file="C:\xampp\htdocs\jci_system\tests\Feature\PublicEntryTest.php" line="60" class="Tests\Feature\PublicEntryTest" classname="Tests.Feature.PublicEntryTest" assertions="7" time="0.771103"/>
+        <testcase name="test_valid_login_replaces_stale_claim_without_exposing_session_controls" file="C:\xampp\htdocs\jci_system\tests\Feature\PublicEntryTest.php" line="74" class="Tests\Feature\PublicEntryTest" classname="Tests.Feature.PublicEntryTest" assertions="9" time="0.930279"/>
+        <testcase name="test_all_three_recovery_steps_work_and_the_new_password_can_sign_in" file="C:\xampp\htdocs\jci_system\tests\Feature\PublicEntryTest.php" line="91" class="Tests\Feature\PublicEntryTest" classname="Tests.Feature.PublicEntryTest" assertions="18" time="44.398459"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\RegistrationApprovalTest" file="C:\xampp\htdocs\jci_system\tests\Feature\RegistrationApprovalTest.php" tests="4" assertions="74" errors="0" failures="0" skipped="0" time="67.063205">
+        <testcase name="test_only_admin_approval_creates_an_active_member_account" file="C:\xampp\htdocs\jci_system\tests\Feature\RegistrationApprovalTest.php" line="39" class="Tests\Feature\RegistrationApprovalTest" classname="Tests.Feature.RegistrationApprovalTest" assertions="50" time="41.184577"/>
+        <testcase name="test_rejection_never_creates_an_account_and_discards_the_password" file="C:\xampp\htdocs\jci_system\tests\Feature\RegistrationApprovalTest.php" line="96" class="Tests\Feature\RegistrationApprovalTest" classname="Tests.Feature.RegistrationApprovalTest" assertions="8" time="0.837673"/>
+        <testcase name="test_duplicate_accounts_and_requests_are_not_created" file="C:\xampp\htdocs\jci_system\tests\Feature\RegistrationApprovalTest.php" line="114" class="Tests\Feature\RegistrationApprovalTest" classname="Tests.Feature.RegistrationApprovalTest" assertions="4" time="0.779343"/>
+        <testcase name="test_application_photo_and_names_follow_the_member_after_approval" file="C:\xampp\htdocs\jci_system\tests\Feature\RegistrationApprovalTest.php" line="121" class="Tests\Feature\RegistrationApprovalTest" classname="Tests.Feature.RegistrationApprovalTest" assertions="12" time="24.261612"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

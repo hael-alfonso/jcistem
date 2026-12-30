@@ -169,10 +169,10 @@
 </div>
 <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
     <div class="confirm-dialog-inner">
-        <span class="confirm-dialog-icon"><x-icon name="shieldCheck"/></span>
+        <span class="confirm-dialog-icon" aria-hidden="true"><span data-confirm-icon-safe><x-icon name="shieldCheck"/></span><span data-confirm-icon-warning hidden><x-icon name="alertTriangle"/></span></span>
         <h2 id="confirm-dialog-title">Confirm this change</h2>
         <p id="confirm-dialog-message"></p>
-        <div class="confirm-dialog-actions"><button class="btn secondary" type="button" data-dialog-cancel><x-icon name="close" /> Cancel</button><button class="btn primary" type="button" data-dialog-confirm><x-icon name="check" /> <span data-confirm-label>Continue</span></button></div>
+        <div class="confirm-dialog-actions"><button class="btn secondary" type="button" data-dialog-cancel><x-icon name="close" /> Cancel</button><button class="btn primary" type="button" data-dialog-confirm><span data-confirm-icon-safe aria-hidden="true"><x-icon name="check" /></span><span data-confirm-icon-warning hidden aria-hidden="true"><x-icon name="alertTriangle" /></span><span data-confirm-label>Continue</span></button></div>
     </div>
 </dialog>
 @php

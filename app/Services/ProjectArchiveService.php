@@ -29,15 +29,16 @@ class ProjectArchiveService
                 }
             });
 
+        $cancelledCutoff = now()->subDays(3);
         Project::where('status', 'Cancelled')->whereNull('archived_at')
-            ->whereHas('reviews', fn ($reviews) => $reviews->where('action', 'cancel')->where('created_at', '<=', $cutoff))
-            ->chunkById(100, function ($projects) use ($cutoff, &$archived): void {
+            ->whereHas('reviews', fn ($reviews) => $reviews->where('action', 'cancel')->where('created_at', '<=', $cancelledCutoff))
+            ->chunkById(100, function ($projects) use ($cancelledCutoff, &$archived): void {
                 foreach ($projects as $candidate) {
-                    DB::transaction(function () use ($candidate, $cutoff, &$archived): void {
+                    DB::transaction(function () use ($candidate, $cancelledCutoff, &$archived): void {
                         $project = Project::lockForUpdate()->find($candidate->id);
                         if (!$project || $project->status !== 'Cancelled' || $project->archived_at) return;
                         $cancellation = $project->reviews()->where('action', 'cancel')->latest('id')->first();
-                        if (!$cancellation || $cancellation->created_at->greaterThan($cutoff)) return;
+                        if (!$cancellation || $cancellation->created_at->greaterThan($cancelledCutoff)) return;
                         $appeal = $project->reviews()->where('action', 'appeal_submitted')
                             ->where('id', '>', $cancellation->id)->latest('id')->first();
                         if ($appeal && !$project->reviews()->whereIn('action', ['appeal_approved', 'appeal_declined'])
@@ -46,7 +47,7 @@ class ProjectArchiveService
                         $before = $project->toArray();
                         $project->update(['archived_at' => now()]);
                         ChapterService::audit('project_auto_archived', $project, $before,
-                            'Seven days after cancellation; no appeal is awaiting review.', system: true);
+                            'Three days after cancellation; no appeal is awaiting review.', system: true);
                         $archived++;
                     });
                 }

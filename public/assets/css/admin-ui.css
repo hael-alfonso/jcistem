@@ -57,7 +57,7 @@
   min-height:100vh;
   margin:0;
   background:linear-gradient(160deg,#f3fbfe 0%,#eaf4f8 45%,#f7fafc 100%);
-  font-family:Inter,system-ui,sans-serif;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
 }
 .login-wrap{
   min-height:100vh;

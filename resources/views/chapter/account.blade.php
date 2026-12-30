@@ -23,14 +23,14 @@
         <div class="form-grid">
             <div class="full"><div class="section-heading"><span><x-icon name="user"/></span><div><h2>Identity &amp; contact details</h2><p>Use the details JCI Carmona should have on file for you.</p></div></div></div>
             <x-field name="name" label="Full name" :value="$member->name" required/>
-            <x-field name="username" label="Username for sign-in" :value="$member->username" required autocomplete="username"/><p class="hint">You can sign in with either this username or your email address.</p><x-field name="email" label="Email address" type="email" :value="$member->email" required autocomplete="email"/>
+            <x-field name="username" label="Username for sign-in" :value="$member->username" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="50" pattern="[A-Za-z0-9._\-]+" hint="Use letters, numbers, dots, hyphens, or underscores. Sign in with this username or your email address."/><x-field name="email" label="Email address" type="email" :value="$member->email" required autocomplete="email"/>
             <x-field name="profile[nickname]" label="Nickname" :value="$member->profile['nickname'] ?? ''"/>
             <x-field name="profile[title]" label="Title" :value="$member->profile['title'] ?? ''"/>
             <x-field name="profile[date_of_birth]" label="Date of birth" type="date" :value="$member->profile['date_of_birth'] ?? ''"/>
-            <x-field name="profile[phone]" label="Contact number" :value="$member->profile['phone'] ?? ''"/>
-            <x-field name="profile[address]" label="Address" type="textarea" :value="$member->profile['address'] ?? ''"/>
+            <x-field name="profile[phone]" label="Contact number" type="tel" autocomplete="tel" :value="$member->profile['phone'] ?? ''"/>
+            <div class="full"><x-field name="profile[address]" label="Address" type="textarea" :value="$member->profile['address'] ?? ''"/></div>
             <div class="full"><div class="section-heading"><span><x-icon name="briefcase"/></span><div><h2>Membership background</h2><p>Keep your role and organization details current for chapter coordination.</p></div></div></div>
-            <div><label for="profile-occupation">Current status</label><select id="profile-occupation" name="profile[occupation]"><option value="">Select if applicable</option>@foreach(['Student', 'Employed', 'Self-employed', 'Other'] as $option)<option value="{{ $option }}" @selected(old('profile.occupation', $member->profile['occupation'] ?? '') === $option)>{{ $option }}</option>@endforeach</select></div>
+            <x-field name="profile[occupation]" label="Current status" type="select" :options="['Student' => 'Student', 'Employed' => 'Employed', 'Self-employed' => 'Self-employed', 'Other' => 'Other']" :value="$member->profile['occupation'] ?? ''"/>
             <x-field name="profile[organization]" label="School, employer, or business" :value="$member->profile['organization'] ?? ''"/>
             <x-field name="profile[position]" label="Current position or role" :value="$member->profile['position'] ?? ''"/>
             <x-field name="profile[business_sector]" label="Business sector" :value="$member->profile['business_sector'] ?? ''"/>

@@ -8,14 +8,14 @@
     <meta name="description" content="Sign in to JCISTEM, the JCI Carmona member portal for chapter projects, tasks, schedules, and records.">
     <title>@yield('title', 'Member sign in') | JCISTEM · JCI Carmona</title>
     <link rel="icon" type="image/png" href="{{ asset('assets/images/brand/favicon.png') }}">
-    @if(request()->routeIs('login', 'scoped.login'))<link rel="preload" as="image" href="{{ asset('assets/images/community/jci-scotland-banner.webp') }}">@endif
+    @if(request()->routeIs('login', 'scoped.login'))<link rel="preload" as="image" media="(min-width: 1025px)" href="{{ asset('assets/images/community/jci-scotland-banner.webp') }}">@endif
     @include('shared.public-fonts')
     <link rel="stylesheet" href="{{ asset('assets/css/public.css') }}?v={{ filemtime(public_path('assets/css/public.css')) }}">
     <link rel="stylesheet" href="{{ asset('assets/css/auth.css') }}?v={{ filemtime(public_path('assets/css/auth.css')) }}">
     <script defer src="{{ asset('assets/js/auth-transition.js') }}?v={{ filemtime(public_path('assets/js/auth-transition.js')) }}"></script>
     <script defer src="{{ asset('assets/js/auth.js') }}?v={{ filemtime(public_path('assets/js/auth.js')) }}"></script>
 </head>
-<body class="auth-page {{ request()->routeIs('register', 'scoped.register') ? 'auth-page-registration' : '' }} {{ request()->routeIs('login', 'scoped.login') ? 'auth-page-compact' : '' }} {{ request()->routeIs('password.request', 'password.email', 'password.otp', 'password.otp.verify', 'password.otp.send', 'password.recovery.reset', 'password.recovery.update') ? 'auth-page-recovery' : '' }}">
+<body class="auth-page {{ $errors->any() ? 'auth-has-errors' : '' }} {{ request()->routeIs('register', 'scoped.register') ? 'auth-page-registration' : '' }} {{ request()->routeIs('login', 'scoped.login') ? 'auth-page-compact' : '' }} {{ request()->routeIs('password.request', 'password.email', 'password.otp', 'password.otp.verify', 'password.otp.send', 'password.recovery.reset', 'password.recovery.update') ? 'auth-page-recovery' : '' }}">
     @php($landingUrl = url('/'))
     <a class="skip-link" href="#signin-main">Skip to form</a>
     <div class="auth-frame"><header class="auth-header shell">
@@ -30,15 +30,16 @@
             <div class="auth-intro-footer"><span>Lead. Connect. Contribute.</span><span>Carmona City, Cavite</span></div>
         </aside>
         <main class="auth-main" id="signin-main">
+            <div class="auth-form-wrap{{ request()->routeIs('register', 'scoped.register') ? ' auth-register-wrap' : '' }}">
             @if($errors->any() || session('status'))
-                <div class="auth-feedback" aria-live="polite" aria-atomic="true">
+                <div class="auth-feedback{{ request()->routeIs('login', 'scoped.login', 'register', 'scoped.register') ? ' auth-feedback-inline' : '' }}" aria-live="polite" aria-atomic="true">
                     <div class="auth-feedback-message {{ $errors->any() ? 'is-error' : 'is-success' }}" role="{{ $errors->any() ? 'alert' : 'status' }}">
                         <span>{{ $errors->any() ? ($errors->first('login') ?: ($errors->first('email') ?: ($errors->first('token') ?: $errors->first()))) : session('status') }}</span>
                         <button type="button" class="auth-feedback-close" data-dismiss-auth-feedback aria-label="Dismiss message">&times;</button>
                     </div>
                 </div>
             @endif
-            <div class="auth-form-wrap{{ request()->routeIs('register') ? ' auth-register-wrap' : '' }}"><div class="auth-form-panel" data-auth-panel>
+            <div class="auth-form-panel" data-auth-panel>
                 @yield('auth-content')
             </div></div>
         </main>

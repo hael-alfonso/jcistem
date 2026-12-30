@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $document->original_name }} · Document preview</title>
+    @include('shared.public-fonts')
     <link rel="stylesheet" href="{{ asset('assets/css/docx-original-viewer.css') }}?v={{ filemtime(public_path('assets/css/docx-original-viewer.css')) }}">
     <script defer src="{{ asset('assets/vendor/docx-preview/jszip.min.js') }}"></script>
     <script defer src="{{ asset('assets/vendor/docx-preview/docx-preview.min.js') }}"></script>

@@ -65,7 +65,7 @@
     @endif
 @empty<div class="empty-state panel"><x-icon name="receipt"/><h3>{{ $all ? 'No dues assessments yet' : 'No dues periods recorded for you' }}</h3><p>{{ $all ? 'Use Assess dues to create the first period for a member or all active members.' : 'Your dues periods and payment history will appear once the Treasurer records them.' }}</p></div>@endforelse
 </section>
-@include('chapter.partials.pagination', ['items' => $dues, 'label' => 'Dues record pages'])
+@include('chapter.partials.pagination', ['items' => $dues, 'paginationLabel' => 'Dues record pages'])
 @endif
 @if($all)@include('chapter.partials.dues-assessment-dialog')@endif
 @if($all && !$assessmentPage)
@@ -76,7 +76,7 @@
         <tr><td data-label="Account"><span class="dues-account-name"><strong>{{ $account->name }}</strong><small>{{ $account->member_no ?: $account->email }}</small></span></td><td data-label="Role">{{ \Illuminate\Support\Str::headline($account->role) }}</td><td data-label="Account status"><span class="dues-account-status {{ $account->status === 'active' ? 'is-active' : 'is-inactive' }}">{{ \Illuminate\Support\Str::headline($account->status) }}</span></td><td data-label="Dues periods">{{ number_format($account->member_dues_count) }}</td><td data-label="Action"><div class="dues-account-actions"><a class="text-link" href="{{ route('dues.assessments', ['member' => $account->id]).'#dues-records' }}">View dues</a>@if($account->status === 'active')<button class="btn secondary dues-assess-button" type="button" data-finance-dialog-open="dues-assessment-dialog" data-dues-member-id="{{ $account->id }}">Assess dues</button>@endif</div></td></tr>
         @empty<tr><td colspan="5" class="due-no-payments">No registered accounts match these filters.</td></tr>@endforelse
     </tbody></table></div>
-    @include('chapter.partials.pagination', ['items' => $accountRecords, 'label' => 'Account pages'])
+    @include('chapter.partials.pagination', ['items' => $accountRecords, 'paginationLabel' => 'Account pages'])
 </section>
 @endif
 @endsection

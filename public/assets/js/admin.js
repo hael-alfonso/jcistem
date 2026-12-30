@@ -1,6 +1,21 @@
 (function () {
+  document.querySelectorAll('table:not(.project-table):not(.task-list-table):not(.report-register-table):not(.notification-important-table)').forEach((table) => {
+    const headers = [...(table.tHead?.rows[0]?.cells || [])];
+    if (!headers.length || !table.tBodies.length) return;
+    table.classList.add('responsive-table');
+    table.tBodies.forEach((body) => [...body.rows].forEach((row) => {
+      let column = 0;
+      [...row.cells].forEach((cell) => {
+        const span = cell.colSpan || 1;
+        if (cell.tagName === 'TD' && span === 1 && !cell.dataset.label) {
+          cell.dataset.label = headers[column]?.textContent.trim().replace(/\s+/g, ' ') || 'Details';
+        }
+        column += span;
+      });
+    }));
+  });
   const defaults = {
-    font: { family: 'Inter, system-ui, sans-serif', size: 11 },
+    font: { family: 'Plus Jakarta Sans, system-ui, sans-serif', size: 11 },
     color: '#738095',
   };
 
@@ -129,7 +144,19 @@
     return null;
   }
 
-  document.querySelectorAll('canvas[data-chart]').forEach(makeChart);
+  const chartCanvases = document.querySelectorAll('canvas[data-chart]');
+  if (window.Chart && chartCanvases.length) {
+    const renderCharts = () => chartCanvases.forEach(makeChart);
+    // Canvas labels retain the font used when drawn, so load the brand face first.
+    if (document.fonts?.load) {
+      Promise.all([
+        document.fonts.load('400 11px "Plus Jakarta Sans"'),
+        document.fonts.load('700 11px "Plus Jakarta Sans"'),
+      ]).then(renderCharts, renderCharts);
+    } else {
+      renderCharts();
+    }
+  }
 
   const sidebar = document.getElementById('sidebar');
   const overlay = document.getElementById('sidebarOverlay');

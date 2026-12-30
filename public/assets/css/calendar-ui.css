@@ -46,7 +46,7 @@
 .calendar-day-panel h2 { font-size: 20px; color: #173e56; }
 .calendar-day-year { margin-bottom: 0; font-size: 11px; }
 .calendar-day-count { display: flex; align-items: baseline; gap: 8px; margin: 18px 0 7px; }
-.calendar-day-count strong { color: #173e56; font: 800 25px/1 'Manrope', sans-serif; }
+.calendar-day-count strong { color: #173e56; font: 800 25px/1 'Plus Jakarta Sans', sans-serif; }
 .calendar-day-count span { color: #6d8593; font-size: 11px; }
 .calendar-agenda-item { gap: 7px; padding: 16px 0; }
 .calendar-agenda-item a, .calendar-agenda-item strong { font-size: 13px; line-height: 1.4; }

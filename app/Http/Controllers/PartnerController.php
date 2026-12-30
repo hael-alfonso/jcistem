@@ -21,15 +21,26 @@ class PartnerController extends Controller
         return view('chapter.partners', compact('partners'));
     }
 
-    public function show(Partner $partner)
+    public function show(Request $request, Partner $partner)
     {
-        $partner->load(['letters.project', 'letters.author', 'activities.project', 'activities.author', 'agreements.project']);
-        $user = request()->user();
-        $partner->setRelation('letters', $partner->letters->filter(fn ($letter) => in_array($user->role, ['admin', 'bod'], true) || $letter->project?->chair_id === $user->id || in_array($letter->status, ['Approved for Sending', 'Sent', 'Archived'], true)));
-        $partner->setRelation('agreements', $partner->agreements->filter(fn ($agreement) => in_array($agreement->status, ['Approved', 'Executed'], true) || $user->role === 'admin' || $agreement->created_by === $user->id || $agreement->project?->chair_id === $user->id));
+        $user = $request->user();
+        $letters = $partner->letters()->with('project')
+            ->when(!in_array($user->role, ['admin', 'bod'], true), fn ($query) => $query->where(fn ($visible) => $visible
+                ->whereIn('status', ['Approved for Sending', 'Sent', 'Archived'])
+                ->orWhereHas('project', fn ($project) => $project->where('chair_id', $user->id))))
+            ->latest()->latest('id')->paginate(10, ['*'], 'letters_page')->withQueryString()->fragment('partner-letters');
+        $agreements = $partner->agreements()->with('project')
+            ->when($user->role !== 'admin', fn ($query) => $query->where(fn ($visible) => $visible
+                ->whereIn('status', ['Approved', 'Executed'])
+                ->orWhere('created_by', $user->id)
+                ->orWhereHas('project', fn ($project) => $project->where('chair_id', $user->id))))
+            ->latest()->latest('id')->paginate(10, ['*'], 'agreements_page')->withQueryString()->fragment('partner-agreements');
+        $activities = $partner->activities()->with('project')
+            ->orderByDesc('occurred_on')->orderByDesc('id')
+            ->paginate(10, ['*'], 'activities_page')->withQueryString()->fragment('partner-activities');
         $canPrepareAgreement = $user->role === 'admin' || Project::where('chair_id', $user->id)->whereIn('status', ['Approved', 'Plan Locked', 'Ongoing'])->exists();
         $projects = Project::whereIn('status', Project::APPROVED)->orderBy('title')->get(['id', 'title']);
-        return view('chapter.partner', compact('partner', 'projects', 'canPrepareAgreement'));
+        return view('chapter.partner', compact('partner', 'projects', 'canPrepareAgreement', 'letters', 'agreements', 'activities'));
     }
 
     public function save(Request $request, ?Partner $partner = null)

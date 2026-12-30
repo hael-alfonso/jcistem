@@ -132,17 +132,21 @@ class ChapterController extends Controller
 
         $folderQuery = ChapterService::visibleProjects($request->user());
         $projectFolderCounts = [
-            'active' => (clone $folderQuery)->whereNotIn('status', Project::DRAFT_STATUSES)->count(),
+            'active' => (clone $folderQuery)->whereNull('archived_at')->whereNotIn('status', Project::DRAFT_STATUSES)->count(),
             'completed' => (clone $folderQuery)->where('status', 'Completed')->whereNull('archived_at')->count(),
             'archived' => (clone $folderQuery)->where('status', 'Completed')->whereNotNull('archived_at')->count(),
-            'cancelled' => (clone $folderQuery)->whereIn('status', ['Declined', 'Not Approved', 'Cancelled'])->whereNotNull('archived_at')->count(),
+            'cancelled' => (clone $folderQuery)->whereIn('status', ['Declined', 'Not Approved', 'Cancelled'])
+                ->whereNotNull('archived_at')->count(),
         ];
         if ($request->user()->role === 'admin') {
             $projectFolderCounts['removed'] = (clone $folderQuery)->onlyTrashed()->count();
         }
         $query = ChapterService::visibleProjects($request->user())
-            ->with(['chair', 'owner', 'reports', 'reviews' => fn ($reviews) => $reviews->where('action', 'cancel')])
+            ->with(['chair', 'owner', 'reports', 'reviews' => fn ($reviews) => $reviews->whereIn('action', [
+                'cancel', 'appeal_submitted', 'appeal_approved', 'appeal_declined',
+            ])])
             ->withCount(['tasks', 'tasks as completed_tasks_count' => fn ($q) => $q->where('status', 'Completed')])
+            ->withExists(['decisions as approved_decision_exists' => fn ($decisions) => $decisions->where('decision', 'approved')])
             ->withSum('allocations as allocated_amount', 'amount');
         $statusFilter = $request->query('filter');
         match ($folder) {
@@ -154,9 +158,11 @@ class ChapterController extends Controller
             },
             'completed' => $query->where('status', 'Completed')->whereNull('archived_at'),
             'archived' => $query->where('status', 'Completed')->whereNotNull('archived_at'),
-            'cancelled' => $query->whereIn('status', ['Declined', 'Not Approved', 'Cancelled'])->whereNotNull('archived_at'),
+            'cancelled' => $query->whereIn('status', ['Declined', 'Not Approved', 'Cancelled'])
+                ->whereNotNull('archived_at'),
             'removed' => $query->onlyTrashed(),
         };
+        if ($folder === 'active') $query->whereNull('archived_at');
         if ($request->filled('q')) $query->where(fn ($q) => $q->where('title', 'like', '%'.$request->string('q').'%')
             ->orWhere('reference', 'like', '%'.$request->string('q').'%')
             ->orWhereHas('chair', fn ($chair) => $chair->where('name', 'like', '%'.$request->string('q').'%')));
@@ -229,17 +235,21 @@ class ChapterController extends Controller
                 : ($folder === 'active' ? 'PROJECT WORK' : (in_array($folder, ['archived', 'cancelled'], true) ? 'PROJECT ARCHIVE' : 'PROJECT LIBRARY')),
             'description' => match ($folder) {
                 'completed' => 'Finished projects remain here for seven days before moving to the archive. Admin can archive them sooner.',
-                'archived', 'cancelled' => 'Completed and cancelled or closed project records are kept together here, with separate sections for clear reference.',
+                'archived' => 'Completed project records are kept here for chapter reference.',
+                'cancelled' => 'Cancelled projects appear here after archiving. They stay in All Projects while awaiting the three-day automatic archive or an earlier Admin archive.',
                 'removed' => 'Admin-only deleted-project folder. Records can be restored without losing finance or audit history.',
                 default => $request->filter === 'review'
                     ? match ($request->user()->role) { 'admin' => 'See private drafts for context; act only on submitted reviews and official Board decisions.', 'treasurer' => 'See private drafts for context; verify submitted budgets and liquidations when ready.', default => 'See private drafts for context and read submitted full proposals before the Board meeting. Admin records the signed decision.' }
-                    : ($request->filter === 'mine' ? 'Projects you created, chaired, or worked on, including completed and cancelled records.' : 'Monitor submitted, approved, completed, and cancelled chapter projects. Drafts stay private until submitted.'),
+                    : ($request->filter === 'mine' ? 'Projects you created, chaired, or worked on before they move to the archive.' : 'Monitor submitted, approved, completed, and cancelled projects awaiting archive. Archived records are in the Archive folder.'),
             },
         ];
 
         if ($request->boolean('print')) {
-            abort_unless($request->user()->role === 'admin', 403);
-            $printProjects = $orderedQuery->get();
+            abort_unless($request->user()->role === 'admin' && in_array($folder, ['completed', 'archived'], true), 403);
+            $printProjects = $orderedQuery->where('status', 'Completed')
+                ->withSum(['transactions as spent_amount' => fn ($entries) => $entries->where('status', 'Posted')->where('direction', 'debit')], 'amount')
+                ->get();
+            if ($folder === 'archived') $projectFolder['title'] = 'Completed Project Archive';
 
             return view('chapter.project-report', [
                 'projects' => $printProjects,
@@ -526,6 +536,18 @@ class ChapterController extends Controller
         return view('chapter.project', compact('project', 'members', 'assignableMembers', 'evidencePhotoLimit', 'removedTasks'));
     }
 
+    public function completionReport(Request $request, Project $project)
+    {
+        abort_unless($project->status === 'Completed' && ChapterService::canView($project, $request->user()), 403);
+
+        $project->load('chair')
+            ->loadSum('allocations as allocated_total', 'amount')
+            ->loadSum(['transactions as spent_total' => fn ($entries) => $entries->where('status', 'Posted')->where('direction', 'debit')], 'amount');
+        $completion = $project->reports()->where('type', 'Completion')->where('status', 'Reviewed')->latest('id')->first();
+
+        return view('chapter.project-completion-report', compact('project', 'completion'));
+    }
+
     public function proposalPacket(Request $request, Project $project)
     {
         abort_unless(ChapterService::canViewProjectFiles($project, $request->user()), 403);
@@ -581,6 +603,15 @@ class ChapterController extends Controller
             if ($path) Storage::disk('local')->delete($path);
             throw $e;
         }
+        if ($data['action'] === 'cancel') {
+            $destination = $request->boolean('_cancel_list')
+                ? route('projects')
+                : route('projects.show', $project);
+
+            return redirect()->to($destination)
+                ->with('success', 'Project cancelled. It will remain in All Projects for three days before automatic archiving unless an appeal is pending.');
+        }
+
         return back()->with('success', 'Project updated. The decision has been recorded in its history.');
     }
 

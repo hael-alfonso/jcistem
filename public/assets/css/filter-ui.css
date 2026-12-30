@@ -9,8 +9,8 @@
   gap: 12px;
 }
 
-/* Legacy task styles use an important grid declaration. */
-.list-filters.task-toolbar { display: flex !important; }
+/* Task collections use a fixed grid to align search, dates, and actions. */
+.list-filters.task-toolbar { display: grid !important; }
 
 .list-filters > label,
 .list-filters > label:first-child,

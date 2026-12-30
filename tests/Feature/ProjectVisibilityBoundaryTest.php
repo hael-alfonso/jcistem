@@ -28,7 +28,8 @@ class ProjectVisibilityBoundaryTest extends TestCase
         $completed = $project('Completed project for chapter monitoring', 'Completed');
 
         $this->actingAs($member)->get(route('projects'))->assertOk()->assertViewHas('projects', fn ($items) =>
-            $items->pluck('id')->sort()->values()->all() === collect([$review, $cancelled, $completed])->pluck('id')->sort()->values()->all());
+            $items->pluck('id')->sort()->values()->all() === collect([$review, $completed])->pluck('id')->sort()->values()->all());
+        $this->get(route('projects.archived', ['archive' => 'cancelled']))->assertOk()->assertSee($cancelled->title);
         $this->get(route('projects.show', $conceptDraft))->assertForbidden();
         $this->get(route('projects.show', $proposalDraft))->assertForbidden();
         $this->get(route('projects.show', $review))->assertOk();
@@ -44,7 +45,7 @@ class ProjectVisibilityBoundaryTest extends TestCase
         }
 
         $this->actingAs($owner)->get(route('projects', ['filter' => 'mine']))->assertOk()->assertViewHas('projects', fn ($items) =>
-            $items->pluck('id')->contains($conceptDraft->id) && $items->pluck('id')->contains($cancelled->id));
+            $items->pluck('id')->contains($conceptDraft->id) && ! $items->pluck('id')->contains($cancelled->id));
         foreach ([$admin, $treasurer, $board] as $reviewer) {
             $this->actingAs($reviewer)->get(route('projects', ['filter' => 'review']))->assertOk()->assertViewHas('projects', fn ($items) =>
                 $items->pluck('id')->contains($conceptDraft->id) && $items->pluck('id')->contains($proposalDraft->id));

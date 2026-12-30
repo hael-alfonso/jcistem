@@ -7,7 +7,7 @@
     <title>{{ $pageTitle }} · JCISTEM Admin</title>
     <link rel="icon" type="image/png" href="{{ asset('assets/images/brand/favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/images/brand/favicon.png') }}">
-    @include('shared.public-fonts', ['fontUrl' => 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap'])
+    @include('shared.public-fonts')
     <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/theme-ui.css') }}?v={{ filemtime(public_path('assets/css/theme-ui.css')) }}">
     <link rel="stylesheet" href="{{ asset('assets/css/admin-ui.css') }}">
@@ -148,7 +148,7 @@
     </main>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="{{ asset('assets/js/admin.js') }}"></script>
+<script src="{{ asset('assets/js/admin.js') }}?v={{ filemtime(public_path('assets/js/admin.js')) }}"></script>
 <script src="{{ asset('assets/js/back-navigation.js') }}?v={{ filemtime(public_path('assets/js/back-navigation.js')) }}" defer></script>
 @stack('scripts')
 </body>

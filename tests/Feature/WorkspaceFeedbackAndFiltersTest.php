@@ -38,4 +38,34 @@ class WorkspaceFeedbackAndFiltersTest extends TestCase
             }
         }
     }
+
+    public function test_profile_errors_identify_the_matching_nested_input_and_keep_format_guidance(): void
+    {
+        $user = User::factory()->create(['role' => 'member', 'status' => 'active']);
+        $this->withoutMiddleware(WorkspaceSession::class)->actingAs($user);
+        $this->from('/account')->put('/account', [
+            'name' => $user->name, 'username' => $user->username, 'email' => 'invalid-email',
+            'profile' => ['phone' => str_repeat('1', 41)],
+        ])->assertSessionHasErrors(['email', 'profile.phone']);
+
+        $page = $this->get('/account')->assertOk();
+        $dom = new \DOMDocument;
+        @$dom->loadHTML($page->getContent());
+        $xpath = new \DOMXPath($dom);
+        foreach (['email', 'profile[phone]'] as $name) {
+            $input = $xpath->query('//input[@name="'.$name.'"]')->item(0);
+            $this->assertNotNull($input);
+            $this->assertSame('true', $input->getAttribute('aria-invalid'));
+            $errorId = $input->getAttribute('id').'-error';
+            $this->assertContains($errorId, explode(' ', $input->getAttribute('aria-describedby')));
+            $this->assertNotEmpty($xpath->query('//*[@id="'.$errorId.'"]')->item(0)?->textContent);
+        }
+        $email = $xpath->query('//input[@name="email"]')->item(0);
+        $this->assertSame('email', $email->getAttribute('inputmode'));
+        $this->assertSame('none', $email->getAttribute('autocapitalize'));
+        $username = $xpath->query('//input[@name="username"]')->item(0);
+        $hintId = $username->getAttribute('id').'-hint';
+        $this->assertContains($hintId, explode(' ', $username->getAttribute('aria-describedby')));
+        $this->assertStringContainsString('letters, numbers', $xpath->query('//*[@id="'.$hintId.'"]')->item(0)->textContent);
+    }
 }

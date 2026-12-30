@@ -8,7 +8,7 @@ use Illuminate\Console\Command;
 class ArchiveCompletedProjects extends Command
 {
     protected $signature = 'projects:archive-completed';
-    protected $description = 'Archive completed or cancelled projects after seven days when no appeal is pending';
+    protected $description = 'Archive completed projects after seven days and cancelled projects after three days when no appeal is pending';
 
     public function handle(): int
     {

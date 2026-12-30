@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const partial = fs.readFileSync(path.join(__dirname, '../../resources/views/shared/public-fonts.blade.php'), 'utf8');
 const script = partial.match(/<script[^>]*>([\s\S]*?)<\/script>/)?.[1];
-assert.ok(script, 'The shared font preference script must be present');
+assert.ok(script, 'The shared connection preference script must be present');
 
 function run(connection) {
     const addedClasses = [];
@@ -21,7 +21,7 @@ function run(connection) {
     return { addedClasses, links };
 }
 
-test('slow or data-saver connections skip decorative web fonts', () => {
+test('slow or data-saver connections retain lighter image preferences', () => {
     for (const connection of [{ downlink: 0.8 }, { saveData: true }, { effectiveType: '2g' }]) {
         const result = run(connection);
         assert.deepEqual(result.addedClasses, ['data-saver']);
@@ -29,11 +29,16 @@ test('slow or data-saver connections skip decorative web fonts', () => {
     }
 });
 
-test('normal connections load fonts without blocking the initial render', () => {
+test('normal connections retain the default image preferences', () => {
     const result = run({ downlink: 5, effectiveType: '4g' });
     assert.deepEqual(result.addedClasses, []);
-    assert.equal(result.links.length, 1);
-    assert.equal(result.links[0].media, 'print');
-    result.links[0].onload();
-    assert.equal(result.links[0].media, 'all');
+    assert.equal(result.links.length, 0);
+});
+
+test('brand fonts load directly on every connection and without JavaScript', () => {
+    const withoutScripts = partial.replace(/<script[^>]*>[\s\S]*?<\/script>/g, '');
+    assert.match(withoutScripts, /<link\s+rel="preload"[^>]+plus-jakarta-sans-latin\.woff2[^>]+as="font"[^>]+crossorigin="anonymous"/);
+    assert.match(withoutScripts, /<link\s+rel="stylesheet"[^>]+jci-fonts\.css/);
+    assert.doesNotMatch(withoutScripts, /media="print"|<noscript>/);
+    assert.doesNotMatch(script, /createElement|fontUrl|\.media\s*=/);
 });

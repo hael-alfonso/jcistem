@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="welm8NGykuOqZ8HiCLNcSUMdMu4ULAOOF84EulcX">
+        <title>My Profile · JCISTEM</title>
+    <link rel="icon" type="image/png" href="/assets/images/brand/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/images/brand/favicon.png">
+    <script data-font-url="/assets/css/jci-fonts.css?v=1795576854">
+(() => {
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const slowConnection = connection && (
+        connection.saveData ||
+        /^(slow-2g|2g)$/.test(connection.effectiveType || '') ||
+        (typeof connection.downlink === 'number' && connection.downlink > 0 && connection.downlink < 1)
+    );
+
+    if (slowConnection) {
+        document.documentElement.classList.add('data-saver');
+        return;
+    }
+
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = document.currentScript.dataset.fontUrl;
+    stylesheet.media = 'print';
+    stylesheet.onload = () => { stylesheet.media = 'all'; };
+    document.head.appendChild(stylesheet);
+})();
+</script>
+<noscript><link rel="stylesheet" href="/assets/css/jci-fonts.css?v=1795576854"></noscript>
+                <link rel="stylesheet" href="/assets/css/chapter-bundle.css?v=1796020393">
+        <script type="module" src="/assets/js/chapter.js?v=1795665252"></script>
+    <script src="/assets/js/back-navigation.js?v=1794452474" defer></script>
+</head>
+<body class="workspace-density-comfortable workspace-theme-light  " data-navigation-mode="accordion" data-chapter-theme="light" >
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="app-shell">
+    <aside class="app-sidebar" id="navigation" aria-label="Workspace navigation">
+        <div class="sidebar-mobile-header">
+            <a class="chapter-brand" href="http://localhost/dashboard" aria-label="JCISTEM home">
+    <img class="brand-logo" src="/assets/images/brand/favicon.png" alt="JCISTEM logo">
+    <span class="brand-name">JCISTEM<small>PROJECT MANAGEMENT SYSTEM</small></span>
+</a>
+            <button class="sidebar-mobile-close" type="button" data-nav-close aria-label="Close navigation menu" title="Close menu"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+</span>
+</button>
+        </div>
+        <div class="workspace-label"><span class="live-dot"></span><span>Admin workspace</span><span>PH</span></div>
+        <nav aria-label="Main navigation">
+            <div class="sidebar-primary" aria-label="Monitoring and overview">
+                <a class="side-link sidebar-primary-link " href="http://localhost/dashboard" ><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+</span>
+<span>Dashboard</span></a>
+            </div>
+                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M8 6.5V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5M3 11h18"/></svg>
+</span>
+<span>Projects</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/projects?filter=mine" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+</span>
+                            <span>My Projects</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/projects" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M8 6.5V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5M3 11h18"/></svg>
+</span>
+                            <span>All Projects</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/projects/create" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M12 11v6M9 14h6"/></svg>
+</span>
+                            <span>Create Project</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/projects?filter=review" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 9.5l1.5 1.5 2.7-2.7M14.5 10h2M8.5 15l1.5 1.5 2.7-2.7"/></svg>
+</span>
+                            <span>Project Reviews</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 9.5l1.5 1.5 2.7-2.7M14.5 10h2M8.5 15l1.5 1.5 2.7-2.7"/></svg>
+</span>
+<span>Tasks</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/tasks?mine=1" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 9.5l1.5 1.5 2.7-2.7M14.5 10h2M8.5 15l1.5 1.5 2.7-2.7"/></svg>
+</span>
+                            <span>My Tasks</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/tasks?mine=0" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3"/><path d="M4 20a5.5 5.5 0 0 1 11 0M16 7.5a3 3 0 0 1 0 5.8"/></svg>
+</span>
+                            <span>Task Monitoring</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h14.5A1.5 1.5 0 0 1 20 9v8.5A2.5 2.5 0 0 1 17.5 20h-12A2.5 2.5 0 0 1 3 17.5V6a2 2 0 0 1 2-2h12"/></svg>
+</span>
+<span>Finance</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/finance" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4.5M4 19.5h16"/><path d="m7 15 3-4 3 2 4-6"/></svg>
+</span>
+                            <span>Project Finances</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/expense-claims" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h6"/></svg>
+</span>
+                            <span>My Expense Claims</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/dues" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h6"/></svg>
+</span>
+                            <span>My Member Dues</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3"/><path d="M4 20a5.5 5.5 0 0 1 11 0M16 7.5a3 3 0 0 1 0 5.8"/></svg>
+</span>
+<span>Members</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/members/manage" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3"/><path d="M4 20a5.5 5.5 0 0 1 11 0M16 7.5a3 3 0 0 1 0 5.8"/></svg>
+</span>
+                            <span>Manage Member Records</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/registrations" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"/><path d="M4.5 20a5.5 5.5 0 0 1 11 0M19 8v6M16 11h6"/></svg>
+</span>
+                            <span>Registration Requests</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>
+</span>
+<span>Reports &amp; Documents</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/records/reports" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>
+</span>
+                            <span>Project Reports</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/reports" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4.5M4 19.5h16"/><path d="m7 15 3-4 3 2 4-6"/></svg>
+</span>
+                            <span>Budget Summary</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/documents" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+</span>
+                            <span>File Library</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/documents/templates" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+</span>
+                            <span>Forms &amp; Templates</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/records/reports?type=Completion&amp;status=Submitted" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 9.5l1.5 1.5 2.7-2.7M14.5 10h2M8.5 15l1.5 1.5 2.7-2.7"/></svg>
+</span>
+                            <span>Completion Report Review</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3"/><path d="M4 20a5.5 5.5 0 0 1 11 0M16 7.5a3 3 0 0 1 0 5.8"/></svg>
+</span>
+<span>Partnerships</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/partner-directory" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3"/><path d="M4 20a5.5 5.5 0 0 1 11 0M16 7.5a3 3 0 0 1 0 5.8"/></svg>
+</span>
+                            <span>Partner Directory</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/records/letters?status=For%20Review" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M8 12h4"/></svg>
+</span>
+                            <span>External LOI Reviews</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/partnership-agreements" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M8 12h4"/></svg>
+</span>
+                            <span>Partnership Agreements</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                                                                                    <a class="side-link nav-direct-link " href="http://localhost/calendar" >
+                        <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4M17 2.5v4M3 9h18"/></svg>
+</span>
+<span>Calendar</span>
+                                            </a>
+                                                                                                    <a class="side-link nav-direct-link " href="http://localhost/notifications" >
+                        <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0v3.5c0 1.8-.7 3.5-2 4.8-.4.4-.1 1.2.5 1.2h15c.6 0 .9-.8.5-1.2-1.3-1.3-2-3-2-4.8V8Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+</span>
+<span>Notifications</span>
+                                            </a>
+                                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 2.5h3.2l.5 2.1 1.7.7 1.9-1.1 2.2 2.2-1.1 1.9.7 1.7 2.1.5v3.2l-2.1.5-.7 1.7 1.1 1.9-2.2 2.2-1.9-1.1-1.7.7-.5 2.1h-3.2l-.5-2.1-1.7-.7-1.9 1.1-2.2-2.2 1.1-1.9-.7-1.7-2.1-.5v-3.2l2.1-.5.7-1.7-1.1-1.9 2.2-2.2 1.9 1.1 1.7-.7z"/><circle cx="12" cy="12" r="3"/></svg>
+</span>
+<span>Settings</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/settings" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 2.5h3.2l.5 2.1 1.7.7 1.9-1.1 2.2 2.2-1.1 1.9.7 1.7 2.1.5v3.2l-2.1.5-.7 1.7 1.1 1.9-2.2 2.2-1.9-1.1-1.7.7-.5 2.1h-3.2l-.5-2.1-1.7-.7-1.9 1.1-2.2-2.2 1.1-1.9-.7-1.7-2.1-.5v-3.2l2.1-.5.7-1.7-1.1-1.9 2.2-2.2 1.9 1.1 1.7-.7z"/><circle cx="12" cy="12" r="3"/></svg>
+</span>
+                            <span>Workspace Settings</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/admin/settings" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
+</span>
+                            <span>System Controls</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/activity-log" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
+</span>
+                            <span>Activity Log</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                    </nav>
+        <form class="sidebar-logout-form" method="POST" action="http://localhost/logout"><input type="hidden" name="_token" value="welm8NGykuOqZ8HiCLNcSUMdMu4ULAOOF84EulcX" autocomplete="off"><button class="side-link side-logout" type="submit"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 16l4-4-4-4M18 12H8"/></svg>
+</span>
+<span>Sign out</span></button></form>
+        <div class="sidebar-account">
+            <a class="sidebar-profile-link is-active" href="http://localhost/account" aria-label="My Profile: Chapter Administrator"  aria-current="page" >
+                <span class="sidebar-profile-avatar" aria-hidden="true">C</span>
+                <span class="sidebar-account-identity"><strong>Chapter Administrator</strong><small>jwalsh@example.net</small></span>
+            </a>
+        </div>
+    </aside>
+    <button class="nav-overlay" type="button" aria-label="Close navigation"></button>
+    <div class="app-main">
+        <header class="app-topbar">
+            <div class="topbar-context">
+                <button class="menu-button" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+</span>
+</button>
+                <span><a href="http://localhost/dashboard">Dashboard</a> <span class="muted">/</span><strong>My Profile</strong></span>
+            </div>
+            <div class="topbar-right">
+                <span class="today" aria-label="Today">Mon, 30 Nov 2026</span>
+                <details class="topbar-settings-menu topbar-notification-menu">
+                    <summary class="notification-link" aria-label="Notifications" aria-controls="notification-dropdown" aria-expanded="false" title="Notifications"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0v3.5c0 1.8-.7 3.5-2 4.8-.4.4-.1 1.2.5 1.2h15c.6 0 .9-.8.5-1.2-1.3-1.3-2-3-2-4.8V8Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+</span>
+</summary>
+                    <div class="topbar-menu-panel topbar-notification-panel" id="notification-dropdown" data-notification-next="">
+                        <div class="topbar-notification-heading"><span>Notifications</span><a class="topbar-notification-view-all" href="http://localhost/notifications">View all</a></div>
+                        <div data-notification-items><p class="topbar-notification-empty">You're all caught up. New updates will appear here.</p>
+</div>
+                                            </div>
+                </details>
+                <details class="topbar-settings-menu topbar-profile-menu">
+                    <summary class="topbar-profile-trigger" aria-label="Account menu" aria-controls="account-dropdown" aria-expanded="false"><span class="avatar small">C</span></summary>
+                    <div class="topbar-menu-panel" id="account-dropdown">
+                        <span class="topbar-menu-label">Chapter Administrator<small>Admin</small></span>
+                        <a href="http://localhost/account"  aria-current="page" ><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+</span>
+ My account</a>
+                        <a href="http://localhost/settings"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 2.5h3.2l.5 2.1 1.7.7 1.9-1.1 2.2 2.2-1.1 1.9.7 1.7 2.1.5v3.2l-2.1.5-.7 1.7 1.1 1.9-2.2 2.2-1.9-1.1-1.7.7-.5 2.1h-3.2l-.5-2.1-1.7-.7-1.9 1.1-2.2-2.2 1.1-1.9-.7-1.7-2.1-.5v-3.2l2.1-.5.7-1.7-1.1-1.9 2.2-2.2 1.9 1.1 1.7-.7z"/><circle cx="12" cy="12" r="3"/></svg>
+</span>
+ Workspace settings</a>
+                        <a href="http://localhost/projects?filter=review"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M8 12h4"/></svg>
+</span>
+ Project reviews</a>                        <form method="POST" action="http://localhost/logout"><input type="hidden" name="_token" value="welm8NGykuOqZ8HiCLNcSUMdMu4ULAOOF84EulcX" autocomplete="off"><button type="submit"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 16l4-4-4-4M18 12H8"/></svg>
+</span>
+ Sign out</button></form>
+                    </div>
+                </details>
+            </div>
+        </header>
+        <main class="app-content" id="content">
+                                                    <div class="alert error" role="alert">
+                    <strong>Please check the following:</strong>
+                    <ul><li>The contact number must not exceed 40 characters.</li><li>Enter a valid email address.</li></ul>
+                </div>
+                        <div class="page-heading profile-page-heading"><div><div class="eyebrow">JCI CARMONA · MEMBER PROFILE</div><h1>My Profile</h1><p>Manage the personal and membership information shown in your chapter workspace.</p></div></div>
+<form method="POST" action="http://localhost/account" enctype="multipart/form-data">
+    <input type="hidden" name="_token" value="welm8NGykuOqZ8HiCLNcSUMdMu4ULAOOF84EulcX" autocomplete="off"> <input type="hidden" name="_method" value="PUT">    <section class="panel form-panel profile-editor" id="profile">
+        <div class="profile-membership-summary" aria-label="Membership details">
+            <div><span>JCI Carmona ID</span><strong>Not assigned yet</strong></div>
+            <div><span>Workspace role</span><strong>Administrator</strong></div>
+            <div><span>Account status</span><strong>Active</strong></div>
+            <div><span>Member since</span><strong>Nov 30, 2026</strong></div>
+        </div>
+        <div class="profile-photo-row">
+            <span class="avatar profile-photo-preview">C</span>
+            <div class="profile-photo-controls">
+                <h2>Profile photo</h2>
+                <p>Upload a JPG, PNG, or WebP image up to 2 MB. Your photo appears in your workspace profile and navigation.</p>
+                <label class="field" for="field-photo-6b0d192dd9994"><span class="field-label">Choose profile photo </span>
+<input id="field-photo-6b0d192dd9994" name="photo" type="file"   accept="image/jpeg,image/png,image/webp">
+</label>
+
+                            </div>
+        </div>
+        <div class="form-grid">
+            <div class="full"><div class="section-heading"><span><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+</span>
+</span><div><h2>Identity &amp; contact details</h2><p>Use the details JCI Carmona should have on file for you.</p></div></div></div>
+            <label class="field" for="field-name-6b0d192dda9a8"><span class="field-label">Full name <em aria-hidden="true">*</em></span>
+<input id="field-name-6b0d192dda9a8" name="name" type="text"  value="Chapter Administrator"  required >
+</label>
+
+            <label class="field" for="field-username-6b0d192ddac8f"><span class="field-label">Username for sign-in <em aria-hidden="true">*</em></span>
+<input id="field-username-6b0d192ddac8f" name="username" type="text"  value="chapter.admin"  required aria-describedby="field-username-6b0d192ddac8f-hint" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="50" pattern="[A-Za-z0-9._\-]+">
+<small class="field-hint" id="field-username-6b0d192ddac8f-hint">Use letters, numbers, dots, hyphens, or underscores. Sign in with this username or your email address.</small></label>
+
+<label class="field" for="field-email-6b0d192ddaf6e"><span class="field-label">Email address <em aria-hidden="true">*</em></span>
+<input id="field-email-6b0d192ddaf6e" name="email" type="email"  value="jwalsh@example.net"  required aria-invalid="true" aria-describedby="field-email-6b0d192ddaf6e-error" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="email">
+<small class="field-error" id="field-email-6b0d192ddaf6e-error">Enter a valid email address.</small></label>
+
+            <label class="field" for="field-profile-nickname--6b0d192ddb1e8"><span class="field-label">Nickname </span>
+<input id="field-profile-nickname--6b0d192ddb1e8" name="profile[nickname]" type="text"  value=""   >
+</label>
+
+            <label class="field" for="field-profile-title--6b0d192ddb3a7"><span class="field-label">Title </span>
+<input id="field-profile-title--6b0d192ddb3a7" name="profile[title]" type="text"  value=""   >
+</label>
+
+            <label class="field" for="field-profile-date_of_birth--6b0d192ddb795"><span class="field-label">Date of birth </span>
+<input id="field-profile-date_of_birth--6b0d192ddb795" name="profile[date_of_birth]" type="date"  value=""   >
+</label>
+
+            <label class="field" for="field-profile-phone--6b0d192ddbb7a"><span class="field-label">Contact number </span>
+<input id="field-profile-phone--6b0d192ddbb7a" name="profile[phone]" type="tel"  value=""   aria-invalid="true" aria-describedby="field-profile-phone--6b0d192ddbb7a-error" autocomplete="tel">
+<small class="field-error" id="field-profile-phone--6b0d192ddbb7a-error">The contact number must not exceed 40 characters.</small></label>
+
+            <label class="field" for="field-profile-address--6b0d192ddbceb"><span class="field-label">Address </span>
+<textarea id="field-profile-address--6b0d192ddbceb" name="profile[address]" rows="4"  ></textarea>
+</label>
+
+            <div class="full"><div class="section-heading"><span><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M8 6.5V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5M3 11h18"/></svg>
+</span>
+</span><div><h2>Membership background</h2><p>Keep your role and organization details current for chapter coordination.</p></div></div></div>
+            <div><label for="profile-occupation">Current status</label><select id="profile-occupation" name="profile[occupation]"><option value="">Select if applicable</option><option value="Student" >Student</option><option value="Employed" >Employed</option><option value="Self-employed" >Self-employed</option><option value="Other" >Other</option></select></div>
+            <label class="field" for="field-profile-organization--6b0d192ddc095"><span class="field-label">School, employer, or business </span>
+<input id="field-profile-organization--6b0d192ddc095" name="profile[organization]" type="text"  value=""   >
+</label>
+
+            <label class="field" for="field-profile-position--6b0d192ddc16a"><span class="field-label">Current position or role </span>
+<input id="field-profile-position--6b0d192ddc16a" name="profile[position]" type="text"  value=""   >
+</label>
+
+            <label class="field" for="field-profile-business_sector--6b0d192ddc21a"><span class="field-label">Business sector </span>
+<input id="field-profile-business_sector--6b0d192ddc21a" name="profile[business_sector]" type="text"  value=""   >
+</label>
+
+            <label class="field" for="field-profile-university_major--6b0d192ddc2d6"><span class="field-label">University / course or major </span>
+<input id="field-profile-university_major--6b0d192ddc2d6" name="profile[university_major]" type="text"  value=""   >
+</label>
+
+            <label class="field" for="field-profile-emergency_contact--6b0d192ddc3e5"><span class="field-label">Emergency contact </span>
+<input id="field-profile-emergency_contact--6b0d192ddc3e5" name="profile[emergency_contact]" type="text"  value=""   >
+</label>
+
+            <div class="full"><strong>Areas of interest</strong><p class="hint">Not provided</p></div>
+            <div class="full profile-form-actions"><button class="btn primary"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5h13l3 3v14H4z"/><path d="M7 3.5v6h9v-6M7 20.5v-7h10v7M10 6h3"/></svg>
+</span>
+ Save profile</button></div>
+        </div>
+    </section>
+</form>
+<section class="panel form-panel profile-password-panel" id="password" aria-labelledby="password-title">
+    <div class="section-heading"><span><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
+</span>
+</span><div><h2 id="password-title">Change password</h2><p>Only you can change your sign-in password. Enter your current password to confirm it is you.</p></div></div>
+    <form method="POST" action="http://localhost/account/password" class="form-grid"><input type="hidden" name="_token" value="welm8NGykuOqZ8HiCLNcSUMdMu4ULAOOF84EulcX" autocomplete="off"> <input type="hidden" name="_method" value="PUT">        <div class="full profile-password-current"><label class="field" for="field-current_password-6b0d192ddc7db"><span class="field-label">Current password <em aria-hidden="true">*</em></span>
+<input id="field-current_password-6b0d192ddc7db" name="current_password" type="password"  required autocomplete="current-password">
+</label>
+
+</div>
+        <label class="field" for="field-password-6b0d192ddc91f"><span class="field-label">New password <em aria-hidden="true">*</em></span>
+<input id="field-password-6b0d192ddc91f" name="password" type="password"  required autocomplete="new-password" minlength="10">
+</label>
+
+        <label class="field" for="field-password_confirmation-6b0d192ddca1c"><span class="field-label">Confirm new password <em aria-hidden="true">*</em></span>
+<input id="field-password_confirmation-6b0d192ddca1c" name="password_confirmation" type="password"  required autocomplete="new-password" minlength="10">
+</label>
+
+        <div class="full"><p class="hint">Use at least 10 characters. Your password is never shown in the activity log.</p><button class="btn primary" type="submit">Update password</button></div>
+    </form>
+</section>
+        </main>
+        <footer class="app-footer">
+            <span>JCISTEM · Carmona City, Cavite</span>
+            <span>Developing leaders. Creating positive change.</span>
+        </footer>
+    </div>
+</div>
+<dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
+    <div class="confirm-dialog-inner">
+        <span class="confirm-dialog-icon" aria-hidden="true"><span data-confirm-icon-safe><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
+</span>
+</span><span data-confirm-icon-warning hidden><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m10.3 3.9-7.5 13a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+</span>
+</span></span>
+        <h2 id="confirm-dialog-title">Confirm this change</h2>
+        <p id="confirm-dialog-message"></p>
+        <div class="confirm-dialog-actions"><button class="btn secondary" type="button" data-dialog-cancel><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+</span>
+ Cancel</button><button class="btn primary" type="button" data-dialog-confirm><span data-confirm-icon-safe aria-hidden="true"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg>
+</span>
+</span><span data-confirm-icon-warning hidden aria-hidden="true"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m10.3 3.9-7.5 13a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+</span>
+</span><span data-confirm-label>Continue</span></button></div>
+    </div>
+</dialog>
+</body>
+</html>

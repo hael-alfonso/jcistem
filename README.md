@@ -20,6 +20,8 @@ A Laravel 12 application for JCI Carmona project management, with separate Admin
 
 The project-root `server.php` is used when `php artisan serve` starts, providing compression and cache headers for public assets. Restart the server if it was launched before this file was added. Run `npm run build:chapter-css` after changing a PMS stylesheet, or use `npm run build` to rebuild all frontend assets.
 
+On Windows/XAMPP, `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\serve-local.ps1 -Background -WarmUp` starts the local server with PHP opcode caching and warms the public and login pages. Stop an existing server on port 8000 first, or supply `-Port 8001`. Source changes are checked on every request. Logs are stored in `storage/logs`; this launcher does not change the global PHP configuration.
+
 The default configuration uses SQLite. Set `DB_CONNECTION=sqlite` and provide a writable database path in `.env` (for example, `database/database.sqlite`) before migrating if the file does not exist.
 
 Password recovery uses email reset links. The default `MAIL_MAILER=log` writes messages to the application log for local development; it does not deliver email. Configure an SMTP mailer and a chapter-approved `MAIL_FROM_ADDRESS` in `.env` before using password recovery with real accounts.
@@ -39,11 +41,15 @@ These credentials are for local development only. Change or remove seeded accoun
 
 ## Available commands
 
-- `php artisan test` runs the PHPUnit suite.
+- `php artisan test` runs the PHPUnit suite. Test diagnostics go to `storage/logs/testing-YYYY-MM-DD.log` (kept for seven days), keeping simulated failures out of the application's `laravel.log`.
 - `npm run build` builds the production frontend assets.
 - `composer run dev` starts the Laravel server, queue worker, log viewer, Vite development server, and scheduler.
-- `php artisan schedule:run` runs due scheduled jobs. Configure a system cron or Windows Task Scheduler entry to call this every minute in a deployed environment.
+- `php artisan schedule:run` runs due scheduled jobs. Configure a system cron entry every minute, or run `scripts/install-windows-scheduler.ps1` from an elevated PowerShell session on Windows. The installer verifies the new task before disabling the older standalone archive and reminder tasks.
 - `php artisan members:remove-inactive` runs the member retention job manually.
+
+The archive check runs every minute, following [Laravel's scheduler setup](https://laravel.com/docs/12.x/scheduling#running-the-scheduler). Completed projects become eligible seven days after completion; cancelled projects become eligible three days after their latest cancellation, with pending appeals holding automatic archiving. These are the application's configured archive windows. Archive command output is recorded in `storage/logs/scheduled-project-archive.log` so its actual scheduled execution can be checked. A successful Windows task result alone confirms only that the scheduler process completed.
+
+The Windows installer uses normal CPU and memory priority (Task Scheduler priority 4) and enables PHP opcode caching for its process. Windows defaults scheduled tasks to a lower priority, which can delay startup on a busy host; see [Microsoft's priority mapping](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-itasksettings-put_priority). Source changes remain checked on each run.
 
 ## Current scope
 

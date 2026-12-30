@@ -4,8 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Temporarily unavailable · JCISTEM</title>
+    @include('shared.public-fonts')
     <style>
-        :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #142943; background: #f4f8fb; }
+        :root { color-scheme: light; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", sans-serif; color: #142943; background: #f4f8fb; }
         * { box-sizing: border-box; }
         body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
         main { width: min(100%, 520px); padding: clamp(28px, 5vw, 48px); background: #fff; border: 1px solid #d6e5ee; border-radius: 20px; box-shadow: 0 16px 44px rgba(12, 43, 68, .07); }

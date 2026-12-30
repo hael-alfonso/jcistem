@@ -1,4 +1,19 @@
 (() => {
+  document.querySelectorAll('table:not(.project-table):not(.task-list-table):not(.report-register-table):not(.notification-important-table)').forEach((table) => {
+    const headers = [...(table.tHead?.rows[0]?.cells || [])];
+    if (!headers.length || !table.tBodies.length) return;
+    table.classList.add('responsive-table');
+    table.tBodies.forEach((body) => [...body.rows].forEach((row) => {
+      let column = 0;
+      [...row.cells].forEach((cell) => {
+        const span = cell.colSpan || 1;
+        if (cell.tagName === 'TD' && span === 1 && !cell.dataset.label) {
+          cell.dataset.label = headers[column]?.textContent.trim().replace(/\s+/g, ' ') || 'Details';
+        }
+        column += span;
+      });
+    }));
+  });
   const toggle = document.querySelector('.menu-button');
   const overlay = document.querySelector('.nav-overlay');
   const sidebarClose = document.querySelector('[data-nav-close]');
@@ -7,8 +22,6 @@
   const sidebarScrollKey = `jcistem.sidebarScroll.${document.querySelector('meta[name="workspace-id"]')?.content || 'default'}`;
   const createMenu = document.querySelector('.record-create-dropdown');
   const calendarDialog = document.querySelector('#calendar-event-dialog');
-  const projectPreview = document.querySelector('#project-preview-dialog');
-  const projectRemove = document.querySelector('#project-remove-dialog');
   document.querySelectorAll('.project-chair-avatar img').forEach((image) => {
     const showInitial = () => image.remove();
     image.addEventListener('error', showInitial, { once: true });
@@ -126,35 +139,6 @@
   });
   document.querySelectorAll('[data-calendar-dialog-close]').forEach((button) => button.addEventListener('click', () => calendarDialog?.close()));
   calendarDialog?.addEventListener('click', (event) => { if (event.target === calendarDialog) calendarDialog.close(); });
-  let previewTrigger = null;
-  document.querySelectorAll('[data-project-preview]').forEach((trigger) => trigger.addEventListener('click', (event) => {
-    const preview = document.getElementById(trigger.dataset.projectPreview);
-    if (!preview?.showModal) return;
-    event.preventDefault();
-    previewTrigger = trigger;
-    preview.showModal();
-  }));
-  document.querySelectorAll('.project-preview-dialog').forEach((preview) => {
-    preview.querySelectorAll('[data-preview-close]').forEach((button) => button.addEventListener('click', () => preview.close()));
-    preview.addEventListener('click', (event) => { if (event.target === preview) preview.close(); });
-    preview.addEventListener('close', () => { previewTrigger?.focus(); previewTrigger = null; });
-  });
-  let projectRemoveTrigger = null;
-  document.querySelectorAll('[data-project-remove]').forEach((link) => link.addEventListener('click', (event) => {
-    if (!projectRemove?.showModal) return;
-    const form = projectRemove.querySelector('[data-remove-form]');
-    const name = projectRemove.querySelector('[data-remove-name]');
-    if (!form || !name || !link.dataset.removeUrl) return;
-    event.preventDefault();
-    projectRemoveTrigger = link;
-    form.action = link.dataset.removeUrl;
-    form.reset();
-    name.textContent = link.dataset.removeTitle || 'This project';
-    projectRemove.showModal();
-  }));
-  projectRemove?.querySelectorAll('[data-remove-close]').forEach((button) => button.addEventListener('click', () => projectRemove.close()));
-  projectRemove?.addEventListener('click', (event) => { if (event.target === projectRemove) projectRemove.close(); });
-  projectRemove?.addEventListener('close', () => { projectRemoveTrigger?.focus(); projectRemoveTrigger = null; });
   const taskPreview = document.querySelector('#task-preview-dialog');
   let taskPreviewTrigger = null;
   document.querySelectorAll('[data-task-preview]').forEach((link) => link.addEventListener('click', (event) => {
@@ -242,6 +226,10 @@
   const projectReopen = document.querySelector('[data-project-dialog-reopen]')?.dataset.projectDialogReopen;
   const projectReopenDialog = projectReopen && document.getElementById(projectReopen);
   if (projectReopenDialog?.showModal && document.querySelector('.alert.error')) projectReopenDialog.showModal();
+  if (window.location.hash === '#project-cancellation-dialog') {
+    const cancellationDialog = document.getElementById('project-cancellation-dialog');
+    if (cancellationDialog?.showModal && !cancellationDialog.open) cancellationDialog.showModal();
+  }
   document.querySelectorAll('.ledger-row').forEach((row) => {
     const header = row.querySelector('.ledger-row-header');
     const oldTrigger = row.querySelector('.ledger-detail-trigger');
@@ -531,6 +519,7 @@
   const confirmMessage = confirmDialog?.querySelector('#confirm-dialog-message');
   const confirmTitle = confirmDialog?.querySelector('#confirm-dialog-title');
   const confirmSubmit = confirmDialog?.querySelector('[data-dialog-confirm]');
+  const confirmIcons = confirmDialog?.querySelectorAll('[data-confirm-icon-safe], [data-confirm-icon-warning]');
   let pendingAction = null;
   document.querySelectorAll('[data-confirm]').forEach((button) => button.addEventListener('click', (event) => {
     const form = button.form;
@@ -543,12 +532,15 @@
     }
     pendingAction = button;
     confirmMessage.textContent = button.dataset.confirm;
-    const isWarning = button.matches('.danger, .caution') || /cancel|delete|void|reject|archive/i.test(button.value || '');
+    const actionText = [button.value, button.dataset.confirm, button.getAttribute('aria-label'), button.textContent].filter(Boolean).join(' ');
+    const isWarning = button.matches('.danger, .caution, [data-confirm-tone="warning"]') || /\b(cancel|cancellation|delete|remove|void|reject|decline|archive|reset|deactivate|revoke|withdraw|discard|terminate)\b/i.test(actionText);
     confirmDialog.classList.toggle('is-warning', isWarning);
-    confirmTitle.textContent = isWarning ? 'Review this action' : 'Confirm this change';
+    confirmTitle.textContent = isWarning ? 'Review before continuing' : 'Confirm this change';
     confirmSubmit.classList.toggle('danger', isWarning);
     confirmSubmit.classList.toggle('primary', !isWarning);
-      confirmSubmit.querySelector('[data-confirm-label]').textContent = isWarning ? 'Confirm action' : 'Continue';
+    confirmIcons?.forEach((icon) => { icon.hidden = icon.hasAttribute('data-confirm-icon-warning') !== isWarning; });
+    const actionLabel = button.dataset.confirmLabel || button.textContent.replace(/\s+/g, ' ').trim() || button.getAttribute('aria-label') || 'Continue';
+    confirmSubmit.querySelector('[data-confirm-label]').textContent = actionLabel;
     confirmDialog.showModal();
     if (isWarning) confirmDialog.querySelector('[data-dialog-cancel]')?.focus();
   }));

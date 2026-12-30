@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="e9tTGEcqbs9qhRcPjJBzfWjcp6oJbg8eeVxGNI0J">
+        <title>All Projects · JCISTEM</title>
+    <link rel="icon" type="image/png" href="/assets/images/brand/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/images/brand/favicon.png">
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/jci-fonts.css?v=1796022825">
+<script>
+(() => {
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const slowConnection = connection && (
+        connection.saveData ||
+        /^(slow-2g|2g)$/.test(connection.effectiveType || '') ||
+        (typeof connection.downlink === 'number' && connection.downlink > 0 && connection.downlink < 1)
+    );
+
+    if (slowConnection) {
+        document.documentElement.classList.add('data-saver');
+    }
+})();
+</script>
+                <link rel="stylesheet" href="/assets/css/chapter-bundle.css?v=1796020857">
+        <script type="module" src="/assets/js/chapter.js?v=1795665252"></script>
+    <script src="/assets/js/back-navigation.js?v=1794452474" defer></script>
+</head>
+<body class="workspace-density-comfortable workspace-theme-light  " data-navigation-mode="accordion" data-chapter-theme="light" >
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="app-shell">
+    <aside class="app-sidebar" id="navigation" aria-label="Workspace navigation">
+        <div class="sidebar-mobile-header">
+            <a class="chapter-brand" href="http://localhost/dashboard" aria-label="JCISTEM home">
+    <img class="brand-logo" src="/assets/images/brand/favicon.png" alt="JCISTEM logo">
+    <span class="brand-name">JCISTEM<small>PROJECT MANAGEMENT SYSTEM</small></span>
+</a>
+            <button class="sidebar-mobile-close" type="button" data-nav-close aria-label="Close navigation menu" title="Close menu"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+</span>
+</button>
+        </div>
+        <div class="workspace-label"><span class="live-dot"></span><span>Admin workspace</span><span>PH</span></div>
+        <nav aria-label="Main navigation">
+            <div class="sidebar-primary" aria-label="Monitoring and overview">
+                <a class="side-link sidebar-primary-link " href="http://localhost/dashboard" ><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+</span>
+<span>Dashboard</span></a>
+            </div>
+                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M8 6.5V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5M3 11h18"/></svg>
+</span>
+<span>Projects</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/projects?filter=mine" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+</span>
+                            <span>My Projects</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/projects" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M8 6.5V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5M3 11h18"/></svg>
+</span>
+                            <span>All Projects</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/projects/create" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M12 11v6M9 14h6"/></svg>
+</span>
+                            <span>Create Project</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/projects?filter=review" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 9.5l1.5 1.5 2.7-2.7M14.5 10h2M8.5 15l1.5 1.5 2.7-2.7"/></svg>
+</span>
+                            <span>Project Reviews</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 9.5l1.5 1.5 2.7-2.7M14.5 10h2M8.5 15l1.5 1.5 2.7-2.7"/></svg>
+</span>
+<span>Tasks</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/tasks?mine=1" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 9.5l1.5 1.5 2.7-2.7M14.5 10h2M8.5 15l1.5 1.5 2.7-2.7"/></svg>
+</span>
+                            <span>My Tasks</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/tasks?mine=0" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3"/><path d="M4 20a5.5 5.5 0 0 1 11 0M16 7.5a3 3 0 0 1 0 5.8"/></svg>
+</span>
+                            <span>Task Monitoring</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h14.5A1.5 1.5 0 0 1 20 9v8.5A2.5 2.5 0 0 1 17.5 20h-12A2.5 2.5 0 0 1 3 17.5V6a2 2 0 0 1 2-2h12"/></svg>
+</span>
+<span>Finance</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/finance" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4.5M4 19.5h16"/><path d="m7 15 3-4 3 2 4-6"/></svg>
+</span>
+                            <span>Project Finances</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/expense-claims" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h6"/></svg>
+</span>
+                            <span>My Expense Claims</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/dues" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h6"/></svg>
+</span>
+                            <span>My Member Dues</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3"/><path d="M4 20a5.5 5.5 0 0 1 11 0M16 7.5a3 3 0 0 1 0 5.8"/></svg>
+</span>
+<span>Members</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/members/manage" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3"/><path d="M4 20a5.5 5.5 0 0 1 11 0M16 7.5a3 3 0 0 1 0 5.8"/></svg>
+</span>
+                            <span>Manage Member Records</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/registrations" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"/><path d="M4.5 20a5.5 5.5 0 0 1 11 0M19 8v6M16 11h6"/></svg>
+</span>
+                            <span>Registration Requests</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>
+</span>
+<span>Reports &amp; Documents</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/records/reports" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>
+</span>
+                            <span>Project Reports</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/reports" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4.5M4 19.5h16"/><path d="m7 15 3-4 3 2 4-6"/></svg>
+</span>
+                            <span>Budget Summary</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/documents" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+</span>
+                            <span>File Library</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/documents/templates" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+</span>
+                            <span>Forms &amp; Templates</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/records/reports?type=Completion&amp;status=Submitted" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 9.5l1.5 1.5 2.7-2.7M14.5 10h2M8.5 15l1.5 1.5 2.7-2.7"/></svg>
+</span>
+                            <span>Completion Report Review</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3"/><path d="M4 20a5.5 5.5 0 0 1 11 0M16 7.5a3 3 0 0 1 0 5.8"/></svg>
+</span>
+<span>Partnerships</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/partner-directory" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3"/><path d="M4 20a5.5 5.5 0 0 1 11 0M16 7.5a3 3 0 0 1 0 5.8"/></svg>
+</span>
+                            <span>Partner Directory</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/records/letters?status=For%20Review" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M8 12h4"/></svg>
+</span>
+                            <span>External LOI Reviews</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/partnership-agreements" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M8 12h4"/></svg>
+</span>
+                            <span>Partnership Agreements</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                                                                                    <a class="side-link nav-direct-link " href="http://localhost/calendar" >
+                        <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4M17 2.5v4M3 9h18"/></svg>
+</span>
+<span>Calendar</span>
+                                            </a>
+                                                                                                    <a class="side-link nav-direct-link " href="http://localhost/notifications" >
+                        <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0v3.5c0 1.8-.7 3.5-2 4.8-.4.4-.1 1.2.5 1.2h15c.6 0 .9-.8.5-1.2-1.3-1.3-2-3-2-4.8V8Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+</span>
+<span>Notifications</span>
+                                            </a>
+                                                                            <details class="nav-section"  name="sidebar-menu"  >
+                    <summary><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 2.5h3.2l.5 2.1 1.7.7 1.9-1.1 2.2 2.2-1.1 1.9.7 1.7 2.1.5v3.2l-2.1.5-.7 1.7 1.1 1.9-2.2 2.2-1.9-1.1-1.7.7-.5 2.1h-3.2l-.5-2.1-1.7-.7-1.9 1.1-2.2-2.2 1.1-1.9-.7-1.7-2.1-.5v-3.2l2.1-.5.7-1.7-1.1-1.9 2.2-2.2 1.9 1.1 1.7-.7z"/><circle cx="12" cy="12" r="3"/></svg>
+</span>
+<span>Settings</span></summary>
+                    <div class="nav-items">
+                                                                                            <a class="side-link " href="http://localhost/settings" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 2.5h3.2l.5 2.1 1.7.7 1.9-1.1 2.2 2.2-1.1 1.9.7 1.7 2.1.5v3.2l-2.1.5-.7 1.7 1.1 1.9-2.2 2.2-1.9-1.1-1.7.7-.5 2.1h-3.2l-.5-2.1-1.7-.7-1.9 1.1-2.2-2.2 1.1-1.9-.7-1.7-2.1-.5v-3.2l2.1-.5.7-1.7-1.1-1.9 2.2-2.2 1.9 1.1 1.7-.7z"/><circle cx="12" cy="12" r="3"/></svg>
+</span>
+                            <span>Workspace Settings</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/admin/settings" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
+</span>
+                            <span>System Controls</span>
+                                                    </a>
+                                                                                                                    <a class="side-link " href="http://localhost/activity-log" >
+                            <span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
+</span>
+                            <span>Activity Log</span>
+                                                    </a>
+                                                                </div>
+                </details>
+                                    </nav>
+        <form class="sidebar-logout-form" method="POST" action="http://localhost/logout"><input type="hidden" name="_token" value="e9tTGEcqbs9qhRcPjJBzfWjcp6oJbg8eeVxGNI0J" autocomplete="off"><button class="side-link side-logout" type="submit"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 16l4-4-4-4M18 12H8"/></svg>
+</span>
+<span>Sign out</span></button></form>
+        <div class="sidebar-account">
+            <a class="sidebar-profile-link " href="http://localhost/account" aria-label="My Profile: Chapter Administrator" >
+                <span class="sidebar-profile-avatar" aria-hidden="true">C</span>
+                <span class="sidebar-account-identity"><strong>Chapter Administrator</strong><small>wade.hill@example.org</small></span>
+            </a>
+        </div>
+    </aside>
+    <button class="nav-overlay" type="button" aria-label="Close navigation"></button>
+    <div class="app-main">
+        <header class="app-topbar">
+            <div class="topbar-context">
+                <button class="menu-button" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+</span>
+</button>
+                <span><a href="http://localhost/dashboard">Dashboard</a> <span class="muted">/</span><strong>All Projects</strong></span>
+            </div>
+            <div class="topbar-right">
+                <span class="today" aria-label="Today">Mon, 30 Nov 2026</span>
+                <details class="topbar-settings-menu topbar-notification-menu">
+                    <summary class="notification-link" aria-label="Notifications" aria-controls="notification-dropdown" aria-expanded="false" title="Notifications"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0v3.5c0 1.8-.7 3.5-2 4.8-.4.4-.1 1.2.5 1.2h15c.6 0 .9-.8.5-1.2-1.3-1.3-2-3-2-4.8V8Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+</span>
+</summary>
+                    <div class="topbar-menu-panel topbar-notification-panel" id="notification-dropdown" data-notification-next="">
+                        <div class="topbar-notification-heading"><span>Notifications</span><a class="topbar-notification-view-all" href="http://localhost/notifications">View all</a></div>
+                        <div data-notification-items><p class="topbar-notification-empty">You're all caught up. New updates will appear here.</p>
+</div>
+                                            </div>
+                </details>
+                <details class="topbar-settings-menu topbar-profile-menu">
+                    <summary class="topbar-profile-trigger" aria-label="Account menu" aria-controls="account-dropdown" aria-expanded="false"><span class="avatar small">C</span></summary>
+                    <div class="topbar-menu-panel" id="account-dropdown">
+                        <span class="topbar-menu-label">Chapter Administrator<small>Admin</small></span>
+                        <a href="http://localhost/account" ><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+</span>
+ My account</a>
+                        <a href="http://localhost/settings"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 2.5h3.2l.5 2.1 1.7.7 1.9-1.1 2.2 2.2-1.1 1.9.7 1.7 2.1.5v3.2l-2.1.5-.7 1.7 1.1 1.9-2.2 2.2-1.9-1.1-1.7.7-.5 2.1h-3.2l-.5-2.1-1.7-.7-1.9 1.1-2.2-2.2 1.1-1.9-.7-1.7-2.1-.5v-3.2l2.1-.5.7-1.7-1.1-1.9 2.2-2.2 1.9 1.1 1.7-.7z"/><circle cx="12" cy="12" r="3"/></svg>
+</span>
+ Workspace settings</a>
+                        <a href="http://localhost/projects?filter=review"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M8 12h4"/></svg>
+</span>
+ Project reviews</a>                        <form method="POST" action="http://localhost/logout"><input type="hidden" name="_token" value="e9tTGEcqbs9qhRcPjJBzfWjcp6oJbg8eeVxGNI0J" autocomplete="off"><button type="submit"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 16l4-4-4-4M18 12H8"/></svg>
+</span>
+ Sign out</button></form>
+                    </div>
+                </details>
+            </div>
+        </header>
+        <main class="app-content" id="content">
+                                                <div class="page-heading collection-heading">
+    <div><div class="eyebrow">PROJECT WORK</div><h1>All Projects</h1><p>Monitor submitted, approved, completed, and cancelled projects awaiting archive. Archived records are in the Archive folder.</p></div>
+    <div class="heading-actions project-list-heading-actions">
+                <a class="btn primary" href="http://localhost/projects/create"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+</span>
+ Create Project</a>
+    </div>
+</div>
+<nav class="project-folder-nav" aria-label="Project folders">
+    <a href="http://localhost/projects" ><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M8 6.5V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5M3 11h18"/></svg>
+</span>
+<span><strong>All Projects</strong><small>Projects awaiting archive</small></span><b>3</b></a>
+    <a href="http://localhost/projects/library" ><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg>
+</span>
+<span><strong>Completed</strong><small>Awaiting 7-day archive</small></span><b>1</b></a>
+    <a href="http://localhost/projects/archived" ><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M10 13h4"/></svg>
+</span>
+<span><strong>Archive</strong><small>Archived project records</small></span><b>2</b></a>
+    <a href="http://localhost/projects/removed" ><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg>
+</span>
+<span><strong>Deleted Projects</strong><small>Restorable records</small></span><b>1</b></a></nav>
+<div class="project-collection-controls">
+        <nav class="project-sort-tabs" aria-label="Sort projects">
+                                <a href="http://localhost/projects"  aria-current="page" >Newest first</a>
+                                <a href="http://localhost/projects?sort=oldest" >Oldest first</a>
+                                <a href="http://localhost/projects?sort=title" >Title A-Z</a>
+            </nav>
+</div>
+<form class="list-filters collection-toolbar" method="GET" action="http://localhost/projects">
+        <input type="hidden" name="sort" value="newest">
+    <label class="project-search-field">Find project<input name="q" value="" placeholder="Title, reference, or Chair"></label>
+        <label class="project-status-select">Project status
+        <select name="filter">
+            <option value="">All statuses</option>
+                                        <option value="review" >In Review</option>
+                            <option value="approved" >Approved</option>
+                            <option value="ongoing" >Ongoing</option>
+                            <option value="launching" >Launching (happening now)</option>
+                            <option value="completed" >Completed</option>
+                            <option value="Cancelled" >Cancelled</option>
+                    </select>
+    </label>
+        <label>Created from month<input type="month" name="from" value=""></label>
+    <label>Created to month<input type="month" name="to" value=""></label>
+    <div class="filter-actions"><button class="btn secondary" type="submit"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+</span>
+ Apply</button>
+    </div>
+</form>
+<div class="collection-results"><span>3 projects</span><span>Newest first</span></div>
+<p class="project-table-hint">Project details and actions are grouped by project.</p>
+<div class="project-table-wrap">
+<table class="project-table">
+    <caption class="sr-only">All Projects with project status, people, progress, budget, and actions</caption>
+    <colgroup><col class="project-table-col-name"><col class="project-table-col-status"><col class="project-table-col-people"><col class="project-table-col-progress"><col class="project-table-col-budget"><col class="project-table-col-actions"></colgroup>
+    <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col">People</th><th scope="col">Progress</th><th scope="col">Budget</th><th scope="col">Actions</th></tr></thead>
+    <tbody>
+                    <tr class="status-completed">
+            <th scope="row" class="project-table-name">
+                                <span class="project-reference">JCI-2026-00004</span>
+                <strong><a href="http://localhost/projects/4">International Volunteer Year 2026 - CALABARZON Forum 4</a></strong>
+                <span class="project-table-subline">Community Impact</span>
+                <span class="project-table-subline">Nov 30, 2026 – Nov 30, 2026</span>
+            </th>
+            <td data-label="Status"><div class="project-table-status"><span class="badge project-status status-completed">Completed</span>
+                            </div></td>
+            <td data-label="People"><div class="project-table-people">
+                    <span class="project-chair-avatar" aria-hidden="true">
+                                                    <span class="project-chair-initial">M</span>
+                                                                        </span>
+                    <span><strong>Michael Alfonso Castro</strong><small>Chair · Created by Chapter Administrator</small></span>
+                </div></td>
+            <td data-label="Progress"><div class="project-table-progress"><div><strong>100%</strong><span class="project-pace ">Project closed</span></div><progress value="100" max="100" aria-label="International Volunteer Year 2026 - CALABARZON Forum 4: 100 percent overall project progress"></progress><small>0 of 0 tasks complete</small></div></td>
+                            <td class="project-table-budget" data-label="Budget"><div class="project-table-money"><strong>PHP 0.00</strong><small>Allocated</small></div></td>
+                <td class="project-table-actions-cell" data-label="Actions"><div class="project-table-actions"><a class="project-table-action" href="http://localhost/projects/4" aria-label="View full project details: International Volunteer Year 2026 - CALABARZON Forum 4" title="View full project"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/><circle cx="12" cy="12" r="2.5"/></svg>
+</span>
+<span>View</span></a>
+                                                                                                                    </div></td>
+                    </tr>
+                    <tr class="status-declined">
+            <th scope="row" class="project-table-name">
+                                <span class="project-reference">JCI-2026-00002</span>
+                <strong><a href="http://localhost/projects/2">International Volunteer Year 2026 - CALABARZON Forum 2</a></strong>
+                <span class="project-table-subline">Community Impact</span>
+                <span class="project-table-subline">Nov 30, 2026 – Nov 30, 2026</span>
+            </th>
+            <td data-label="Status"><div class="project-table-status"><span class="badge project-status status-declined">Cancelled</span>
+                                    <small class="project-table-archive-state is-pending">Awaiting archive · Due <time datetime="2026-12-03T15:16:13+08:00">Dec 03, 3:16 PM PHT</time></small>
+                            </div></td>
+            <td data-label="People"><div class="project-table-people">
+                    <span class="project-chair-avatar" aria-hidden="true">
+                                                    <span class="project-chair-initial">M</span>
+                                                                        </span>
+                    <span><strong>Michael Alfonso Castro</strong><small>Chair · Created by Chapter Administrator</small></span>
+                </div></td>
+            <td data-label="Progress"><div class="project-table-progress"><div><strong>0%</strong><span class="project-pace ">Project cancelled</span></div><progress value="0" max="100" aria-label="International Volunteer Year 2026 - CALABARZON Forum 2: 0 percent overall project progress"></progress><small>0 of 0 tasks complete</small></div></td>
+                            <td class="project-table-budget" data-label="Budget"><div class="project-table-money"><strong>PHP 10,200.00</strong><small>Proposed</small></div></td>
+                <td class="project-table-actions-cell" data-label="Actions"><div class="project-table-actions"><a class="project-table-action" href="http://localhost/projects/2" aria-label="View full project details: International Volunteer Year 2026 - CALABARZON Forum 2" title="View full project"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/><circle cx="12" cy="12" r="2.5"/></svg>
+</span>
+<span>View</span></a>
+                                                                <a class="project-table-action" href="http://localhost/projects/2#project-cancellation-dialog" aria-label="View cancellation reason and appeal: International Volunteer Year 2026 - CALABARZON Forum 2" title="Reason &amp; appeal"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>
+</span>
+<span class="project-action-label-full">Reason &amp; appeal</span><span class="project-action-label-compact" aria-hidden="true">Reason</span></a>
+                                                                                                                <form method="POST" action="http://localhost/projects/2/archive"><input type="hidden" name="_token" value="e9tTGEcqbs9qhRcPjJBzfWjcp6oJbg8eeVxGNI0J" autocomplete="off"><button class="project-table-action" type="submit" aria-label="Archive cancelled project: International Volunteer Year 2026 - CALABARZON Forum 2" data-confirm-label="Archive cancelled project" title="Archive cancelled project" data-confirm="File this cancelled project in the archive? Its cancellation, appeal, finance, and audit history will remain available."><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M10 13h4"/></svg>
+</span>
+<span>Archive</span></button></form>
+                                                                                </div></td>
+                    </tr>
+                    <tr class="status-ongoing">
+            <th scope="row" class="project-table-name">
+                                <span class="project-reference">JCI-2026-00001</span>
+                <strong><a href="http://localhost/projects/1">International Volunteer Year 2026 - CALABARZON Forum 1</a></strong>
+                <span class="project-table-subline">Community Impact</span>
+                <span class="project-table-subline">Nov 30, 2026 – Nov 30, 2026</span>
+            </th>
+            <td data-label="Status"><div class="project-table-status"><span class="badge project-status status-ongoing">Happening now</span>
+                            </div></td>
+            <td data-label="People"><div class="project-table-people">
+                    <span class="project-chair-avatar" aria-hidden="true">
+                                                    <span class="project-chair-initial">M</span>
+                                                                        </span>
+                    <span><strong>Michael Alfonso Castro</strong><small>Chair · Created by Chapter Administrator</small></span>
+                </div></td>
+            <td data-label="Progress"><div class="project-table-progress"><div><strong>50%</strong><span class="project-pace ">No tasks yet</span></div><progress value="50" max="100" aria-label="International Volunteer Year 2026 - CALABARZON Forum 1: 50 percent overall project progress"></progress><small>0 of 0 tasks complete</small></div></td>
+                            <td class="project-table-budget" data-label="Budget"><div class="project-table-money"><strong>PHP 0.00</strong><small>Allocated</small></div></td>
+                <td class="project-table-actions-cell" data-label="Actions"><div class="project-table-actions"><a class="project-table-action" href="http://localhost/projects/1" aria-label="View full project details: International Volunteer Year 2026 - CALABARZON Forum 1" title="View full project"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/><circle cx="12" cy="12" r="2.5"/></svg>
+</span>
+<span>View</span></a>
+                                            <button class="project-table-action is-danger" type="button" data-project-dialog-open="project-cancel-dialog-1" aria-haspopup="dialog" aria-controls="project-cancel-dialog-1" aria-label="Cancel project: International Volunteer Year 2026 - CALABARZON Forum 1" title="Cancel project"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+</span>
+<span>Cancel</span></button>
+                                                                                                                    </div></td>
+                    </tr>
+        </tbody>
+</table>
+</div>
+    <dialog class="task-modal project-decision-dialog no-print" id="project-cancel-dialog-1" aria-labelledby="project-cancel-dialog-1-title">
+    <div class="task-modal-header">
+        <div>
+            <span class="eyebrow">PROJECT DECISION</span>
+            <h2 id="project-cancel-dialog-1-title">Cancel this project?</h2>
+            <p>International Volunteer Year 2026 - CALABARZON Forum 1</p>
+        </div>
+        <button class="task-modal-close" type="button" data-project-dialog-close aria-label="Close cancellation form"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+</span>
+</button>
+    </div>
+    <form method="POST" action="http://localhost/projects/1/transition">
+        <input type="hidden" name="_token" value="e9tTGEcqbs9qhRcPjJBzfWjcp6oJbg8eeVxGNI0J" autocomplete="off">        <input type="hidden" name="action" value="cancel">
+        <input type="hidden" name="_project_dialog" value="project-cancel-dialog-1">
+        <input type="hidden" name="_cancel_list" value="1">        <div class="task-modal-body">
+                        <p>Cancellation closes new project work. Earlier decisions, tasks, claims, and posted ledger records remain available. Pending claims still need a Treasurer decision.</p>
+            <label class="field">
+                <span>Reason for cancellation <em aria-hidden="true">*</em></span>
+                <textarea name="comments" rows="4" minlength="15" maxlength="5000" required placeholder="Explain why this project cannot continue"></textarea>
+            </label>
+            <small class="hint">Give a specific reason (at least 15 characters). The owner can see it and request a review.</small>
+        </div>
+        <div class="task-modal-actions">
+            <button class="btn secondary" type="button" data-project-dialog-close>Keep project</button>
+            <button class="btn danger" type="submit">Confirm cancellation</button>
+        </div>
+    </form>
+</dialog>
+<nav class="pagination workspace-pagination" aria-label="Pagination">
+        <div class="pagination-summary">
+        <span>Showing <strong>1&ndash;3</strong> of <strong>3</strong></span>
+            </div>
+        </nav>
+        </main>
+        <footer class="app-footer">
+            <span>JCISTEM · Carmona City, Cavite</span>
+            <span>Developing leaders. Creating positive change.</span>
+        </footer>
+    </div>
+</div>
+<dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
+    <div class="confirm-dialog-inner">
+        <span class="confirm-dialog-icon" aria-hidden="true"><span data-confirm-icon-safe><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
+</span>
+</span><span data-confirm-icon-warning hidden><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m10.3 3.9-7.5 13a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+</span>
+</span></span>
+        <h2 id="confirm-dialog-title">Confirm this change</h2>
+        <p id="confirm-dialog-message"></p>
+        <div class="confirm-dialog-actions"><button class="btn secondary" type="button" data-dialog-cancel><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+</span>
+ Cancel</button><button class="btn primary" type="button" data-dialog-confirm><span data-confirm-icon-safe aria-hidden="true"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg>
+</span>
+</span><span data-confirm-icon-warning hidden aria-hidden="true"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m10.3 3.9-7.5 13a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+</span>
+</span><span data-confirm-label>Continue</span></button></div>
+    </div>
+</dialog>
+</body>
+</html>

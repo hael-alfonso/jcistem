@@ -21,6 +21,15 @@
 .project-status.status-declined { --project-status-ink: #a52d45; }
 .project-status.status-archived { --project-status-ink: #465d70; }
 
+body.workspace-theme-dark .project-status.status-draft { --project-status-ink: #d2c6f5; }
+body.workspace-theme-dark .project-status.status-review { --project-status-ink: #efcf8d; }
+body.workspace-theme-dark .project-status.status-revision { --project-status-ink: #f3bb9b; }
+body.workspace-theme-dark .project-status.status-approved { --project-status-ink: #a9d5f4; }
+body.workspace-theme-dark .project-status.status-ongoing { --project-status-ink: #9bdce2; }
+body.workspace-theme-dark .project-status.status-completed { --project-status-ink: #a1dfbe; }
+body.workspace-theme-dark .project-status.status-declined { --project-status-ink: #f4b9c2; }
+body.workspace-theme-dark .project-status.status-archived { --project-status-ink: #c6d8e2; }
+
 .modern-project-card .project-status::before {
   margin-top: 0;
 }

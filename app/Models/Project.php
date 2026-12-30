@@ -57,7 +57,8 @@ class Project extends ChapterRecord
     public function decisions() { return $this->hasMany(BodDecision::class); }
     public function canCancel(User $user): bool {
         return !$this->trashed() && !$this->archived_at && !in_array($this->status, ['Completed', 'Archived', 'Cancelled', 'Declined', 'Not Approved'], true) && $user->status === 'active'
-            && ($user->role === 'admin' || ($this->chair_id === $user->id && $this->decisions()->where('decision', 'approved')->exists()));
+            && ($user->role === 'admin' || $this->created_by === $user->id
+                || ($this->chair_id === $user->id && ($this->approved_decision_exists ?? $this->decisions()->where('decision', 'approved')->exists())));
     }
     public function isChair(User $user): bool
     {

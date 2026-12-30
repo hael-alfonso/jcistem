@@ -10,15 +10,96 @@ class ProjectCancellationAppealTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_closed_archived_and_inactive_projects_cannot_be_cancelled(): void
+    {
+        $owner = User::factory()->create(['role' => 'member', 'status' => 'active']);
+        $admin = User::factory()->create(['role' => 'admin', 'status' => 'active']);
+
+        foreach (['Completed', 'Archived', 'Cancelled', 'Declined', 'Not Approved'] as $status) {
+            $project = Project::create(['created_by' => $owner->id, 'title' => 'Closed '.$status, 'status' => $status]);
+            foreach ([$owner, $admin] as $actor) {
+                $this->assertFalse($project->canCancel($actor));
+                $this->actingAs($actor)->post(route('projects.transition', $project), [
+                    'action' => 'cancel', 'comments' => 'This closed project must retain its recorded status.',
+                ])->assertForbidden();
+            }
+            $this->assertSame($status, $project->fresh()->status);
+        }
+
+        $project = Project::create(['created_by' => $owner->id, 'title' => 'Already filed', 'status' => 'Ongoing', 'archived_at' => now()]);
+        $this->assertFalse($project->canCancel($owner));
+        $this->assertFalse($project->canCancel($admin));
+        $project->archived_at = null;
+        $owner->status = 'inactive';
+        $this->assertFalse($project->canCancel($owner));
+        $project->delete();
+        $this->assertFalse($project->canCancel($admin));
+    }
+
+    public function test_creator_can_cancel_without_being_chair_and_others_cannot(): void
+    {
+        $owner = User::factory()->create(['role' => 'member', 'status' => 'active']);
+        $outsider = User::factory()->create(['role' => 'member', 'status' => 'active']);
+        $project = Project::create(['created_by' => $owner->id, 'title' => 'Creator cancellation', 'status' => 'Admin Review']);
+        $dialogId = 'project-cancel-dialog-'.$project->id;
+
+        $this->actingAs($owner)->get(route('projects'))->assertOk()
+            ->assertSee('data-project-dialog-open="'.$dialogId.'"', false);
+        $this->get(route('projects.show', $project))->assertOk()
+            ->assertSee('data-project-dialog-open="project-cancel-dialog"', false);
+
+        $this->actingAs($outsider)->post(route('projects.transition', $project), [
+            'action' => 'cancel', 'comments' => 'This person is not allowed to cancel this project.',
+        ])->assertForbidden();
+        $this->assertSame('Admin Review', $project->fresh()->status);
+
+        $this->actingAs($owner)->post(route('projects.transition', $project), [
+            'action' => 'cancel', '_cancel_list' => '1', 'comments' => 'The venue is no longer available for this project.',
+        ])->assertRedirect(route('projects'));
+        $this->assertSame('Cancelled', $project->fresh()->status);
+        $this->assertNull($project->fresh()->archived_at);
+        $this->get(route('projects'))->assertOk()
+            ->assertSee('Reason &amp; appeal', false)
+            ->assertSee(route('projects.show', $project).'#project-cancellation-dialog', false)
+            ->assertDontSee('data-project-dialog-open="'.$dialogId.'"', false);
+        $this->get(route('projects.show', $project))->assertOk()
+            ->assertSee('The venue is no longer available for this project.')
+            ->assertSee('Send appeal to Admin');
+        $this->post(route('projects.transition', $project), [
+            'action' => 'cancel', 'comments' => 'Attempt to cancel this project for a second time.',
+        ])->assertForbidden();
+    }
+
     public function test_cancelled_project_stays_in_owners_my_projects_with_a_reviewable_reason(): void
     {
         $owner = User::factory()->create(['role' => 'member', 'status' => 'active']);
         $admin = User::factory()->create(['role' => 'admin', 'status' => 'active']);
         $project = Project::create(['created_by' => $owner->id, 'title' => 'Community garden appeal', 'status' => 'Ongoing']);
 
-        $this->actingAs($admin)->post(route('projects.transition', $project), ['action' => 'cancel', 'comments' => 'q'])->assertSessionHasErrors('comments');
+        $this->actingAs($admin)->get(route('projects.show', $project))->assertOk()
+            ->assertSee('data-project-dialog-open="project-cancel-dialog"', false)
+            ->assertSee('name="action" value="cancel"', false)
+            ->assertSee('Confirm cancellation');
+        $dialogId = 'project-cancel-dialog-'.$project->id;
+        $this->get(route('projects'))->assertOk()
+            ->assertSee('data-project-dialog-open="'.$dialogId.'"', false)
+            ->assertSee('name="_cancel_list" value="1"', false);
+        $this->from(route('projects'))->post(route('projects.transition', $project), [
+            'action' => 'cancel', '_cancel_list' => '1', '_project_dialog' => $dialogId, 'comments' => 'q',
+        ])->assertSessionHasErrors('comments')->assertSessionHas('_old_input._project_dialog', $dialogId);
         $this->assertSame('Ongoing', $project->fresh()->status);
-        $this->actingAs($admin)->post(route('projects.transition', $project), ['action' => 'cancel', 'comments' => 'The site agreement fell through.'])->assertSessionHasNoErrors();
+        $this->actingAs($admin)->post(route('projects.transition', $project), [
+            'action' => 'cancel', '_cancel_list' => '1', '_project_dialog' => $dialogId,
+            'comments' => 'The site agreement fell through.',
+        ])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('projects'))
+            ->assertSessionHas('success');
+        $this->assertSame('Cancelled', $project->fresh()->status);
+        $this->assertNull($project->fresh()->archived_at);
+        $this->get(route('projects', ['filter' => 'Cancelled']))->assertOk()
+            ->assertSee('Archive cancelled project: '.$project->title)
+            ->assertDontSee('data-project-dialog-open="'.$dialogId.'"', false);
 
         $this->actingAs($owner)->get(route('projects', ['filter' => 'mine']))->assertOk()->assertSee($project->title)->assertSee('Cancelled');
         $this->get(route('projects'))->assertOk()->assertSee($project->title);

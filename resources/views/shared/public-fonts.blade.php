@@ -1,20 +1,17 @@
-@php($fontUrl = $fontUrl ?? 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap')
-<script data-font-url="{{ $fontUrl }}">
-    (() => {
-        const fontUrl = document.currentScript.dataset.fontUrl;
-        const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-        const slow = connection && (connection.saveData || (connection.downlink > 0 && connection.downlink < 1)
-            || ['slow-2g', '2g'].includes(connection.effectiveType));
-        if (slow) {
-            document.documentElement.classList.add('data-saver');
-            return;
-        }
-        const fonts = document.createElement('link');
-        fonts.rel = 'stylesheet';
-        fonts.href = fontUrl;
-        fonts.media = 'print';
-        fonts.onload = () => { fonts.media = 'all'; };
-        document.head.appendChild(fonts);
-    })();
+{{-- Brand typography is essential on every connection, including with JavaScript disabled. --}}
+<link rel="preload" href="{{ asset('assets/fonts/plus-jakarta-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="{{ asset('assets/css/jci-fonts.css') }}?v={{ filemtime(public_path('assets/css/jci-fonts.css')) }}">
+<script>
+(() => {
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const slowConnection = connection && (
+        connection.saveData ||
+        /^(slow-2g|2g)$/.test(connection.effectiveType || '') ||
+        (typeof connection.downlink === 'number' && connection.downlink > 0 && connection.downlink < 1)
+    );
+
+    if (slowConnection) {
+        document.documentElement.classList.add('data-saver');
+    }
+})();
 </script>
-<noscript><link rel="stylesheet" href="{{ $fontUrl }}"></noscript>

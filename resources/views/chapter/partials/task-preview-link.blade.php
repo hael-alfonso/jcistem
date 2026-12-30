@@ -19,4 +19,4 @@
     data-task-description="{{ $task->description ?: 'No instructions added.' }}"
     data-task-notes="{{ $task->notes ?: 'No progress note yet.' }}"
     data-task-evidence="{{ $task->evidence ?: 'No completion evidence yet.' }}"
-><x-icon name="eye" /><span class="sr-only">Preview task</span></a>
+><x-icon name="eye" /><span>View</span></a>

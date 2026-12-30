@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $document->original_name }} · Private file preview</title>
+    @include('shared.public-fonts')
     <link rel="stylesheet" href="{{ asset('assets/css/docx-original-viewer.css') }}?v={{ filemtime(public_path('assets/css/docx-original-viewer.css')) }}">
     <link rel="stylesheet" href="{{ asset('assets/css/office-viewer.css') }}?v={{ filemtime(public_path('assets/css/office-viewer.css')) }}">
     <script type="module" src="{{ asset('assets/vendor/office/private-office-viewer.js') }}?v={{ file_exists(public_path('assets/vendor/office/private-office-viewer.js')) ? filemtime(public_path('assets/vendor/office/private-office-viewer.js')) : 'dev' }}"></script>

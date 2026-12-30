@@ -37,7 +37,8 @@ class ChapterSystemTest extends TestCase
         $markup = $dashboard->getContent();
         $this->assertGreaterThan(strpos($markup, '</nav>'), strpos($markup, 'class="sidebar-account"'));
         $this->assertLessThan(strpos($markup, '</aside>'), strpos($markup, 'class="sidebar-account"'));
-        $this->get('/projects')->assertOk()->assertSee('View project details')->assertSee('project-detail-dialog');
+        $this->get('/projects')->assertOk()->assertSee(route('projects.show', $project), false)
+            ->assertDontSee('project-detail-dialog')->assertDontSee('data-project-preview');
         $this->get('/finance')->assertOk()->assertSee('Project Finances');
 
         $treasurer = $this->user('treasurer');
@@ -405,8 +406,11 @@ class ChapterSystemTest extends TestCase
         $this->assertEquals(1200, $report->fresh()->data['financial_snapshot']['actual_expenses']);
         $this->assertSame('Community literacy project', $report->fresh()->data['project_snapshot']['title']);
         $project->update(['title' => 'Renamed after submission']);
-        $this->get('/records/reports/'.$report->id)->assertOk()->assertSee('Proposed')->assertSee('Actual posted')->assertSee('Print / save PDF');
+        $this->get('/records/reports/'.$report->id)->assertOk()->assertSee('Proposed')->assertSee('Actual posted')->assertDontSee('Print / save PDF');
         $this->get('/records/reports/'.$report->id)->assertOk()->assertSee('Community literacy project');
+        $report->update(['status' => 'Reviewed']);
+        $project->update(['status' => 'Completed']);
+        $this->get('/records/reports/'.$report->id)->assertOk()->assertSee('Print / save PDF');
     }
 
     public function test_members_cannot_access_private_concepts_financial_records_or_admin_controls(): void

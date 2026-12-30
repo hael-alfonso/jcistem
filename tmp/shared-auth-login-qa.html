@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" class="auth-flow-back">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#132b46">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Sign in to JCISTEM, the JCI Carmona member portal for chapter projects, tasks, schedules, and records.">
+    <title>Member sign in | JCISTEM · JCI Carmona</title>
+    <link rel="icon" type="image/png" href="/assets/images/brand/favicon.png">
+    <link rel="preload" as="image" href="/assets/images/community/jci-scotland-banner.webp">    <script data-font-url="/assets/css/jci-fonts.css?v=1795576854">
+(() => {
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const slowConnection = connection && (
+        connection.saveData ||
+        /^(slow-2g|2g)$/.test(connection.effectiveType || '') ||
+        (typeof connection.downlink === 'number' && connection.downlink > 0 && connection.downlink < 1)
+    );
+
+    if (slowConnection) {
+        document.documentElement.classList.add('data-saver');
+        return;
+    }
+
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = document.currentScript.dataset.fontUrl;
+    stylesheet.media = 'print';
+    stylesheet.onload = () => { stylesheet.media = 'all'; };
+    document.head.appendChild(stylesheet);
+})();
+</script>
+<noscript><link rel="stylesheet" href="/assets/css/jci-fonts.css?v=1795576854"></noscript>
+    <link rel="stylesheet" href="/assets/css/public.css?v=1795575647">
+    <link rel="stylesheet" href="/assets/css/auth.css?v=1796020204">
+    <script defer src="/assets/js/auth-transition.js?v=1792720222"></script>
+    <script defer src="/assets/js/auth.js?v=1794119111"></script>
+</head>
+<body class="auth-page auth-has-errors  auth-page-compact ">
+        <a class="skip-link" href="#signin-main">Skip to form</a>
+    <div class="auth-frame"><header class="auth-header shell">
+        <a class="chapter-brand" href="http://localhost" aria-label="JCI Carmona home">
+    <img src="/assets/images/brand/jci-primary.webp" width="108" height="48" alt="JCI">
+    <span class="chapter-brand-name">Carmona<small>JCI Philippines</small></span>
+</a>
+        <a class="auth-home auth-icon-button" href="http://localhost" aria-label="Back to website" title="Back to website"><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11 7l-5 5 5 5"/></svg>
+</span>
+</a>
+    </header>
+    <div class="auth-shell shell">
+        <aside class="auth-intro" aria-label="About the member portal">
+            <div class="auth-system"><img src="/assets/images/brand/logo.png" width="49" height="60" alt=""><span>JCISTEM<small>JCI Carmona member portal</small></span></div>
+            <div class="auth-intro-copy"><p class="eyebrow">Connected by purpose</p><h2>Good things happen when we work <span>together.</span></h2><p>Your space to organize chapter work and take the next step with JCI Carmona.</p></div>
+            <div class="auth-features"><div><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 12l2 2 4.5-4.5"/></svg>
+</span>
+<span><strong>Keep projects moving</strong>Follow progress and your assigned tasks.</span></div><div><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4M17 2.5v4M3 9h18"/></svg>
+</span>
+<span><strong>Stay in the loop</strong>Check schedules and chapter updates.</span></div><div><span class="ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>
+</span>
+<span><strong>Find what you need</strong>Access records available to your role.</span></div></div>
+            <div class="auth-intro-footer"><span>Lead. Connect. Contribute.</span><span>Carmona City, Cavite</span></div>
+        </aside>
+        <main class="auth-main" id="signin-main">
+                            <div class="auth-feedback" aria-live="polite" aria-atomic="true">
+                    <div class="auth-feedback-message is-error" role="alert">
+                        <span>These sign-in details do not match an active account.</span>
+                        <button type="button" class="auth-feedback-close" data-dismiss-auth-feedback aria-label="Dismiss message">&times;</button>
+                    </div>
+                </div>
+                        <div class="auth-form-wrap"><div class="auth-form-panel" data-auth-panel>
+                    <p class="eyebrow">JCISTEM member portal</p>
+    <h1>Welcome back.</h1>
+    <p class="auth-description">Sign in to your JCI Carmona workspace.</p>
+    <form method="POST" action="http://localhost/login" data-auth-form>
+        <input type="hidden" name="_token" value="welm8NGykuOqZ8HiCLNcSUMdMu4ULAOOF84EulcX" autocomplete="off">        <div class="auth-field">
+    <label for="auth-login">Username or email address</label>
+    <div class="auth-input-wrap">
+        <input id="auth-login" name="login" type="text"  value=""  required aria-invalid="true" aria-describedby="auth-login-error" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200">
+            </div>
+        <p class="field-error" id="auth-login-error">These sign-in details do not match an active account.</p></div>
+        <div class="auth-field">
+    <label for="auth-password">Password</label>
+    <div class="auth-input-wrap">
+        <input id="auth-password" name="password" type="password"  required autocomplete="current-password">
+                    <button type="button" class="password-toggle" data-password-toggle aria-controls="auth-password" aria-label="Show password" title="Show password" aria-pressed="false" data-field-label="password" hidden><span class="ico toggle-show" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/><circle cx="12" cy="12" r="2.5"/></svg>
+</span>
+<span class="ico toggle-hide" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 18 18M10.6 7.1A12 12 0 0 1 12 7c6 0 9.5 5 9.5 5a17 17 0 0 1-3.1 3.3M6.1 8.4A18 18 0 0 0 2.5 12s3.5 5 9.5 5a13 13 0 0 0 3.2-.4M10 10a2.8 2.8 0 0 0 4 4"/></svg>
+</span>
+</button>
+            </div>
+        </div>
+        <div class="auth-options"><a href="http://localhost/forgot-password" data-auth-nav="forward">Forgot password?</a></div>
+        <button type="submit" class="button button-primary auth-submit">
+    <span data-submit-label>Sign in</span>
+</button>
+    </form>
+    <p class="auth-register-link">New to JCISTEM? <a href="http://localhost/register" data-auth-nav="forward">Register an account <span aria-hidden="true">→</span></a></p>
+            </div></div>
+        </main>
+    </div></div>
+    <footer class="auth-footer shell"><span>&copy; 2026 JCI Carmona · JCISTEM</span><div><a href="http://localhost#questions">Help &amp; account access</a><a href="http://localhost#about">About JCI Carmona</a></div></footer>
+</body>
+</html>
