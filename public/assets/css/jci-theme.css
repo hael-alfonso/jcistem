@@ -813,15 +813,6 @@ a.stat-card:hover { border-color: var(--stat-color); box-shadow: 0 4px 16px #152
 .budget-measure-bar.expense, .key-expense { background: #c46045; }
 .budget-balance { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 11px 13px; margin-top: 18px; background: #eaf6ee; color: #267344; border-radius: 8px; font-size: 12px; }
 .budget-balance.danger-text { background: #fff1ed; }
-.expense-trend { padding: 0 16px; }
-.expense-trend svg { display: block; width: 100%; height: auto; }
-.trend-grid { stroke: #dfe8ef; stroke-width: 1; }
-.trend-axis { fill: #526878; font: 16px 'Plus Jakarta Sans', system-ui, sans-serif; }
-.trend-bar { fill: #c46045; }
-.expense-month-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 20px 18px; padding: 12px 0 0; border-top: 1px solid #e3ebf1; }
-.expense-month-values > div { min-width: 0; }
-.expense-month-values dt { font-size: 10px; color: #607387; }
-.expense-month-values dd { margin: 3px 0 0; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .chart-fill.blue { background: #176a9b; }
 .chart-fill.teal { background: #268b99; }
 @media (max-width: 1100px) { .finance-chart-grid { grid-template-columns: 1fr; } }
@@ -833,7 +824,6 @@ a.stat-card:hover { border-color: var(--stat-color); box-shadow: 0 4px 16px #152
     .budget-measure { grid-template-columns: 45px minmax(0, 1fr) 94px; gap: 6px; font-size: 10px; }
     .budget-measure strong { font-size: 10px; }
     .budget-comparison { padding-inline: 16px; }
-    .expense-month-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .chart-panel { min-height: 0; }
 }
 @media print { .budget-comparison, .dashboard-page .chart-grid > .panel:not(.chart-panel) { max-height: none; overflow: visible; } .stat-card .stat-icon { print-color-adjust: exact; } }
@@ -1985,10 +1975,16 @@ a.stat-card:hover { border-color: var(--stat-color); box-shadow: 0 4px 16px #152
 .project-section-tabs ~ section[hidden], .project-entry-form [hidden] { display: none !important; }
 @media (max-width: 700px) { .project-stage-list { grid-template-columns: 1fr; gap: 0; margin-left: 4px; } .project-stage-list li { display: flex; align-items: center; justify-items: start; gap: 12px; min-height: 48px; padding: 0 0 0 2px; text-align: left; } .project-stage-list li:not(:last-child)::after { top: 31px; left: 16px; width: 2px; height: calc(100% - 30px); } .project-stage-list strong { font-size: 12px; } .project-entry-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .project-review-list { grid-template-columns: 1fr; } .project-section-tabs { top: 56px; } }
 .dashboard-recent-grid { margin-top: 18px; }
+.dashboard-recent-grid > .dashboard-project-list { display: flex; flex-direction: column; height: 500px; min-height: 0; }
+.dashboard-recent-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #afc4d0 #f4f8fa; }
+.dashboard-recent-list::-webkit-scrollbar { width: 8px; }
+.dashboard-recent-list::-webkit-scrollbar-track { background: #f4f8fa; }
+.dashboard-recent-list::-webkit-scrollbar-thumb { background: #afc4d0; border: 2px solid #f4f8fa; border-radius: 8px; }
+.dashboard-recent-list .attention-row { flex: 0 0 auto; }
 .dashboard-transaction-amount { margin-left: auto; white-space: nowrap; font-size: 11px; font-variant-numeric: tabular-nums; }
 .dashboard-transaction-amount.is-expense { color: #a44733; }
 .dashboard-transaction-amount.is-income { color: #18744f; }
-@media (max-width: 600px) { .dashboard-recent-grid .attention-row { flex-wrap: wrap; } .dashboard-transaction-amount { width: 100%; padding-left: 46px; } }
+@media (max-width: 600px) { .dashboard-recent-grid > .dashboard-project-list { height: 420px; } .dashboard-recent-grid .attention-row { flex-wrap: wrap; } .dashboard-transaction-amount { width: 100%; padding-left: 46px; } }
 .project-workspace-hero-main { min-width: 0; }
 .project-workspace-hero .back-link { margin-bottom: 15px; color: #386579; }
 .project-workspace-reference { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }

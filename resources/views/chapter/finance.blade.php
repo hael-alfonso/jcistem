@@ -26,7 +26,6 @@
 </div>
 <div class="dashboard-grid chart-grid finance-chart-grid">
     @include('chapter.partials.budget-expense-chart', ['summary' => false])
-    @include('chapter.partials.monthly-expense-chart')
 </div>
 <section class="panel project-budget-use-panel">
     <div class="panel-heading"><div><h2>Project Budget Use</h2><p>Proposed budgets, approved allocations, and posted expenses by project</p></div></div>

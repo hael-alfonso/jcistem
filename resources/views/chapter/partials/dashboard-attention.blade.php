@@ -4,7 +4,7 @@
         @forelse($pending->take(5) as $project)
             <a class="attention-row" href="{{ route('projects.show', $project) }}">
                 <span class="project-mark light"><x-icon name="fileSignature"/></span>
-                <span><strong>{{ $project->title }}</strong><small>{{ $project->reference }} &middot; {{ $project->status }}</small></span>
+                <span><strong>{{ $project->title }}</strong><small>{{ $project->reference }} &middot; {{ \\App\\Support\\ProjectFlow::statusLabel($project) }}</small></span>
                 <span class="arrow">&rarr;</span>
             </a>
         @empty

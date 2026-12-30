@@ -7,5 +7,4 @@
 @endif
 <section class="dashboard-grid chart-grid" aria-label="Financial charts">
     @include('chapter.partials.budget-expense-chart', ['charts' => $financeCharts, 'summary' => true])
-    @include('chapter.partials.monthly-expense-chart', ['charts' => $financeCharts])
 </section>

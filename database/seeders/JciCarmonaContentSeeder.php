@@ -170,7 +170,9 @@ class JciCarmonaContentSeeder extends Seeder
                 [
                     'created_by' => $admin->id,
                     'type' => str_contains($title, 'Completion') ? 'Completion' : 'Progress',
-                    'status' => 'Reviewed',
+                    // A completion-stage mockup must still have a submitted report
+                    // so the project's final-review status has a coherent record.
+                    'status' => str_contains($title, 'Completion') ? 'Submitted' : 'Reviewed',
                     'version' => 1,
                     'data' => [
                         'summary' => $summary,
@@ -208,17 +210,25 @@ class JciCarmonaContentSeeder extends Seeder
     private function seedNotifications($projects): void
     {
         $items = [
-            ['Project LAPIS coordination', 'Volunteer coordination is scheduled for October 22.', 'JCI-2026-LAPIS'],
-            ['Learning materials preparation', 'Review the checklist before the October 29 preparation activity.', 'JCI-2026-LAPIS'],
-            ['Volunteer toolkit kickoff', 'The toolkit planning meeting is scheduled for November 5.', 'JCI-2026-VOLUNTEER-TOOLKIT'],
+            ['Project LAPIS is ongoing', 'The learning support mockup is active through February 28, 2027. Check the project record for current planning details.', 'JCI-2026-LAPIS', false],
+            ['Volunteer forum completion report submitted', 'The completion report is ready for review. Open the project record to review its mockup details.', 'JCI-2026-IVY', true],
+            ['Volunteer toolkit approved', 'The mockup project is approved for planning, with a proposed start date of January 15, 2027.', 'JCI-2026-VOLUNTEER-TOOLKIT', false],
         ];
 
+        Notification::whereIn('title', [
+            'Project LAPIS coordination',
+            'Learning materials preparation',
+            'Volunteer toolkit kickoff',
+            'Project LAPIS - Family Learning Support',
+            'Project LAPIS - Learning Assistance Program and Inclusive Support',
+        ])->delete();
+
         foreach (User::where('status', 'active')->get() as $user) {
-            foreach ($items as [$title, $body, $reference]) {
+            foreach ($items as [$title, $body, $reference, $important]) {
                 $project = $projects[$reference];
-                Notification::firstOrCreate(
+                Notification::updateOrCreate(
                     ['user_id' => $user->id, 'title' => $title],
-                    ['body' => $body, 'url' => '/projects/'.$project->id, 'read_at' => null]
+                    ['body' => $body, 'url' => '/projects/'.$project->id, 'read_at' => null, 'requires_open' => $important]
                 );
             }
         }

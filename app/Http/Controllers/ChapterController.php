@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Models\{Project, Task, User, CalendarEvent, ProjectDocument, Notification, AuditLog, MemberDue, ProjectReport, LedgerEntry, ExpenseClaim, ProjectFundRelease, BodDecision, RegistrationRequest};
+use App\Models\{Project, Task, User, CalendarEvent, ProjectDocument, Notification, AuditLog, MemberDue, ProjectReport, LedgerEntry, ExpenseClaim, ProjectFundRelease, BodDecision};
 use Carbon\CarbonImmutable;
 use App\Services\{ChapterService, OfficePreviewService, ProjectArchiveService, ProjectWordDocumentService};
 use App\Support\{ChapterCharts, ChapterFunds, ChapterForms, Money, Permissions, ProjectBudget, ProjectReviewQueue};
@@ -47,10 +47,6 @@ class ChapterController extends Controller
         };
         $recentDecisions = $request->user()->role === 'bod'
             ? BodDecision::with('project')->whereIn('project_id', $projects->pluck('id'))->orderByDesc('meeting_date')->orderByDesc('id')->limit(4)->get() : collect();
-        $adminActions = $request->user()->role === 'admin' ? [
-            'registrations' => RegistrationRequest::where('status', 'pending')->count(),
-            'reports' => ProjectReport::where('status', 'Submitted')->where('type', 'Completion')->count(),
-        ] : [];
         $myDuesBalance = $request->user()->role === 'member'
             ? MemberDue::where('member_id', $request->user()->id)->with('payments')->get()->sum('balance') : 0;
         $charts = ChapterCharts::projectMix($dashboardProjects);
@@ -61,7 +57,7 @@ class ChapterController extends Controller
         $recentProjects = $dashboardProjects->sortByDesc('updated_at')->take(4);
         $recentTransactions = LedgerEntry::with('project')->whereIn('project_id', $dashboardProjects->whereIn('status', Project::APPROVED)->pluck('id'))
             ->where('status', 'Posted')->orderByDesc('transaction_date')->orderByDesc('id')->limit(4)->get();
-        return view('chapter.dashboard', compact('projects', 'dashboardProjects', 'projectAlerts', 'pending', 'myDuesBalance', 'tasks', 'pendingAssignments', 'readyTasks', 'chairProjects', 'financeActionProjects', 'pendingClaims', 'pendingFundReleases', 'recentDecisions', 'adminActions', 'charts', 'monitorStages', 'taskStatuses', 'financeCharts', 'chapterFunds', 'recentProjects', 'recentTransactions'));
+        return view('chapter.dashboard', compact('projects', 'dashboardProjects', 'projectAlerts', 'pending', 'myDuesBalance', 'tasks', 'pendingAssignments', 'readyTasks', 'chairProjects', 'financeActionProjects', 'pendingClaims', 'pendingFundReleases', 'recentDecisions', 'charts', 'monitorStages', 'taskStatuses', 'financeCharts', 'chapterFunds', 'recentProjects', 'recentTransactions'));
     }
 
     public function projects(Request $request)

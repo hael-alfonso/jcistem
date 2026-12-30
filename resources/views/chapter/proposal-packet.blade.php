@@ -44,7 +44,7 @@
             <p>Respectfully submitted,</p>
             <div class="document-signature"><span>Signature</span><strong>{{ $project->owner?->name ?? 'Project proponent' }}</strong><small>Project Proponent (proposed Project Chairperson)<br>JCI Carmona</small></div>
         </div>
-        <footer class="document-page-footer">{{ $project->reference }} · Internal chapter review · {{ $project->status }}</footer>
+        <footer class="document-page-footer">{{ $project->reference }} · Internal chapter review · {{ \\App\\Support\\ProjectFlow::statusLabel($project) }}</footer>
     </article>
     <article class="document-page proposal-attachment">
         <header class="project-letterhead"><img src="{{ asset('assets/images/brand/logo.png') }}" alt="JCI logo" width="140" height="78"><div><strong>JCI Carmona</strong><span>JCI Philippines · Carmona City, Cavite</span></div></header>
@@ -59,7 +59,7 @@
             <div><dt>Execution date / venue</dt><dd>{{ $project->starts_on?->format('F j, Y') ?? 'To be confirmed' }} · {{ $project->venue ?: 'To be confirmed' }}</dd></div>
             <div><dt>Estimated total budget</dt><dd>₱{{ number_format((float) $project->proposed_budget, 2) }}</dd></div>
             @if(isset($proposal['projected_income']) && $proposal['projected_income'] !== '')<div><dt>Projected income</dt><dd>₱{{ number_format((float) $proposal['projected_income'], 2) }}</dd></div>@endif
-            <div><dt>Review status</dt><dd>{{ $project->status }}</dd></div>
+            <div><dt>Review status</dt><dd>{{ \\App\\Support\\ProjectFlow::statusLabel($project) }}</dd></div>
         </dl>
         @foreach(\App\Support\ChapterForms::PROPOSAL_SECTIONS as $heading => $keys)
             <section class="proposal-document-section">
@@ -82,7 +82,7 @@
         @endforeach
         <section class="proposal-document-section"><h3>Approval and signatures</h3><div class="proposal-signatures"><div><span>Prepared by</span><strong>{{ $project->chair?->name ?? $project->owner?->name ?? 'Project Chair' }}</strong><small>Project Chair - Signature / date</small></div><div><span>Reviewed / recommended by</span><strong>Commission Vice President</strong><small>VP for {{ $project->area }} - Signature / date</small></div><div><span>Approved by</span><strong>Local Organization President</strong><small>LO President - Signature / date</small></div></div><p class="document-note">Paper signatures document the form. PMS approval remains the recorded Board decision and project workflow.</p></section>
         @if($project->documents->isNotEmpty())<section class="proposal-document-section"><h3>Supporting documents in JCISTEM</h3><ul>@foreach($project->documents as $document)<li>{{ $document->title }}</li>@endforeach</ul><p class="document-note">These files are stored separately in the project workspace; include them when distributing this packet.</p></section>@endif
-        <footer class="document-page-footer">{{ $project->reference }} · Full project proposal · {{ $project->status }}</footer>
+        <footer class="document-page-footer">{{ $project->reference }} · Full project proposal · {{ \\App\\Support\\ProjectFlow::statusLabel($project) }}</footer>
     </article>
 </div>
 @endsection

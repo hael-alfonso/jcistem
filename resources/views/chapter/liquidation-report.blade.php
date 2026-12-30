@@ -55,6 +55,6 @@
         </tbody></table></div>
         <p class="document-note">The Treasurer reviews the submitted liquidation report and its linked receipts. Approval verifies the posted project expenses. Keep original documents under chapter retention rules.</p>
     </section>
-    <footer class="document-page-footer">{{ $project->reference }} · Treasurer working report · {{ $project->status }}</footer>
+    <footer class="document-page-footer">{{ $project->reference }} · Treasurer working report · {{ \\App\\Support\\ProjectFlow::statusLabel($project) }}</footer>
 </article>
 @endsection

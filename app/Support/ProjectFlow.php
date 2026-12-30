@@ -11,20 +11,13 @@ final class ProjectFlow
         return match ($project->status) {
             'Draft Concept' => 'Draft',
             'Needs Revision', 'Returned for Revision' => 'Needs changes',
-            'Admin Review', 'Submitted for President Review' => 'In review',
-            'Treasurer Review' => 'Budget review',
-            'BOD Agenda' => 'Admin routing',
-            'Approved' => $project->proposal_reviewed_at ? 'Proposal approved' : 'Concept approved',
-            'Endorsed for Development' => 'Proposal preparation',
-            'Full Proposal Draft' => 'Proposal draft',
-            'Submitted for Formal Approval' => $project->proposal_budget_reviewed_at ? 'Board review' : ($project->proposal_admin_reviewed_at ? 'Budget review' : 'Admin review'),
-            'Plan Locked' => 'Ready to start',
-            'Ongoing' => $project->starts_on
-                && $project->starts_on->toDateString() <= now('Asia/Manila')->toDateString()
-                && ($project->ends_on?->toDateString() ?? $project->starts_on->toDateString()) >= now('Asia/Manila')->toDateString()
-                    ? 'Happening now' : 'In progress',
-            'Completion Review' => 'Final report review',
-            'Not Approved' => 'Not approved',
+            'Admin Review', 'Treasurer Review', 'BOD Agenda', 'Submitted for President Review',
+            'Submitted for Formal Approval', 'Completion Review' => 'In review',
+            'Approved' => 'Approved',
+            'Endorsed for Development', 'Full Proposal Draft' => 'Preparing',
+            'Plan Locked' => 'Launching',
+            'Ongoing' => 'Ongoing',
+            'Cancelled', 'Declined', 'Not Approved' => 'Canceled',
             default => $project->status,
         };
     }
